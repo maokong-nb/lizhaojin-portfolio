@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>李兆晋 · Zhaojin Li | AI Systems, Edge Deployment & Fieldnotes</title>
+  <meta name="description" content="李兆晋（Zhaojin Li）作品集：广东工业大学物联网工程前1%，香港中文大学（深圳）2027级通信工程硕士，IEEE TNSE 第一作者，RK3588/Jetson 边缘部署、图风控原型与 Agent 系统设计。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top woven dual-campus ribbon (GDUT Terracotta × Navy × CUHK-SZ Teal) -->
+  <div class="top-ribbon" aria-hidden="true"></div>
+
+  <!-- Sticky editorial header -->
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">Z.</span>
+        <span class="brand-text">
+          <strong id="brand-name">李兆晋</strong>
+          <small id="brand-sub">Fieldnotes &amp; AI Systems</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#selected-work" data-i18n="navWork">精选交付</a>
+        <a href="#research-atlas" data-i18n="navAtlas">科研与合作</a>
+        <a href="#honors" data-i18n="navHonors">论文与荣誉</a>
+        <a href="#about" data-i18n="navAbout">关于我</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="lang-toggle" class="icon-btn" type="button" aria-label="Switch language">EN</button>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode" title="切换浅色/深色主题">◐</button>
+        <button id="open-resume-btn" class="resume-pill" type="button">
+          <span data-i18n="resumeBtn">一页简历</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-row">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span class="mono-eyebrow" data-i18n="heroEyebrow">OPEN TO INTERNSHIP · AI / FDE / AGENT DEV · 深圳 / 广州</span>
+          </div>
+
+          <p class="hero-role" data-i18n="heroRoleLine">李兆晋 · 广东工业大学 '27 → 香港中文大学（深圳）'29</p>
+
+          <h1 class="hero-title">
+            <span data-i18n="heroTitlePre">让智能体在真实约束下</span><br />
+            <em data-i18n="heroTitleEm">可信、高效落地。</em>
+          </h1>
+
+          <p class="hero-lede" data-i18n="heroLede"></p>
+
+          <div class="hero-cta-row">
+            <a href="#selected-work" class="btn-primary" data-i18n="heroCtaPrimary">浏览精选工程 →</a>
+            <button id="hero-resume-btn" class="btn-link" type="button" data-i18n="heroCtaSecondary">查看一页简历 ↗</button>
+          </div>
+
+          <div class="hero-meta-bar">
+            <span>📧 <a href="mailto:1651577224@qq.com">1651577224@qq.com</a></span>
+            <span>📱 <a href="tel:13650898812">13650898812</a></span>
+            <span>💻 <a href="https://github.com/maokong-nb" target="_blank" rel="noopener">github.com/maokong-nb ↗</a></span>
+            <span data-i18n="heroSchoolLine">M.S. 2027 · 香港中文大学（深圳）通信工程</span>
+          </div>
+        </div>
+
+        <!-- Pinned Portrait & Snapshot Card (Alex-style washi tape + Yudian-style portrait) -->
+        <div class="hero-card-wrap">
+          <div class="washi-tape" aria-hidden="true"></div>
+          <figure class="hero-snapshot-card">
+            <div class="snapshot-top">
+              <img src="assets/portrait.jpg" alt="李兆晋 / Zhaojin Li" class="snapshot-portrait" />
+              <div class="snapshot-badges">
+                <span class="badge-pill badge-gdut">GDUT '27 · Top 1%</span>
+                <span class="badge-pill badge-cuhk">CUHK-SZ '29 · M.S.</span>
+                <span class="badge-pill badge-sci">IEEE TNSE · 1st Author</span>
+                <span class="badge-pill badge-sport" data-i18n="heroSpiritLine">短跑国家一级 · ENTJ</span>
+              </div>
+            </div>
+            <div class="snapshot-stats">
+              <div>
+                <strong>93.2</strong>
+                <span>GPA / 100 (4.32/5)</span>
+              </div>
+              <div>
+                <strong>−84.8%</strong>
+                <span>GAT-ES2 Mem</span>
+              </div>
+              <div>
+                <strong>8.5 ms</strong>
+                <span>Jetson 10-Stream</span>
+              </div>
+              <div>
+                <strong>9+</strong>
+                <span>Provincial+ Awards</span>
+              </div>
+            </div>
+          </figure>
+          <figcaption class="fig-caption">
+            <span class="mono-fig" data-i18n="fig1Tag">FIG. 01 · PROFILE &amp; SNAPSHOT</span>
+            <span data-i18n="fig1Caption">工程指标先行 · 端边量化部署 · 有限信任图推理</span>
+          </figcaption>
+        </div>
+      </div>
+
+      <!-- 3-Pillar Strip -->
+      <div class="wrap pillars-strip" id="pillars-strip"></div>
+    </section>
+
+    <!-- Dual-Institution Interactive Timeline (yudian2006.com inspired) -->
+    <section class="timeline-section" aria-label="Academic and engineering timeline">
+      <div class="tl-wrap">
+        <div class="tl-head">
+          <span class="tl-key g"><i></i><span data-i18n="tlLegendLeft">广东工业大学（本科前 1%） 2023.09 – 2027.06</span></span>
+          <span class="tl-key m"><i></i><span data-i18n="tlLegendRight">香港中文大学（深圳）（硕士） 2027.09 – 2028.06</span></span>
+          <span class="tl-hint" data-i18n="tlHint">带下划虚线的节点支持悬停预览与点击跳转</span>
+        </div>
+        <div class="tl" id="interactive-timeline">
+          <div class="tl-rail" style="--split: 90%"></div>
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / SELECTED WORK -->
+    <section id="selected-work" class="section-block">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <p class="mono-section-idx" data-i18n="sec01Eyebrow">01 / SELECTED WORK</p>
+            <h2 class="section-title" data-i18n="sec01Title">从指标定义到端侧交付。</h2>
+          </div>
+          <p class="section-subtitle" data-i18n="sec01Sub"></p>
+        </div>
+
+        <div id="selected-work-list" class="selected-work-list"></div>
+      </div>
+    </section>
+
+    <!-- 02 / RESEARCH & COOPERATION ATLAS -->
+    <section id="research-atlas" class="section-block alt-surface">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <p class="mono-section-idx" data-i18n="sec02Eyebrow">02 / RESEARCH &amp; COOPERATION ATLAS</p>
+            <h2 class="section-title" data-i18n="sec02Title">大创课题与竞赛系统实践。</h2>
+          </div>
+          <p class="section-subtitle" data-i18n="sec02Sub"></p>
+        </div>
+
+        <div id="atlas-grid" class="atlas-grid"></div>
+
+        <!-- Interactive Diagnostic Fieldnote Sandbox (Alex-style investigative banner) -->
+        <div class="sandbox-banner" id="diagnostic-sandbox">
+          <div class="sandbox-head">
+            <div>
+              <p class="mono-tag-teal">INTERACTIVE FIELDNOTE · ROOT-CAUSE TRACE</p>
+              <h3 class="sandbox-title" data-i18n="openSandboxTitle"></h3>
+              <p class="sandbox-desc" data-i18n="openSandboxDesc"></p>
+            </div>
+            <div class="sandbox-meter">
+              <span class="mono-label">NIGHTTIME INT8 mAP</span>
+              <strong id="sandbox-map-val">0.41</strong>
+              <span id="sandbox-status-pill" class="status-chip warn">初始异常态 (FP32: 0.82)</span>
+            </div>
+          </div>
+
+          <div class="sandbox-controls" id="sandbox-buttons"></div>
+
+          <div class="sandbox-console" id="sandbox-console">
+            <code>[READY] 选择上方任一排障实验步骤，查看真实实验日志、数值变化与根因定位结论。</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / PUBLICATIONS & HONORS -->
+    <section id="honors" class="section-block">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <p class="mono-section-idx" data-i18n="sec03Eyebrow">03 / PUBLICATIONS &amp; HONORS</p>
+            <h2 class="section-title" data-i18n="sec03Title">学术论文、竞赛奖项与个人资质。</h2>
+          </div>
+          <p class="section-subtitle" data-i18n="sec03Sub"></p>
+        </div>
+
+        <!-- Publications (yudian2006.com left-bordered .paper style) -->
+        <div id="publications-list" class="publications-list"></div>
+
+        <!-- Honors Filter Bar + Grid -->
+        <div class="honors-toolbar">
+          <h3 class="sub-heading" id="honors-heading">竞赛荣誉、学术资质与领导力（全部汇总）</h3>
+          <div class="filter-pills" id="honors-filters"></div>
+        </div>
+        <div id="honors-grid" class="honors-grid"></div>
+      </div>
+    </section>
+
+    <!-- 04 / ABOUT & ROADMAP -->
+    <section id="about" class="section-block alt-surface">
+      <div class="wrap">
+        <div class="ribbon-divider" aria-hidden="true"></div>
+        <div class="section-header">
+          <div>
+            <p class="mono-section-idx" data-i18n="sec04Eyebrow">04 / ABOUT &amp; ROADMAP</p>
+            <h2 class="section-title" data-i18n="sec04Title">从科研与边缘部署，走向真实业务落地。</h2>
+          </div>
+          <p class="section-subtitle" data-i18n="sec04Sub"></p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-bio-col">
+            <div class="about-profile-row">
+              <img src="assets/portrait.jpg" alt="李兆晋" class="about-avatar" />
+              <div>
+                <h3 id="about-name">李兆晋（Zhaojin Li）</h3>
+                <p class="about-tagline" id="about-tagline">ENTJ · 广东工业大学 '27 → 香港中文大学（深圳）'29</p>
+              </div>
+            </div>
+            <p class="about-paragraph" id="about-bio-text"></p>
+
+            <!-- Skills Matrix -->
+            <div id="skills-matrix" class="skills-matrix"></div>
+
+            <!-- In-progress Agent Engineering Sprint (transparent status) -->
+            <div class="roadmap-box">
+              <div class="roadmap-head">
+                <span class="mono-tag-teal">2026.11 – 2027.01 · ACTIVE AGENT SPRINT</span>
+                <span class="roadmap-badge" id="roadmap-badge">在研工程规划</span>
+              </div>
+              <div id="roadmap-list" class="roadmap-list"></div>
+            </div>
+          </div>
+
+          <div class="about-timeline-col">
+            <h3 class="sub-heading" id="exp-heading">教育与实习经历</h3>
+            <ul class="exp-list" id="exp-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="top-ribbon" aria-hidden="true"></div>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="mono-section-idx" data-i18n="footerEyebrow">LET'S STAY IN TOUCH</p>
+        <p class="footer-headline" data-i18n="footerHeadline">好问题，是工程落地的起点。</p>
+        <div class="footer-links-left">
+          <a href="https://github.com/maokong-nb" target="_blank" rel="noopener">GitHub (@maokong-nb) ↗</a>
+          <span>·</span>
+          <a href="mailto:1651577224@qq.com">1651577224@qq.com ↗</a>
+          <span>·</span>
+          <a href="tel:13650898812">Tel: 13650898812</a>
+          <span>·</span>
+          <a href="mailto:lizhaojin@mails.gdut.edu.cn">lizhaojin@mails.gdut.edu.cn</a>
+        </div>
+      </div>
+
+      <div class="footer-right">
+        <div class="footer-actions">
+          <button id="footer-resume-btn" class="text-btn" type="button" data-i18n="resumeBtn">一页简历 ↗</button>
+          <a href="#top" data-i18n="footerBackTop">回到顶部 ↑</a>
+        </div>
+        <p class="footer-disclaimer" data-i18n="footerNote"></p>
+        <p class="footer-copy">© 2026 李兆晋 · Zhaojin Li · Shenzhen / Guangzhou</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Deep-Dive Case Study Modal -->
+  <div id="case-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <p class="mono-tag-teal" id="modal-tag"></p>
+          <h2 id="modal-title"></h2>
+        </div>
+        <button id="modal-close" class="modal-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Certificate & Figure Gallery Lightbox -->
+  <div id="cert-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true">
+    <div class="modal-panel cert-panel">
+      <div class="modal-header">
+        <div>
+          <p class="mono-tag-teal" id="cert-counter">GALLERY PREVIEW</p>
+          <h2 id="cert-title">第十七届蓝桥杯大赛 — 广东赛区二等奖</h2>
+        </div>
+        <button id="cert-close" class="modal-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="cert-img-wrap">
+        <img id="cert-img" src="assets/cert-lanqiaobei.jpg" alt="预览图片" />
+      </div>
+      <div class="cert-nav-row" id="cert-nav-row">
+        <button id="cert-prev" class="btn-secondary btn-sm" type="button">← 上一张</button>
+        <p id="cert-caption" class="cert-caption"></p>
+        <button id="cert-next" class="btn-secondary btn-sm" type="button">下一张 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Printable One-Page Résumé Modal -->
+  <div id="resume-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true">
+    <div class="modal-panel resume-panel">
+      <div class="modal-header no-print">
+        <div>
+          <p class="mono-tag-teal">ONE-PAGE RÉSUMÉ · PRINT READY</p>
+          <h2>李兆晋 · AI 应用开发 / AI 解决方案 / FDE</h2>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <button id="print-resume-btn" class="btn-primary btn-sm" type="button">打印 / 导出 PDF</button>
+          <button id="resume-close" class="modal-close" type="button" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="resume-sheet" id="resume-sheet"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
