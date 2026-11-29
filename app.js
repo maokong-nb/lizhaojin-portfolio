@@ -19,7 +19,10 @@
     document.getElementById("brand-name").textContent = lang === "zh" ? D.meta.nameZh : D.meta.nameEn;
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const k = el.getAttribute("data-i18n");
-      if (D.i18n[lang][k] !== undefined) el.textContent = D.i18n[lang][k];
+      if (D.i18n[lang][k] !== undefined) {
+        if (k === "heroLede") el.innerHTML = D.i18n[lang][k];
+        else el.textContent = D.i18n[lang][k];
+      }
     });
     document.getElementById("lang-toggle").textContent = t("langBtn");
   }
@@ -27,18 +30,29 @@
   function renderPillars() {
     const el = document.getElementById("pillars-strip");
     el.className = "wrap hero-skills-wrap";
+    const accents = ["teal", "rust", "cuhk", "ink"];
+    const subsZh = ["核心壁垒 · 生产级工作流", "高并发压缩 · 端云协同", "全栈工程 · 图结构计算", "顶刊科研 · 高压执行力"];
+    const subsEn = ["Core Edge · Agent Workflows", "Compression · Edge-Cloud", "Full-Stack · Graph Systems", "SCI Q1 · Execution"];
     el.innerHTML = `
       <div class="hero-skills-head">
         <span class="mono-tag-teal">${lang === "zh" ? "CORE TECH STACK & CAPABILITIES · 核心技术栈与交付能力" : "CORE TECH STACK & CAPABILITIES"}</span>
-        <span class="hero-skills-sub">${lang === "zh" ? "SCI 一区一作 (IF=7.9) · Agent 运行时 / LangGraph HITL · 端边量化部署" : "SCI Q1 1st Author (IF=7.9) · Agent Runtime / LangGraph HITL · Edge Deployment"}</span>
+        <span class="hero-skills-sub"><span class="hl-red">SCI 一区一作 (IF=7.9)</span> · Agent 运行时 / LangGraph HITL · 端边量化部署</span>
       </div>
       <div class="hero-skills-grid">
         ${D.skills
           .map(
-            (s) => `
-          <div class="hero-skill-card">
-            <strong>${lang === "zh" ? s.groupZh : s.groupEn}</strong>
-            <div class="skill-tags">${s.items.map((i) => `<span>${i}</span>`).join("")}</div>
+            (s, idx) => `
+          <div class="hero-skill-card" data-accent="${accents[idx % accents.length]}">
+            <div class="skill-card-top">
+              <span class="skill-card-idx">0${idx + 1}</span>
+              <div>
+                <strong>${lang === "zh" ? s.groupZh : s.groupEn}</strong>
+                <small>${lang === "zh" ? subsZh[idx] : subsEn[idx]}</small>
+              </div>
+            </div>
+            <div class="skill-tags">${s.items
+              .map((i, j) => `<span class="${j < 2 ? "skill-tag-core" : ""}">${i}</span>`)
+              .join("")}</div>
           </div>`
           )
           .join("")}
@@ -568,8 +582,14 @@
 
         const shotsHtml = renderShotStripHtml(p.shots, lang === "zh" ? p.shotCaptionsZh : p.shotCaptionsEn, p.title, true);
 
+        const badge = lang === "zh" ? p.badgeZh : p.badgeEn;
+        const badgeHtml = badge
+          ? `<div class="paper-badge-row"><span class="paper-tier-badge ${p.isTopTier ? "tier-sci1" : "tier-ei"}">${badge}</span></div>`
+          : "";
+
         return `
-        <article class="paper-block">
+        <article class="paper-block ${p.isTopTier ? "paper-top-tier" : ""}">
+          ${badgeHtml}
           <h3 class="paper-title">${p.title}</h3>
           <p class="paper-authors">${p.authors}</p>
           <div class="paper-meta">
@@ -658,8 +678,8 @@
     document.getElementById("about-name").textContent = lang === "zh" ? "李兆晋（Zhaojin Li）" : "Zhaojin Li (李兆晋)";
     document.getElementById("about-tagline").textContent =
       lang === "zh"
-        ? "ENTJ · 广东工业大学 '27 → 香港中文大学（深圳）'29"
-        : "ENTJ · GDUT '27 → CUHK-Shenzhen '29";
+        ? "ENTJ · 广东工业大学 2027 届本科 → 香港中文大学（深圳）2028 届硕士"
+        : "ENTJ · GDUT B.Eng. '27 → CUHK-Shenzhen M.S. '28";
     document.getElementById("about-bio-text").textContent =
       lang === "zh"
         ? "本科就读于广东工业大学物联网工程专业（GPA 93.2/100，专业前 1%，转专业补修 9 门课程仍稳居前 1%），已获香港中文大学（深圳）通信工程硕士录取（2027.09 入学）。兼具曾获国家一级短跑运动员时期锻造的目标拆解与执行力、MeteXlab 团队负责人（16 人）统筹经验，以及一线 AIoT 边缘部署与券商图风控原型实战；近期聚焦 AI 应用开发、Agent 系统工程与 FDE（前线部署工程师）方向。"
