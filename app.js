@@ -360,6 +360,14 @@
             )
             .join("")}
         </div>
+        <div class="rag-demo-bar" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">
+          <button type="button" class="filter-pill active" data-rag-q="0">${lang === "zh" ? "示例: 安全帽规定" : "Query: Helmet Rules"}</button>
+          <button type="button" class="filter-pill" data-rag-q="1">${lang === "zh" ? "示例: 动火审批" : "Query: Hot-Work Permit"}</button>
+          <button type="button" class="filter-pill" data-rag-q="2">${lang === "zh" ? "越界拒答: 内幕交易" : "Out-of-Scope Refusal"}</button>
+        </div>
+        <div class="rag-demo-out" id="rag-demo-out" style="font-size:12px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;line-height:1.55">
+          <strong>[Citation: 01-安全帽与劳保用品佩戴规定.md · cos=0.89]</strong> 进入施工现场必须正确佩戴合格安全帽并系紧下颌带，高处作业另须配双钩安全带。
+        </div>
       </div>`;
   }
 
@@ -462,6 +470,19 @@
       .join("");
 
     bindShotStrips(grid);
+    grid.querySelectorAll("[data-rag-q]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        grid.querySelectorAll("[data-rag-q]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const samples = [
+          "<strong>[Citation: 01-安全帽与劳保用品佩戴规定.md · cos=0.89]</strong> 进入施工现场必须正确佩戴合格安全帽并系紧下颌带，高处作业另须配双钩安全带。",
+          "<strong>[Citation: 03-动火作业审批与管理规定.md · cos=0.86]</strong> 一级动火须由项目安全总监与属地监护人双签审批，现场配备双灭火器并清理 10 米内易燃物。",
+          "<strong>[Guardrail Refusal · top_cos=0.24 &lt; 0.45]</strong> 知识库仅覆盖工地安全规范（5 份文档），未检索到股票或金融内幕交易相关依据，已触发拒答护栏。"
+        ];
+        const out = document.getElementById("rag-demo-out");
+        if (out) out.innerHTML = samples[Number(btn.getAttribute("data-rag-q")) || 0];
+      });
+    });
     grid.querySelectorAll("[data-atlas-id]").forEach((btn) => {
       btn.addEventListener("click", () => openCaseModal(btn.getAttribute("data-atlas-id")));
     });

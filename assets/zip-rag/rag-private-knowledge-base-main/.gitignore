@@ -1,9 +1,0 @@
-__pycache__/
-*.pyc
-.env
-data/*.db
-data/*.db-*
-data/milvus*
-eval/results/
-.venv/
-eval_run*.log
