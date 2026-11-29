@@ -23,11 +23,14 @@
     if (path === "/api/agent/evolve/propose") {
       return makeResponse({
         status: "interrupted",
-        thread_id: "rsi-thread-demo",
-        active_node: "hitl_approval_gate",
+        thread_id: "rsi-hitl-rev-" + (body.revision ?? state.revision ?? 0),
+        trace: ["replay_failures", "learn_weights", "ab_fork_trials", "hitl_approval_gate"],
         proposal: {
-          ab_delta: "+25% held-out pass rate (9/12 -> 12/12)",
-          weights_after: REPORT.weightsAfter || {}
+          candidateFlags: ["flash_countdown", "urgency_stock_tag"],
+          newTrials: [
+            { candidate: "flash_countdown", gain: "0.25", accepted: true },
+            { candidate: "urgency_stock_tag", gain: "0.08", accepted: false }
+          ]
         }
       });
     }
@@ -35,18 +38,25 @@
       const ok = !!body.approved;
       if (ok) state.revision = (state.revision || 0) + 1;
       return makeResponse({
-        status: ok ? "promoted" : "rejected_rollback",
+        status: ok ? "promoted" : "rejected",
         approved: ok,
         revision: state.revision,
-        active_node: ok ? "promote_and_verify" : "hitl_approval_gate"
+        trace: ok
+          ? ["replay_failures", "learn_weights", "ab_fork_trials", "hitl_approval_gate", "promote_and_verify"]
+          : ["replay_failures", "learn_weights", "ab_fork_trials", "hitl_approval_gate"],
+        report: REPORT
       });
     }
     if (path === "/api/generate") {
+      state.revision = (state.revision || 0) + 1;
+      const p = (body.prompt || "大湾区限时满减活动").trim();
+      const cfg = Object.assign({}, state.config || {}, { title: p, promoBadge: "AI 生成 · 限时核销" });
+      state.config = cfg;
       return makeResponse({
         ok: true,
         revision: state.revision,
-        config: state.config,
-        prompt: body.prompt || ""
+        versions: [{ revision: state.revision, note: "Generated from prompt: " + p }],
+        config: cfg
       });
     }
     return makeResponse({ ok: true });

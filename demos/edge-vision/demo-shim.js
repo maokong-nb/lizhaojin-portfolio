@@ -64,8 +64,16 @@
       return makeResponse({
         status: ok ? "canary_deployed" : "aborted_rollback",
         approved: ok,
-        trace: ["ingest_telemetry", "ablation_sweep", "root_cause_audit", "hitl_ota_gate", ok ? "canary_rollout" : "rollback_hold"],
-        message: ok ? "OTA 灰度下发已批准：30% L1 剪枝 + 前三层 FP16 镜像已推送至金丝雀节点（夜间 mAP 0.41→0.81）。" : "FDE 已拒绝本次 OTA 下发，保持当前基线镜像。"
+        trace: ok
+          ? ["telemetry_ingest", "ablation_diagnose", "edge_cloud_router", "hitl_ota_gate", "ota_canary_verify"]
+          : ["telemetry_ingest", "ablation_diagnose", "edge_cloud_router", "hitl_ota_gate"],
+        rollout_report: {
+          rollout_id: "OTA-RK3588-CANARY-01",
+          status_label: ok ? "已批准灰度下发" : "已拒绝并保持基线",
+          before_night_map: "0.410",
+          after_night_map: ok ? "0.810" : "0.410",
+          edge_latency_ms: 8.5
+        }
       });
     }
     if (path === "/api/query") {
