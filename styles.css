@@ -886,6 +886,7 @@ button { font-family: inherit; cursor: pointer; }
 }
 .paper-meta a { text-decoration: underline; }
 .paper-summary { font-size: 14.5px; color: var(--fg-body); margin-bottom: 12px; }
+.paper-block .shot-showcase { margin-top: 14px; max-width: 560px; }
 .paper-metrics-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

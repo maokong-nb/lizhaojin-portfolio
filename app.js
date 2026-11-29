@@ -657,8 +657,8 @@
         : "ENTJ · GDUT '27 → CUHK-Shenzhen '29";
     document.getElementById("about-bio-text").textContent =
       lang === "zh"
-        ? "本科就读于广东工业大学物联网工程专业（GPA 93.2/100，专业前 1%，转专业补修 9 门课程仍稳居前 1%），已获香港中文大学（深圳）通信工程硕士录取（2027.09 入学）。兼具短跑国家一级运动员的目标拆解与执行力、MetaXlab 本科生负责人团队统筹经验，以及一线 AIoT 边缘部署与券商图风控原型实战；近期聚焦 AI 应用开发、Agent 系统工程与 FDE（前线部署工程师）方向。"
-        : "Undergraduate in IoT Engineering at GDUT (GPA 93.2/100, Top 1% even after completing 9 make-up courses upon major transfer) and incoming M.S. student at CUHK-Shenzhen (Sept 2027). Combining a National 1st-Class Sprinter's execution discipline, MetaXlab team leadership, edge AIoT deployment, and financial graph prototyping toward AI Application & Forward Deployed Engineering roles.";
+        ? "本科就读于广东工业大学物联网工程专业（GPA 93.2/100，专业前 1%，转专业补修 9 门课程仍稳居前 1%），已获香港中文大学（深圳）通信工程硕士录取（2027.09 入学）。兼具曾获国家一级短跑运动员时期锻造的目标拆解与执行力、MeteXlab 团队负责人（16 人）统筹经验，以及一线 AIoT 边缘部署与券商图风控原型实战；近期聚焦 AI 应用开发、Agent 系统工程与 FDE（前线部署工程师）方向。"
+        : "Undergraduate in IoT Engineering at GDUT (GPA 93.2/100, Top 1% even after completing 9 make-up courses upon major transfer) and incoming M.S. student at CUHK-Shenzhen (Sept 2027). Combining execution discipline honed as a former National 1st-Class Sprinter, MeteXlab 16-member team leadership, edge AIoT deployment, and financial graph prototyping toward AI Application & Forward Deployed Engineering roles.";
 
     document.getElementById("skills-matrix").innerHTML = D.skills
       .map(
@@ -762,7 +762,7 @@
         <h4>教育背景</h4>
         <div class="res-row"><span>香港中文大学（深圳）· 通信工程（硕士，已获录取）</span><span>2027.09 – 2028.06</span></div>
         <div class="res-row"><span>广东工业大学 · 物联网工程（本科）</span><span>2023.09 – 2027.06</span></div>
-        <p>GPA：93.2/100（4.32/5.00，专业排名前 1%，转专业补修 9 门课仍保持前 1%）· 雅思 6.5 · 短跑国家一级运动员</p>
+        <p>GPA：93.2/100（4.32/5.00，专业排名前 1%，转专业补修 9 门课仍保持前 1%）· 雅思 6.5 · 曾获国家一级短跑运动员</p>
       </div>
 
       <div class="res-sec">
@@ -785,7 +785,7 @@
         <div class="res-row"><span>智能体互联网的可信区块传播优化 · IEEE TNSE (SCI 一区) 第一作者</span><span>2026</span></div>
         <ul>
           <li>提出 DAoB 动态时延指标、FESLM 四元主观逻辑信任模型（Welford O(1) 滑窗突变检测）及适配 visited-node mask 与 FP32 logits 的 GAT-ES2 量化图注意力强化学习框架。</li>
-          <li>200 节点 128 维下显存从 6936 降至 1056 MiB（−84.8%），100 kHz 低带宽下较 Gossip 时延平均降低 36%，三类攻击检测率 &gt; 95%，论文被 IEEE TNSE Vol.13 录用发表（另有 2 篇 EI 会议录用）。</li>
+          <li>200 节点 128 维下显存从 6936 降至 1056 MiB（−84.8%），100 kHz 低带宽下较 Gossip 时延平均降低 36%，三类攻击检测率 &gt; 95%，论文被 IEEE TNSE Vol.13 录用发表（另有 IEEE-AIEA 2026 EI 一作与 IBCEE 2025 机器人控制独作论文录用发表）。</li>
         </ul>
 
         <div class="res-row"><span>Agent 运行时与全栈 AI 解决方案矩阵（Harness / LangGraph / MCP / RAG）</span><span>2026</span></div>
@@ -798,7 +798,7 @@
 
       <div class="res-sec">
         <h4>核心技术栈与工程能力</h4>
-        <p><strong>Agent &amp; LLM 工程</strong>：Context Engineering（预算裁剪/记忆压缩）、Harness Engineering（沙箱/能力策略/脱敏）、LangGraph（StateGraph/HITL/SqliteSaver）、MCP Server/Client、RAG（Milvus/BGE/引用溯源与拒答）、Offline Evals · <strong>端边部署与系统</strong>：Python / TypeScript / FastAPI / React / RKNN-Toolkit2 (INT8) / TensorRT / NetworkX · <strong>资质</strong>：雅思 6.5、MetaXlab 本科生负责人、国家一级短跑运动员、9 项省级以上竞赛奖项（ISCC 国赛三等、3D 大赛省一等）。</p>
+        <p><strong>Agent &amp; LLM 工程</strong>：Context Engineering（预算裁剪/记忆压缩）、Harness Engineering（沙箱/能力策略/脱敏）、LangGraph（StateGraph/HITL/SqliteSaver）、MCP Server/Client、RAG（Milvus/BGE/引用溯源与拒答）、Offline Evals · <strong>端边部署与系统</strong>：Python / TypeScript / FastAPI / React / RKNN-Toolkit2 (INT8) / TensorRT / NetworkX · <strong>资质</strong>：雅思 6.5、MeteXlab 团队负责人（自动化学院备案 16 人团队）、曾获国家一级短跑运动员、9 项省级以上竞赛奖项（ISCC 国赛三等、3D 大赛省一等、蓝桥杯省二等）。</p>
       </div>
     `;
   }

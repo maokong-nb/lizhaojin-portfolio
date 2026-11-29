@@ -33,7 +33,7 @@ window.PORTFOLIO_DATA = {
       heroCtaPrimary: "浏览精选工程 →",
       heroCtaSecondary: "查看一页简历 ↗",
       heroSchoolLine: "M.S. 2027 · 香港中文大学（深圳）通信工程",
-      heroSpiritLine: "转专业补修 9 门课仍居前 1% · 短跑国家一级运动员 · ENTJ",
+      heroSpiritLine: "转专业补修 9 门课仍居前 1% · 曾获国家一级短跑运动员 · ENTJ",
       fig1Tag: "FIG. 01 · PROFILE & SNAPSHOT",
       fig1Caption: "工程指标先行 · 端边量化部署 · 有限信任图推理",
       pillars: [
@@ -84,7 +84,7 @@ window.PORTFOLIO_DATA = {
       heroCtaPrimary: "Explore selected work →",
       heroCtaSecondary: "View 1-page résumé ↗",
       heroSchoolLine: "Incoming M.S. 2027 · CUHK-Shenzhen (Communication Eng.)",
-      heroSpiritLine: "Top 1% despite 9 make-up courses · National 1st-Class Sprinter · ENTJ",
+      heroSpiritLine: "Top 1% despite 9 make-up courses · Former National 1st-Class Sprinter · ENTJ",
       fig1Tag: "FIG. 01 · PROFILE & SNAPSHOT",
       fig1Caption: "Metric-first engineering · Edge quantization · Trust-aware graph routing",
       pillars: [
@@ -157,10 +157,10 @@ window.PORTFOLIO_DATA = {
     },
     {
       date: "2025.07 – 至今",
-      titleZh: "MetaXlab 本科生负责人",
-      titleEn: "MetaXlab Undergrad Lead",
-      subZh: "统筹 AI 与区块链创新团队",
-      subEn: "Leading AI & Blockchain student team",
+      titleZh: "MeteXlab 团队负责人",
+      titleEn: "MeteXlab Team Lead",
+      subZh: "统筹 16 人 AI 与区块链创新团队",
+      subEn: "Leading 16-member AI & Blockchain team",
       pos: 28,
       side: "top",
       inst: "gdut",
@@ -801,16 +801,69 @@ window.PORTFOLIO_DATA = {
       ]
     },
     {
-      title: "智能体协作网络与优化方向 EI 会议论文（2 篇录用）",
-      authors: "<strong>李兆晋 / Zhaojin Li</strong>",
-      venue: "EI Indexed International Conferences · 2025 – 2026",
-      statusZh: "已录用（按个人自述及规划材料汇入，具体刊名/DOI 待补充）",
-      statusEn: "Accepted (2 EI Conference Papers in Agent Networking & Optimization)",
+      title: "A Reliable Trust Evaluation Scheme for Trustworthy Block Propagation in Blockchain-empowered Internet of Agents",
+      authors: "<strong>Zhaojin Li</strong> (第一作者 / 通信作者), Haonan Tan",
+      venue: "2026 7th International Conference on Artificial Intelligence and Electromechanical Automation (IEEE-AIEA 2026) · pp. 1018–1023 · IEEE ISBN: 979-8-3195-1971-9 · EI / Scopus",
+      statusZh: "2026-06-23 录用（编号 226061511525377772）· IEEE Xplore 见刊",
+      statusEn: "Accepted Jun 2026 (ID: 226061511525377772) · Published in IEEE Xplore",
+      doi: "10.1109/AIEA70743.2026.11632621",
+      doiUrl: "https://doi.org/10.1109/AIEA70743.2026.11632621",
+      summaryZh: "针对 IoA 异构负载与策略性作恶难题，提出 <b>DBA</b> 动态块新鲜度与 <b>QSL</b> 四元主观逻辑信任模型（在 (b,d,u) 基础上引入滑窗行为波动度 v 与身份修改频次 f_id）。相比固定块基线，DBA 修正了 ρ=0.2 低带宽下高达 <b>615%</b> 的传播时延低估；QSL 在三类战略攻击下实现 <b>>95%</b> 检测率、中位 <b>&lt; 2 笔交易</b> 检测延迟与 <b>O(k)</b> 常量单笔复杂度。",
+      summaryEn: "Proposed Dynamic Block Age (DBA) and Quadruple Subjective Logic (QSL) with sliding-window behavioral volatility for blockchain-empowered IoA. Corrects up to <b>615%</b> delay underestimation under dynamic workloads and achieves <b>>95%</b> attack detection rate, <b>&lt;2 tx</b> median detection latency, and constant <b>O(k)</b> per-transaction complexity.",
+      metrics: [
+        { k: "攻击检测率 & 延迟", v: "> 95% · 中位 < 2 tx (vs 基线 5–6 tx)" },
+        { k: "单笔计算复杂度", v: "O(k) 常量时间 (~3.2 μs / tx)" },
+        { k: "DBA 动态时延修正", v: "修正 ρ=0.2 下 615% (100kHz) / 297% 低估" }
+      ],
+      shots: [
+        "assets/aiea-fig1-arch.png",
+        "assets/aiea-acceptance.jpg",
+        "assets/aiea-fig4-trust.png",
+        "assets/aiea-fig6-complexity.png"
+      ],
+      shotCaptionsZh: [
+        "Fig. 1 · Blockchain-IoA 三层架构与 QSL 矿工可信过滤框架（原文架构图）",
+        "第七届 IEEE-AIEA 2026 官方红章论文录用通知书（编号 226061511525377772）",
+        "Fig. 4 · 能力夸大 / 间歇欺诈 / 身份重置三类攻击下 QSL 声誉演化对比",
+        "Table I & Fig. 6 · 算法复杂度对比与 M=500 / N=5000 扩展性实验"
+      ],
+      shotCaptionsEn: [
+        "Fig. 1 · Blockchain-IoA & QSL Trustworthy Propagation Architecture",
+        "IEEE-AIEA 2026 Official Acceptance Notification (ID: 226061511525377772)",
+        "Fig. 4 · Trust Score Evolution under Three Threat Scenarios",
+        "Table I & Fig. 6 · Complexity Comparison & Scalability Benchmark"
+      ]
+    },
+    {
+      title: "Advanced Integration of Electromechanical Systems: Enhancing Robot Power Management through Simulation and Control Techniques",
+      authors: "<strong>Zhaojin Li</strong> (独立作者)",
+      venue: "IBCEE 2025 · Advances in Engineering Technology Research, Vol. 13, pp. 1223–1228 · ISSN: 2790-1688 · CPS 出版",
+      statusZh: "2025-03-24 录用（Paper ID: IBCEE 2538）· 已正式见刊",
+      statusEn: "Accepted Mar 24, 2025 (Paper ID: IBCEE 2538) · Published",
       doi: "",
       doiUrl: "",
-      summaryZh: "本科阶段围绕智能体协作网络与系统优化方向另有两篇 EI 检索国际会议论文获录用，形成期刊一作与会议多点积累的科研训练体系。",
-      summaryEn: "Two additional EI-indexed international conference papers accepted on agent collaboration networks and optimization during undergraduate research.",
-      metrics: []
+      summaryZh: "围绕复杂工况下机器人机电一体化与电源管理协同优化难题，构建 MATLAB/Simulink、Adams 与 ANSYS 多物理场联合仿真方法，并在动力学负载实时变化下对比传统 PID、自适应控制与模型预测控制（MPC）。实验验证自适应与 MPC 控制可实现系统能效提升 <b>>20%</b>、电池续航延长 <b>15%</b>。",
+      summaryEn: "Investigated electromechanical co-simulation (MATLAB/Simulink, Adams, ANSYS) and modern control strategies (Adaptive Control & MPC) for robotic power management. Experimental validation demonstrates <b>>20%</b> energy efficiency improvement and <b>15%</b> battery life extension compared with traditional PID control.",
+      metrics: [
+        { k: "机器人能效提升", v: "> 20% (Adaptive & MPC vs PID)" },
+        { k: "系统续航延长", v: "+15% 电池运行寿命" },
+        { k: "多物理场联合仿真", v: "Simulink + Adams + ANSYS 协同" }
+      ],
+      shots: [
+        "assets/ibcee-fig1-energy.png",
+        "assets/ibcee-acceptance.jpg",
+        "assets/ibcee-paper-p1.jpg"
+      ],
+      shotCaptionsZh: [
+        "Fig. 1 · PID vs 自适应控制 vs MPC 机器人系统能效提升实验对比（>20%）",
+        "IBCEE 2025 官方论文录用通知书（Paper ID: IBCEE 2538，CPS 出版）",
+        "IBCEE 2025 论文首页与核心摘要（Vol. 13, pp. 1223–1228）"
+      ],
+      shotCaptionsEn: [
+        "Fig. 1 · Energy Efficiency Improvement (Adaptive Control & MPC vs PID)",
+        "IBCEE 2025 Official Acceptance Notification (ID: IBCEE 2538)",
+        "IBCEE 2025 Paper First Page & Abstract (pp. 1223–1228)"
+      ]
     }
   ],
 
@@ -823,8 +876,8 @@ window.PORTFOLIO_DATA = {
       date: "2026.08",
       titleZh: "IEEE TNSE 期刊第一作者论文录用发表",
       titleEn: "IEEE TNSE First-Author Paper Published",
-      detailZh: "Vol. 13, pp. 11853–11868 · DOI: 10.1109/TNSE.2026.3731984；另有 EI 会议论文录用。",
-      detailEn: "Vol. 13, pp. 11853–11868 · DOI: 10.1109/TNSE.2026.3731984; plus EI conference acceptances."
+      detailZh: "Vol. 13, pp. 11853–11868 · DOI: 10.1109/TNSE.2026.3731984；另有 IEEE-AIEA 2026（EI 一作）与 IBCEE 2025（独作）国际会议论文录用发表。",
+      detailEn: "Vol. 13, pp. 11853–11868 · DOI: 10.1109/TNSE.2026.3731984; plus IEEE-AIEA 2026 (1st author, EI) & IBCEE 2025 (sole author)."
     },
     {
       id: "h-gpa",
@@ -868,16 +921,26 @@ window.PORTFOLIO_DATA = {
     {
       id: "h-lanqiao",
       category: "competition",
-      badgeZh: "广东赛区二等奖 · 含证书",
-      badgeEn: "Provincial 2nd Prize · Cert",
+      badgeZh: "广东赛区二等奖 · 含作品与证书",
+      badgeEn: "Provincial 2nd Prize · Works & Cert",
       date: "2026.05",
       titleZh: "第十七届蓝桥杯大赛视觉艺术设计赛",
       titleEn: "17th Lanqiao Cup — Visual Art Design Track",
       detailZh: "作品《阳明心学录》（静态海报-非命题）· 团队：李兆晋、何雪丽、李冠泽 · 编号：1739019755。",
       detailEn: "Work: Yangming Mind Philosophy Scroll · Team: Zhaojin Li, Xueli He, Guanze Li · Cert: 1739019755.",
       hasGallery: true,
-      galleryImages: ["assets/cert-lanqiaobei.jpg"],
-      galleryCaptionsZh: ["第十七届蓝桥杯大赛视觉艺术设计赛广东赛区二等奖证书"]
+      galleryImages: [
+        "assets/lanqiao-work-overview.jpg",
+        "assets/lanqiao-poster-zhixing.jpg",
+        "assets/lanqiao-poster-shengtai.jpg",
+        "assets/cert-lanqiaobei.jpg"
+      ],
+      galleryCaptionsZh: [
+        "蓝桥杯获奖作品《阳明心学录》总展板（设计说明 + 四大核心海报 + 衍生应用）",
+        "获奖海报一：《阳明心学 · 知行合一》黑白水墨与丝网磨砂质感视觉设计",
+        "获奖海报二：《阳明心学 · 生态智慧》视觉设计",
+        "第十七届蓝桥杯大赛视觉艺术设计赛广东赛区二等奖证书"
+      ]
     },
     {
       id: "h-milan",
@@ -924,13 +987,19 @@ window.PORTFOLIO_DATA = {
     {
       id: "h-metaxlab",
       category: "leadership",
-      badgeZh: "团队管理 · 体育 · 英语",
-      badgeEn: "Leadership · Athletics · IELTS",
+      badgeZh: "团队负责人证明 · 含备案表",
+      badgeEn: "Team Lead Proof · Certified",
       date: "2025.07 – 至今",
-      titleZh: "MetaXlab 本科生负责人 · 国家一级运动员 · 雅思 6.5",
-      titleEn: "MetaXlab Undergrad Lead · National 1st-Class Sprinter · IELTS 6.5",
-      detailZh: "统筹 MetaXlab 实验室 AI 与区块链研发分工与竞赛申报；短跑国家一级运动员，具备高强度目标拆解与推进习惯。",
-      detailEn: "Leading MetaXlab undergraduate AI/Blockchain R&D; National 1st-Class Sprinter; IELTS 6.5."
+      titleZh: "MeteXlab 团队负责人 · 曾获国家一级短跑运动员 · 雅思 6.5",
+      titleEn: "MeteXlab Team Lead · Former National 1st-Class Sprinter · IELTS 6.5",
+      detailZh: "任广东工业大学自动化学院 MeteXlab 学生创新创业团队队长/负责人，统筹 16 人团队 AI 与区块链科研分工及竞赛申报（附学院红章备案表）；曾获国家一级短跑运动员称号，具备高强度目标拆解与执行习惯。",
+      detailEn: "Captain/Lead of MeteXlab innovation team (16 members, School of Automation, GDUT, official stamped filing attached); Former National 1st-Class Sprinter; IELTS 6.5.",
+      hasGallery: true,
+      galleryImages: ["assets/metexlab-proof-p1.jpg", "assets/metexlab-proof-p2.jpg"],
+      galleryCaptionsZh: [
+        "广东工业大学自动化学院 MeteXlab 团队信息备案表（队长/负责人：李兆晋 · 16 人团队，学号/电话/邮箱已脱敏）",
+        "团队科研与竞赛成果汇总及自动化学院「同意备案」红章批复（2025-10-23）"
+      ]
     }
   ],
 
@@ -958,10 +1027,10 @@ window.PORTFOLIO_DATA = {
     },
     {
       period: "2025.07 – 至今",
-      orgZh: "MetaXlab 学生创新创业团队",
-      orgEn: "MetaXlab Innovation Team",
-      roleZh: "本科生负责人 · 组织 AI 与区块链方向项目、研发分工与竞赛申报",
-      roleEn: "Undergraduate Lead · Coordinating AI & Blockchain R&D and Competitions"
+      orgZh: "MeteXlab 学生创新创业团队",
+      orgEn: "MeteXlab Innovation Team",
+      roleZh: "队长 / 团队负责人（自动化学院备案）· 统筹 16 人团队 AI 与区块链项目研发及竞赛申报",
+      roleEn: "Team Captain & Lead (School-Certified) · Coordinating 16-Member AI & Blockchain R&D"
     },
     {
       period: "2023.09 – 2027.06",
@@ -976,7 +1045,7 @@ window.PORTFOLIO_DATA = {
     { groupZh: "Agent 运行时与工作流编排", groupEn: "Agent Runtime & Orchestration", items: ["Context Engineering (预算裁剪/记忆压缩)", "Harness Engineering (沙箱/权限/脱敏)", "LangGraph (StateGraph / HITL / SqliteSaver)", "MCP Server / Client & Skills", "RAG (Milvus / BGE / 引用溯源与拒答)", "离线 Eval & Badcase 复盘"] },
     { groupZh: "端边轻量化与部署 (端云权衡)", groupEn: "Edge & Cloud Deployment", items: ["YOLOv5 / YOLOv8", "RKNN-Toolkit2 (INT8)", "TensorRT (FP16 / INT8 混合精度)", "L1 通道剪枝 / 知识蒸馏", "RTSP + FFmpeg 硬解码", "FastAPI / Docker / SSE"] },
     { groupZh: "全栈与图计算", groupEn: "Systems & Graph", items: ["Python / TypeScript", "React / Vue", "SQLite3 / PostgreSQL / MySQL", "NetworkX", "C / C++", "AI Coding (Cursor / Claude Code / SDD)"] },
-    { groupZh: "科研与商业交付素质", groupEn: "Research & FDE Delivery", items: ["端到端 PoC 到上线交付", "实验对照与消融设计", "IEEE 学术写作", "雅思 6.5", "团队统筹 (ENTJ)", "国家一级短跑运动员"] }
+    { groupZh: "科研与商业交付素质", groupEn: "Research & FDE Delivery", items: ["端到端 PoC 到上线交付", "实验对照与消融设计", "IEEE 学术写作", "雅思 6.5", "团队统筹 (ENTJ)", "曾获国家一级短跑运动员"] }
   ],
 
   roadmapItems: [
