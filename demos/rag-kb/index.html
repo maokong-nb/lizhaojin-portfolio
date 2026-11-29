@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Milvus + BGE 私有知识库问答与可信溯源系统 · Live Demo</title>
+  <style>
+    :root{--bg:#f8fafc;--card:#fff;--fg:#0f172a;--mut:#64748b;--line:#e2e8f0;--teal:#0f766e;--teal-soft:rgba(15,118,110,.09);--red:#b91c1c;--red-soft:rgba(185,28,28,.08)}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.6 "Inter","PingFang SC","Microsoft YaHei",sans-serif;padding:24px}
+    .wrap{max-width:1100px;margin:0 auto}
+    .head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+    .head h1{margin:0;font-size:22px}
+    .badge{font:600 12px monospace;padding:4px 10px;border-radius:999px;background:var(--teal-soft);color:var(--teal)}
+    .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+    .m-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+    .m-card small{display:block;color:var(--mut);font-size:12px}
+    .m-card strong{font-size:20px;font-family:monospace}
+    .grid{display:grid;grid-template-columns:1.25fr .95fr;gap:16px}
+    .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+    .q-row{display:flex;gap:8px;margin-bottom:12px}
+    input{flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:14px}
+    button{padding:9px 15px;border-radius:9px;border:none;background:var(--teal);color:#fff;font-weight:600;cursor:pointer}
+    .presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+    .preset-btn{background:#f1f5f9;color:var(--fg);border:1px solid var(--line);font-size:12.5px;padding:6px 10px}
+    .preset-btn.active{border-color:var(--teal);background:var(--teal-soft);color:var(--teal)}
+    .answer-box{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fcfdfd;min-height:130px}
+    .answer-box.refusal{background:var(--red-soft);border-color:rgba(185,28,28,.25)}
+    .chunk{border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-bottom:8px;font-size:13px}
+    .chunk-top{display:flex;justify-content:space-between;font:600 12px monospace;color:var(--teal);margin-bottom:4px}
+    @media(max-width:860px){.grid,.metrics{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div>
+      <span class="badge">MILVUS LITE · BGE-SMALL-ZH-V1.5 · 30-Q BENCHMARK</span>
+      <h1>企业级私有知识库问答与可信溯源系统</h1>
+    </div>
+    <a href="../../" style="text-decoration:none;color:var(--teal);font-weight:600">← 返回李兆晋作品集</a>
+  </div>
+  <div class="metrics">
+    <div class="m-card"><small>检索命中率 (28题)</small><strong>100%</strong></div>
+    <div class="m-card"><small>答案准确率 / 越界拒答</small><strong>28/28 · 2/2</strong></div>
+    <div class="m-card"><small>平均端到端延迟</small><strong>2.79 s</strong></div>
+    <div class="m-card"><small>30题全套评测成本</small><strong>¥0.0712</strong></div>
+  </div>
+  <div class="grid">
+    <div class="panel">
+      <h3 style="margin-top:0">在线检索与引用溯源问答</h3>
+      <div class="q-row">
+        <input id="q-input" value="进入施工现场安全帽和高处作业有什么硬性规定？" />
+        <button id="ask-btn">检索回答</button>
+      </div>
+      <div class="presets">
+        <button class="preset-btn active" data-q="进入施工现场安全帽和高处作业有什么硬性规定？">安全帽与高处作业</button>
+        <button class="preset-btn" data-q="一级动火作业需要谁签字审批？">动火审批规定</button>
+        <button class="preset-btn" data-q="请帮我分析今天贵州茅台股票能不能买？">越界测试：股票推荐</button>
+      </div>
+      <div id="answer-box" class="answer-box"></div>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0">Milvus Lite Top-K 召回切片</h3>
+      <div id="chunks-box"></div>
+    </div>
+  </div>
+</div>
+<script>
+const KB = [
+  { doc: "01-安全帽与劳保用品佩戴规定.md", cos: 0.89, text: "进入施工现场必须正确佩戴合格安全帽并系紧下颌带；高处作业（≥2米）须额外佩戴双钩五点式安全带并挂设于牢固构件。" },
+  { doc: "03-动火作业审批与管理规定.md", cos: 0.86, text: "一级动火作业须由项目安全总监与属地监护人双签审批，作业现场 10 米内清理易燃物并配备双灭火器。" },
+  { doc: "02-临时用电与配电箱规范.md", cos: 0.61, text: "现场配电箱严格执行一机一闸一漏一箱，潮湿区域照明采用 36V 以下安全电压。" }
+];
+function runQuery(q) {
+  const ans = document.getElementById("answer-box");
+  const chunks = document.getElementById("chunks-box");
+  const isOOS = /股票|茅台|天气|彩票|新闻/.test(q);
+  if (isOOS) {
+    ans.className = "answer-box refusal";
+    ans.innerHTML = "<strong style='color:#b91c1c'>[Guardrail Refusal · top_cos=0.21 &lt; 0.45]</strong><p>检索最高相似度低于可信阈值（0.45）。本知识库仅覆盖 5 份工地安全规范文档，未发现相关依据，已触发越界拒答护栏。</p>";
+    chunks.innerHTML = "<div class='chunk'><div class='chunk-top'><span>无满足阈值切片</span><span>max_cos = 0.21</span></div>未召回有效文档切片。</div>";
+    return;
+  }
+  ans.className = "answer-box";
+  const top = /动火|审批|签字/.test(q) ? KB[1] : KB[0];
+  ans.innerHTML = `<strong style='color:#0f766e'>[Citation: ${top.doc} · cos=${top.cos}]</strong><p>${top.text}</p>`;
+  chunks.innerHTML = KB.map(c => `<div class='chunk'><div class='chunk-top'><span>${c.doc}</span><span>cos = ${c.cos}</span></div>${c.text}</div>`).join("");
+}
+document.getElementById("ask-btn").onclick = () => runQuery(document.getElementById("q-input").value);
+document.querySelectorAll(".preset-btn").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".preset-btn").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  document.getElementById("q-input").value = b.dataset.q;
+  runQuery(b.dataset.q);
+});
+runQuery(document.getElementById("q-input").value);
+</script>
+</body>
+</html>

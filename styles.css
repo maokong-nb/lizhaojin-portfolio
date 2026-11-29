@@ -1475,6 +1475,18 @@ button { font-family: inherit; cursor: pointer; }
 .rag-bar-val { font-family: var(--mono); font-weight: 700; color: var(--fg); text-align: right; }
 
 .atlas-foot-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.demo-link-btn {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 7px;
+  background: var(--cuhk);
+  border: 1px solid var(--cuhk);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.demo-link-btn:hover { opacity: 0.9; transform: translateY(-1px); }
 .repo-link-btn {
   font-family: var(--mono);
   font-size: 12px;

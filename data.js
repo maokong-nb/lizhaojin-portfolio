@@ -301,6 +301,7 @@ window.PORTFOLIO_DATA = {
         { val: "0.41 → 0.81", labelZh: "RK3588 夜间 INT8 修复 + LangGraph HITL OTA", labelEn: "Nighttime mAP Recovery + LangGraph HITL OTA" }
       ],
       diagramType: "edge",
+      demoUrl: "demos/edge-vision/",
       repoUrl: "https://github.com/maokong-nb/edge-vision-fde-copilot",
       shots: [
         "assets/edge-fde-main.png",
@@ -451,6 +452,7 @@ window.PORTFOLIO_DATA = {
         { val: "6.06×", labelZh: "可疑 vs 正常账户风险区分度（LangGraph HITL）", labelEn: "Mean Risk Separation (LangGraph HITL)" }
       ],
       diagramType: "aml",
+      demoUrl: "demos/aml-graph/",
       repoUrl: "https://github.com/maokong-nb/aml-graph-copilot",
       shots: [
         "assets/aml-copilot-main.png",
@@ -520,6 +522,7 @@ window.PORTFOLIO_DATA = {
       statusZh: "已部署 FastAPI + MCP 全栈系统 · 31 项单测 & 5/5 在线评测通过",
       statusEn: "Deployed FastAPI + MCP System · 31 Unit Tests & 5/5 Online Eval Passed",
       chips: ["MCP Server", "FastAPI", "Pareto Solver", "Monte Carlo", "Leaflet Map"],
+      demoUrl: "demos/bay-transit/",
       repoUrl: "https://github.com/maokong-nb/bay-transit-agent",
       shots: [
         "assets/bay-demo.png",
@@ -574,6 +577,7 @@ window.PORTFOLIO_DATA = {
       statusZh: "已部署 FastAPI + SSE 交互工作台 · 离线单测 & 5/5 治理评测通过",
       statusEn: "Deployed FastAPI + SSE Studio · 7/7 WebUI Tests & 5/5 Safety Evals",
       chips: ["Agent Loop", "Capability Policy", "Sandbox Diff", "SSE Trace", "Evals"],
+      demoUrl: "demos/miniclaw/",
       repoUrl: "https://github.com/maokong-nb/mini-openclaw-harness",
       shots: [
         "assets/harness-ui-main.png",
@@ -624,6 +628,7 @@ window.PORTFOLIO_DATA = {
       statusZh: "32 项单测通过（含 5 项 LangGraph HITL/断点测试）· 已部署 /rsi",
       statusEn: "32 Unit Tests Passed (incl. 5 LangGraph HITL Tests) · Deployed at /rsi",
       chips: ["LangGraph", "SqliteSaver", "HITL Interrupt", "RSI", "FastAPI"],
+      demoUrl: "demos/campaign-studio/",
       repoUrl: "https://github.com/maokong-nb/campaign-studio",
       shots: [
         "assets/campaign-rsi.png",
@@ -677,6 +682,7 @@ window.PORTFOLIO_DATA = {
       statusZh: "30 题评测集 100% 检索命中 · 28/28 答案命中 · 2/2 拒答",
       statusEn: "30-Q Eval: 100% Retrieval · 28/28 Answer · 2/2 Refusal",
       chips: ["Milvus Lite", "bge-small-zh-v1.5", "RAG Eval", "Citation"],
+      demoUrl: "demos/rag-kb/",
       repoUrl: "https://github.com/maokong-nb/rag-private-knowledge-base",
       hasRagVisual: true,
       shots: [],

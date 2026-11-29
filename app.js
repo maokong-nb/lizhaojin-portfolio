@@ -392,7 +392,7 @@
     const container = document.getElementById("selected-work-list");
     container.innerHTML = D.selectedWork
       .map((w, idx) => {
-        const rev = idx % 2 === 1 ? "reverse" : "";
+        const rev = "";
         const tag = lang === "zh" ? w.tagZh : w.tagEn;
         const title = lang === "zh" ? w.titleZh : w.titleEn;
         const summary = lang === "zh" ? w.summaryZh : w.summaryEn;
@@ -420,6 +420,7 @@
             <div class="kpi-pair">${kpis}</div>
             <div class="work-copy-actions">
               <button class="case-btn" type="button" data-case-id="${w.id}">${t("readCaseStudy")}</button>
+              ${w.demoUrl ? `<a class="demo-link-btn" href="${w.demoUrl}" target="_blank" rel="noopener">${lang === "zh" ? "在线演示 ↗" : "Live Demo ↗"}</a>` : ""}
               ${w.repoUrl ? `<a class="repo-link-btn" href="${w.repoUrl}" target="_blank" rel="noopener">GitHub ↗</a>` : ""}
             </div>
           </div>
@@ -504,6 +505,7 @@
             <span class="atlas-status">${status}</span>
             <div class="atlas-foot-actions">
               <button class="case-btn" type="button" data-atlas-id="${a.id}">${t("readCaseStudy")}</button>
+              ${a.demoUrl ? `<a class="demo-link-btn" href="${a.demoUrl}" target="_blank" rel="noopener">${lang === "zh" ? "在线演示 ↗" : "Live Demo ↗"}</a>` : ""}
               ${a.repoUrl ? `<a class="repo-link-btn" href="${a.repoUrl}" target="_blank" rel="noopener">GitHub ↗</a>` : ""}
             </div>
           </div>

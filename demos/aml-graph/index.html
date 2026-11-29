@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <script src="demo-shim.js"></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AML Graph Copilot · 营业部可疑交易图智能与合规复核工作台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-outer:
+        radial-gradient(circle at 72% 24%, rgba(196, 132, 72, 0.42) 0%, transparent 44%),
+        radial-gradient(circle at 24% 68%, rgba(71, 85, 105, 0.35) 0%, transparent 48%),
+        linear-gradient(145deg, #c2c5ca 0%, #9ea3ab 52%, #7d838c 100%);
+      --paper: #ffffff;
+      --paper-alt: #f6f7f9;
+      --tile-active: #eceef2;
+      --ink: #1b1d21;
+      --body: #3e434d;
+      --mut: #8b919c;
+      --line: #eceef2;
+      --teal: #2c3540;
+      --teal-soft: #eff1f4;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --bad: #b91c1c;
+      --bad-soft: #fee2e2;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+      --sans: "Plus Jakarta Sans", "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 42px 26px 28px;
+      background: var(--bg-outer); color: var(--body);
+      font: 13px/1.55 var(--sans);
+    }
+    .editorial-shell {
+      max-width: 1380px; margin: 0 auto; background: var(--paper);
+      box-shadow: 0 34px 90px rgba(15, 23, 42, 0.24);
+      display: grid; grid-template-columns: 58px minmax(0, 1fr) 375px;
+      min-height: 810px; border-radius: 3px; overflow: visible;
+    }
+    @media (max-width: 1120px) {
+      .editorial-shell { grid-template-columns: 1fr; }
+      .icon-rail { display: none; }
+    }
+    .icon-rail {
+      background: #fff; border-right: 1px solid var(--line);
+      display: flex; flex-direction: column; align-items: center; padding: 22px 0; gap: 20px;
+    }
+    .rail-logo {
+      width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--ink);
+      display: grid; place-items: center; font: 700 9.5px var(--mono); color: var(--ink);
+    }
+    .rail-icon {
+      width: 34px; height: 34px; border-radius: 6px; display: grid; place-items: center;
+      color: var(--mut); text-decoration: none; border: none; background: transparent; cursor: pointer;
+      font-size: 14px; transition: all .15s;
+    }
+    .rail-icon:hover, .rail-icon.active { background: var(--paper-alt); color: var(--ink); }
+
+    .center-stage { padding: 0 28px 26px; min-width: 0; background: #fff; }
+
+    /* Signature Overlapping Editorial Hero (Ref 1 "Penggembara Senja") */
+    .hero-banner {
+      position: relative; margin-top: -26px; margin-bottom: 22px; overflow: hidden;
+      background:
+        radial-gradient(circle at 78% 36%, rgba(235, 160, 82, 0.56) 0%, rgba(196, 122, 58, 0.18) 38%, transparent 64%),
+        linear-gradient(120deg, #545b63 0%, #373d45 48%, #23272e 100%);
+      color: #fff; padding: 34px 34px 0;
+      box-shadow: 0 24px 54px rgba(15, 20, 28, 0.28);
+    }
+    .hero-art {
+      position: absolute; right: 0; bottom: 52px; width: 62%; height: 85%;
+      pointer-events: none; opacity: 0.42;
+    }
+    .hero-watermark {
+      position: absolute; right: 24px; bottom: 44px;
+      font: 700 92px/0.9 var(--sans); color: rgba(255,255,255,0.10);
+      letter-spacing: -0.05em; pointer-events: none; user-select: none;
+    }
+    .hero-banner h1 {
+      position: relative; z-index: 2; margin: 0; font-size: 31px; font-weight: 500;
+      line-height: 1.15; letter-spacing: -0.025em; color: #fff;
+    }
+    .hero-sub {
+      position: relative; z-index: 2; margin: 10px 0 6px; font-size: 12px;
+      color: rgba(255,255,255,0.74); font-weight: 400;
+    }
+    .hero-stats {
+      position: relative; z-index: 2; display: flex; gap: 16px; margin-bottom: 22px;
+      font: 500 11px var(--mono); color: rgba(255,255,255,0.72);
+    }
+    .hero-actions {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1fr 1fr; margin: 0 -34px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+      background: rgba(26, 30, 36, 0.42); backdrop-filter: blur(10px);
+    }
+    .hero-action-btn {
+      border: none; background: transparent; color: rgba(255,255,255,0.92); padding: 14px 26px;
+      font: 500 12px var(--sans); cursor: pointer; text-align: left;
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; transition: background .15s;
+    }
+    .hero-action-btn + .hero-action-btn { border-left: 1px solid rgba(255,255,255,0.14); }
+    .hero-action-btn:hover { background: rgba(255,255,255,0.08); }
+
+    /* Clean Horizontal Strip ("Rekomendasi" Style) */
+    .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 16px 0 10px; flex-wrap: wrap; }
+    .sec-title { margin: 0; font-size: 14px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+    .tag { font: 600 10px var(--mono); padding: 2px 7px; border-radius: 3px; background: var(--teal-soft); color: var(--ink); }
+    .tag.ok { background: #ecfdf5; color: #065f46; }
+    .tag.amber { background: var(--amber-soft); color: var(--amber); }
+    .tag.bad { background: var(--bad-soft); color: var(--bad); }
+
+    .rec-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 14px; }
+    @media (max-width: 820px) { .rec-strip { grid-template-columns: repeat(3, 1fr); } }
+    .rec-strip button {
+      border: 1px solid var(--line); border-radius: 3px; background: #fff; padding: 8px 10px;
+      font: 500 11.5px var(--sans); color: var(--body); text-align: left; cursor: pointer; transition: all .15s;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .rec-strip button:hover { background: var(--paper-alt); border-color: #d4d7de; color: var(--ink); }
+
+    button {
+      font: 500 11.5px var(--sans); border-radius: 3px; padding: 6px 11px; cursor: pointer;
+      border: 1px solid var(--line); background: var(--paper-alt); color: var(--ink); transition: all .15s;
+    }
+    button:hover { border-color: #c5c8d0; background: #fff; }
+    button.active, button.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    button.danger { background: var(--bad); color: #fff; border-color: var(--bad); }
+
+    .graph-box {
+      border: 1px solid var(--line); border-radius: 3px;
+      background: radial-gradient(#e5e7eb 1px, transparent 1px) 0 0 / 18px 18px, #fcfcfd;
+      overflow: hidden;
+    }
+    #graph-svg { width: 100%; height: 325px; display: block; }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; font-size: 11px; color: var(--mut); }
+    .leg { display: inline-flex; align-items: center; gap: 5px; }
+    .leg i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+
+    .sliders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+    @media (max-width: 720px) { .sliders { grid-template-columns: 1fr; } }
+    .sl-box { background: var(--paper-alt); border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; font-size: 11px; }
+    .sl-box strong { font-family: var(--mono); color: var(--ink); }
+    input[type="range"] { accent-color: #374151; }
+
+    .invest-strip { margin-top: 14px; padding: 14px; border: 1px solid var(--line); border-radius: 3px; background: var(--paper-alt); }
+    .kpi-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+    .kpi { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; }
+    .kpi small { display: block; font-size: 10.5px; color: var(--mut); }
+    .kpi strong { font: 700 14px var(--mono); color: var(--ink); }
+    .lg-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 10px 0; }
+    .lg-node { border: 1px solid var(--line); border-radius: 3px; padding: 6px; font-size: 10.5px; background: #fff; text-align: center; color: var(--mut); }
+    .lg-node.done { border-color: #10b981; background: #ecfdf5; color: #065f46; font-weight: 600; }
+    .lg-node.wait { border-color: #d97706; background: #fffbeb; color: #92400e; font-weight: 700; }
+    .hitl-card { border: 1px solid #f59e0b; background: #fffbeb; border-radius: 3px; padding: 12px; margin-top: 10px; }
+    .clause { font-size: 11.5px; background: #fff; border: 1px solid #fde68a; border-radius: 3px; padding: 7px 9px; margin-top: 6px; }
+    .sar-card { border: 1px solid #10b981; background: #ecfdf5; border-radius: 3px; padding: 12px; margin-top: 10px; font-size: 12px; }
+
+    /* Right Clean Sidebar ("Kategori" 2x3 Soft Tiles + "Top Podcaster" Avatar List) */
+    .right-rail { background: #fafbfc; border-left: 1px solid var(--line); padding: 24px 22px; min-width: 0; }
+    .tile-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+      background: var(--line); border: 1px solid var(--line); border-radius: 3px; overflow: hidden; margin-bottom: 20px;
+    }
+    .tile-grid button {
+      border: none; border-radius: 0; background: #fff; padding: 16px 8px;
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+      font-size: 11.5px; font-weight: 500; color: var(--body); text-align: center;
+    }
+    .tile-grid button:hover { background: #f3f4f7; }
+    .tile-grid button.active { background: #eaecef; color: var(--ink); font-weight: 700; }
+    .tile-grid button svg { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.6; opacity: 0.78; }
+    .tile-grid button span { font: 500 10px var(--mono); color: var(--mut); }
+
+    .side-card { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 14px; margin-bottom: 16px; }
+    .pill { font: 500 10.5px var(--sans); padding: 4px 8px; border-radius: 3px; border: 1px solid var(--line); background: var(--paper-alt); color: var(--body); }
+    .pill:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    /* Clean Editorial Account List (No noisy Excel table!) */
+    .top-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    .top-table thead { display: none; }
+    .top-table tr { cursor: pointer; border-bottom: 1px solid var(--line); transition: background .12s; }
+    .top-table tr:last-child { border-bottom: none; }
+    .top-table tr:hover { background: #f3f5f8; }
+    .top-table td { padding: 8px 4px; vertical-align: middle; }
+    .top-table td:first-child { font-weight: 700; color: var(--ink); width: 64px; font-family: var(--mono); }
+    .top-table td:nth-child(2) { color: var(--mut); }
+    .top-table td:nth-child(3) { font-family: var(--mono); color: var(--mut); font-size: 10.5px; text-align: right; }
+    .top-table td:last-child { text-align: right; width: 62px; }
+
+    .eval-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin-top: 8px; }
+    .eval-item { border: 1px solid var(--line); border-radius: 3px; padding: 8px 10px; background: var(--paper-alt); font-size: 11.5px; }
+    .eval-item strong { display: block; color: var(--ink); margin-bottom: 2px; }
+  </style>
+</head>
+<body>
+  <div class="editorial-shell">
+    <aside class="icon-rail" aria-label="Workspace Navigation">
+      <div class="rail-logo">AML</div>
+      <button class="rail-icon active" type="button" title="图谱穿透">◎</button>
+      <button class="rail-icon" type="button" title="合规评测" onclick="document.getElementById('eval-btn').click()">⊞</button>
+      <button class="rail-icon" type="button" title="Graph-RAG" onclick="document.getElementById('rag-input').focus()">⌘</button>
+      <a class="rail-icon" href="/docs" target="_blank" title="API 文档">↗</a>
+    </aside>
+
+    <main class="center-stage">
+      <section class="hero-banner">
+        <svg class="hero-art" viewBox="0 0 420 220" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 220 L80 130 L165 170 L245 75 L340 140 L420 45 L420 220 Z" fill="rgba(255,255,255,0.10)"/>
+          <path d="M120 220 L215 110 L295 165 L370 90 L420 120 L420 220 Z" fill="rgba(217,140,74,0.22)"/>
+        </svg>
+        <div class="hero-watermark">01</div>
+        <h1>AML Graph<br/>Copilot</h1>
+        <p class="hero-sub">营业部可疑交易图智能与合规复核工作台 · 100% 模拟数据</p>
+        <div class="hero-stats">
+          <span id="kpi-hit">核心命中: 14/14</span>
+          <span id="kpi-sep">区分度: 6.1×</span>
+        </div>
+        <div class="hero-actions">
+          <button class="hero-action-btn" id="propose-btn" type="button">
+            <span>◎ 启动 LangGraph 合规调查 (Propose SAR)</span>
+          </button>
+          <button class="hero-action-btn" id="eval-btn" type="button">
+            <span>⊞ 合规边界评测 (/api/eval)</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="side-card" id="eval-panel" hidden>
+        <div class="sec-head" style="margin-top:0">
+          <h2 class="sec-title">原型准确率与合规边界评测 <span class="tag" id="eval-sum">--</span></h2>
+          <button type="button" id="eval-close">收起</button>
+        </div>
+        <div class="eval-grid" id="eval-grid"></div>
+      </section>
+
+      <div class="sec-head" style="margin-top:4px">
+        <h2 class="sec-title">重点穿透账户</h2>
+        <span class="tag" id="graph-meta">69 账户 · 117 有向边</span>
+      </div>
+      <div class="rec-strip" id="quick-accounts">
+        <button type="button" data-acc="G0">G0 团伙头目</button>
+        <button type="button" data-acc="G2">G2 紧密团伙</button>
+        <button type="button" data-acc="F_HUB">F_HUB 漏斗</button>
+        <button type="button" data-acc="D_SRC">D_SRC 扇出</button>
+        <button type="button" data-acc="B_PASS">B_PASS 过桥</button>
+        <button type="button" data-acc="N003">N003 误报样本</button>
+      </div>
+
+      <div class="graph-box">
+        <svg id="graph-svg" viewBox="40 20 720 400"></svg>
+      </div>
+      <div class="legend">
+        <span class="leg"><i style="background:#ef4444"></i> 资金漏斗</span>
+        <span class="leg"><i style="background:#f59e0b"></i> 资金扇出</span>
+        <span class="leg"><i style="background:#3b82f6"></i> 环形回路</span>
+        <span class="leg"><i style="background:#8b5cf6"></i> 中转节点</span>
+        <span class="leg"><i style="background:#0f766e"></i> 紧密团伙</span>
+        <span class="leg"><i style="background:#94a3b8"></i> 正常上下文</span>
+      </div>
+
+      <div class="sliders">
+        <div class="sl-box">
+          <label>传播系数 α：<strong id="alpha-v">0.60</strong></label>
+          <input type="range" id="alpha" min="0" max="0.9" step="0.05" value="0.6" style="width:100%" />
+        </div>
+        <div class="sl-box">
+          <label>时间衰减半衰期：<strong id="hl-v">60 天</strong></label>
+          <input type="range" id="hl" min="15" max="180" step="15" value="60" style="width:100%" />
+        </div>
+        <div class="sl-box">
+          <label>信任锚点抑制：<strong id="anch-v">0.70</strong></label>
+          <input type="range" id="anch" min="0.2" max="1.0" step="0.05" value="0.7" style="width:100%" />
+        </div>
+      </div>
+
+      <section class="invest-strip">
+        <div class="sec-head" style="margin-top:0">
+          <h2 class="sec-title">LangGraph 5 节点合规审查链路 <span class="tag amber" id="acc-badge">G0</span></h2>
+          <a href="/docs" target="_blank" style="font:500 11px var(--mono);color:var(--mut);text-decoration:none">API 文档 ↗</a>
+        </div>
+        <div class="kpi-3">
+          <div class="kpi"><small>传播后风险分</small><strong id="acc-score">--</strong></div>
+          <div class="kpi"><small>结构种子分</small><strong id="acc-seed">--</strong></div>
+          <div class="kpi"><small>总流入 / 流出</small><strong id="acc-flow" style="font-size:12.5px">--</strong></div>
+        </div>
+        <div id="acc-reason" style="font-size:12px;background:#fff;padding:9px 11px;border-radius:4px;border:1px solid var(--line)">点击上方图谱节点查看穿透详情。</div>
+        <div class="lg-strip" id="lg-strip"></div>
+
+        <div class="hitl-card" id="hitl-card" hidden>
+          <strong style="color:#92400e">⏸ HITL 合规官复核门（LangGraph interrupt）</strong>
+          <div id="hitl-clauses"></div>
+          <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+            <button class="primary" id="btn-confirm" type="button">✓ 确认可疑 · 生成 SAR 初稿</button>
+            <button class="danger" id="btn-dismiss" type="button">✕ 标记正常误报（排除）</button>
+          </div>
+        </div>
+        <div class="sar-card" id="sar-card" hidden></div>
+      </section>
+    </main>
+
+    <aside class="right-rail">
+      <div class="sec-head" style="margin-top:0">
+        <h2 class="sec-title">洗钱结构图谱分类</h2>
+      </div>
+      <div class="tile-grid" id="pattern-filters">
+        <button type="button" class="active" data-pat="all">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          全部结构<span>69 Nodes</span>
+        </button>
+        <button type="button" data-pat="紧密团伙">
+          <svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><circle cx="12" cy="16" r="3"/></svg>
+          紧密团伙<span>Clique</span>
+        </button>
+        <button type="button" data-pat="环形回路">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v4l3-2"/></svg>
+          环形回路<span>Cycle</span>
+        </button>
+        <button type="button" data-pat="资金漏斗">
+          <svg viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg>
+          资金漏斗<span>Funnel</span>
+        </button>
+        <button type="button" data-pat="资金扇出">
+          <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 12l10-6M7 12h10M7 12l10 6"/></svg>
+          资金扇出<span>Fan-out</span>
+        </button>
+        <button type="button" data-pat="中转节点">
+          <svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+          中转节点<span>Pass</span>
+        </button>
+      </div>
+
+      <section class="side-card">
+        <div class="sec-head" style="margin-top:0">
+          <h2 class="sec-title">Graph-RAG 问答 &amp; NL2SQL</h2>
+          <span class="tag">/api/query</span>
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px" id="rag-presets">
+          <button type="button" class="pill" data-q="为什么 N003 被误报？">N003 误报？</button>
+          <button type="button" class="pill" data-q="G0 环路与团伙证据">G0 团伙证据</button>
+          <button type="button" class="pill" data-q="查询境外加密货币账户 XYZ999">越界 XYZ999</button>
+          <button type="button" class="pill" data-nl2sql="统计各类洗钱模式账户数">NL2SQL 统计</button>
+          <button type="button" class="pill" data-nl2sql="查询风险分大于0.8的账户">高风险&gt;0.8</button>
+        </div>
+        <div style="display:flex;gap:6px">
+          <input id="rag-input" type="text" placeholder="输入账户或模式（如 G0 / 环路）..." style="flex:1;padding:7px 9px;border:1px solid var(--line);border-radius:4px;font-size:12px;font-family:inherit" />
+          <button class="primary" id="rag-ask-btn" type="button">检索</button>
+        </div>
+        <div id="rag-result" hidden style="margin-top:10px;font-size:12px;background:var(--paper-alt);border:1px solid var(--line);border-radius:4px;padding:9px 10px"></div>
+      </section>
+
+      <section class="side-card" style="margin-bottom:0">
+        <div class="sec-head" style="margin-top:0">
+          <h2 class="sec-title">Top 风险账户排行</h2>
+          <span style="font:500 11px var(--mono);color:var(--mut)">Click to Focus</span>
+        </div>
+        <table class="top-table">
+          <thead><tr><th>账户</th><th>角色/模式</th><th>入/出</th><th>风险分</th></tr></thead>
+          <tbody id="top-tbody"></tbody>
+        </table>
+      </section>
+    </aside>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const PAT_COLOR = {
+      "资金漏斗": "#ef4444", "资金扇出": "#f59e0b", "环形回路": "#3b82f6",
+      "中转节点": "#8b5cf6", "紧密团伙": "#0f766e", "正常": "#94a3b8"
+    };
+    let graphData = { nodes: [], edges: [], stats: {} }, lgNodes = [];
+    let selectedAcc = "G0", activePat = "all", activeThread = null;
+    let triageStats = { confirmed: 0, dismissed: 0 };
+
+    function renderLgStrip(done = [], waitId = null) {
+      $("lg-strip").innerHTML = lgNodes.map(n => {
+        const cls = n.id === waitId ? "wait" : (done.includes(n.id) ? "done" : "");
+        return `<div class="lg-node ${cls}">${n.label}</div>`;
+      }).join("");
+    }
+
+    function drawGraph() {
+      const svg = $("graph-svg");
+      const nodes = graphData.nodes;
+      if (!nodes.length) return;
+      const xs = nodes.map(n => n.x), ys = nodes.map(n => n.y);
+      const minX = Math.min(...xs) - 0.4, maxX = Math.max(...xs) + 0.4;
+      const minY = Math.min(...ys) - 0.4, maxY = Math.max(...ys) + 0.4;
+      const sx = x => 40 + ((x - minX) / Math.max(0.1, maxX - minX)) * 720;
+      const sy = y => 405 - ((y - minY) / Math.max(0.1, maxY - minY)) * 370;
+
+      const nodeMap = Object.fromEntries(nodes.map(n => [n.id, n]));
+      const egoIds = new Set([selectedAcc]);
+      graphData.edges.forEach(e => {
+        if (e.src === selectedAcc || e.dst === selectedAcc) { egoIds.add(e.src); egoIds.add(e.dst); }
+      });
+
+      let html = `<defs><marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#94a3b8"/></marker></defs>`;
+      graphData.edges.forEach(e => {
+        const a = nodeMap[e.src], b = nodeMap[e.dst];
+        if (!a || !b) return;
+        const isEgo = e.src === selectedAcc || e.dst === selectedAcc;
+        const op = isEgo ? 0.85 : (activePat === "all" ? 0.18 : 0.08);
+        const col = isEgo ? "#0f766e" : "#94a3b8";
+        html += `<line x1="${sx(a.x).toFixed(1)}" y1="${sy(a.y).toFixed(1)}" x2="${sx(b.x).toFixed(1)}" y2="${sy(b.y).toFixed(1)}" stroke="${col}" stroke-width="${isEgo ? 2.2 : 1}" opacity="${op}" marker-end="url(#arr)"><title>${e.src} → ${e.dst}: ¥${e.amount.toLocaleString()} (${e.last_date})</title></line>`;
+      });
+
+      nodes.forEach(n => {
+        const cx = sx(n.x).toFixed(1), cy = sy(n.y).toFixed(1);
+        const col = PAT_COLOR[n.pattern] || "#94a3b8";
+        const isSel = n.id === selectedAcc;
+        const isPatMatch = activePat === "all" || n.pattern === activePat || n.hits.includes(activePat);
+        const op = (isSel || egoIds.has(n.id)) ? 1 : (isPatMatch ? 0.82 : 0.18);
+        const r = isSel ? 11 : (n.role === "suspicious" ? 6 + n.score * 4 : 4.5);
+        html += `<g style="cursor:pointer" opacity="${op}" data-nid="${n.id}">
+          ${isSel ? `<circle cx="${cx}" cy="${cy}" r="16" fill="none" stroke="#d97706" stroke-width="2.5"/>` : ""}
+          <circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="${col}" stroke="#fff" stroke-width="1.4"><title>${n.id} (${n.pattern}) · 风险 ${n.score}</title></circle>
+          ${(isSel || n.score >= 0.45) ? `<text x="${cx}" y="${(Number(cy) - r - 4).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">${n.id}</text>` : ""}
+        </g>`;
+      });
+      svg.innerHTML = html;
+      svg.querySelectorAll("[data-nid]").forEach(g => { g.onclick = () => selectAccount(g.dataset.nid); });
+    }
+
+    function selectAccount(id) {
+      selectedAcc = id;
+      const n = graphData.nodes.find(x => x.id === id);
+      if (!n) return;
+      $("acc-badge").textContent = `${n.id} · ${n.pattern}`;
+      $("acc-score").textContent = n.score.toFixed(3);
+      $("acc-seed").textContent = n.seed.toFixed(3);
+      $("acc-flow").textContent = `¥${Math.round(n.in_amt/1000)}k / ¥${Math.round(n.out_amt/1000)}k`;
+      $("acc-reason").innerHTML = `<strong>预警依据：</strong>${n.reason}<br/><strong>命中结构：</strong>${n.hits.join("、") || "无直接结构命中（邻接传染/正常）"}`;
+      $("hitl-card").hidden = true;
+      $("sar-card").hidden = true;
+      renderLgStrip();
+      drawGraph();
+    }
+
+    async function runAnalyze() {
+      const body = {
+        alpha: Number($("alpha").value),
+        half_life_days: Number($("hl").value),
+        anchor_damping: Number($("anch").value),
+      };
+      $("alpha-v").textContent = body.alpha.toFixed(2);
+      $("hl-v").textContent = `${body.half_life_days} 天`;
+      $("anch-v").textContent = body.anchor_damping.toFixed(2);
+      graphData = await (await fetch("/api/analyze", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
+      })).json();
+      const st = graphData.stats;
+      $("kpi-hit").textContent = `核心命中: ${st.core_hit}/${st.core_total}`;
+      $("kpi-sep").textContent = `区分度: ${st.separation}×`;
+      $("graph-meta").textContent = `${st.total_accounts} 账户 · ${st.total_edges} 有向边`;
+
+      const top = [...graphData.nodes].sort((a, b) => b.score - a.score).slice(0, 10);
+      $("top-tbody").innerHTML = top.map(n => `
+        <tr data-acc="${n.id}">
+          <td><strong>${n.id}</strong></td>
+          <td>${n.pattern} (${n.role === "normal" ? "正常" : "可疑"})</td>
+          <td>${n.in_deg} / ${n.out_deg}</td>
+          <td><span class="tag ${n.score>=0.6?'bad':(n.score>=0.28?'amber':'')}">${n.score.toFixed(3)}</span></td>
+        </tr>`).join("");
+      $("top-tbody").querySelectorAll("tr").forEach(tr => { tr.onclick = () => selectAccount(tr.dataset.acc); });
+      selectAccount(selectedAcc);
+    }
+
+    $("propose-btn").onclick = async () => {
+      const res = await (await fetch("/api/investigate/propose", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ account_id: selectedAcc, alpha: Number($("alpha").value), half_life_days: Number($("hl").value), anchor_damping: Number($("anch").value) })
+      })).json();
+      activeThread = res.thread_id;
+      renderLgStrip(res.trace, "hitl_compliance_review");
+      const p = res.proposal || {};
+      const flowHtml = (p.top_ego_flows || []).length
+        ? `<div class="clause"><strong>关键资金流链条（Top ${p.top_ego_flows.length} / 共 ${p.ego_edges_count} 条边）：</strong>` +
+          p.top_ego_flows.map(e => `${e.src} → ${e.dst} (¥${e.amount.toLocaleString()} · ${e.count}次)`).join(" ； ") + `</div>`
+        : "";
+      $("hitl-clauses").innerHTML = flowHtml + (p.matched_clauses || []).map(c => `<div class="clause"><strong>${c.pattern}：</strong>${c.clause}</div>`).join("");
+      $("hitl-card").hidden = false;
+      $("sar-card").hidden = true;
+    };
+
+    async function decide(decision) {
+      const res = await (await fetch("/api/investigate/decide", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ thread_id: activeThread, decision, note: decision === "confirm_sar" ? "合规官复核确认可疑" : "正常业务误报排除" })
+      })).json();
+      if (decision === "confirm_sar") triageStats.confirmed += 1;
+      else triageStats.dismissed += 1;
+      renderLgStrip(res.trace);
+      $("hitl-card").hidden = true;
+      const s = res.sar_draft;
+      $("sar-card").innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <strong>${s.case_id} · ${s.verdict_label}</strong>
+          <span style="display:flex;gap:6px;align-items:center">
+            <span class="tag">已确认 ${triageStats.confirmed} · 已排除 ${triageStats.dismissed}</span>
+            <button type="button" id="btn-export-sar" style="font-size:11.5px;padding:3px 9px">导出 JSON</button>
+            <button type="button" id="btn-export-md" style="font-size:11.5px;padding:3px 9px">导出 Markdown 报告</button>
+          </span>
+        </div>
+        <div style="margin-top:4px">${s.reason}</div>
+        <div style="margin-top:6px;color:var(--mut);font-size:11.5px">${s.compliance_boundary}</div>`;
+      $("sar-card").hidden = false;
+      $("btn-export-sar").onclick = () => {
+        const blob = new Blob([JSON.stringify(res, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `${s.case_id || "sar-audit"}.json`;
+        a.click();
+      };
+      $("btn-export-md").onclick = () => {
+        const blob = new Blob([res.sar_markdown || ""], { type: "text/markdown;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `${s.case_id || "sar-report"}.md`;
+        a.click();
+      };
+    }
+
+    async function askGraphRag(q) {
+      if (!q.trim()) return;
+      $("rag-input").value = q;
+      const res = await (await fetch("/api/query", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query: q })
+      })).json();
+      const box = $("rag-result");
+      box.hidden = false;
+      if (!res.grounded) {
+        box.innerHTML = `<span class="tag amber">拒答护栏拦截</span> <span style="margin-left:6px">${res.refusal_reason}</span>`;
+        return;
+      }
+      const accHtml = res.matched_accounts.map(a =>
+        `<div style="margin-top:6px"><button type="button" class="pill" onclick="selectAccount('${a.id}')">${a.id} (${a.score.toFixed(3)})</button> ${a.reason}</div>`
+      ).join("");
+      const regHtml = res.regulations.map(r =>
+        `<div class="clause"><strong>${r.pattern}：</strong>${r.clause}</div>`
+      ).join("");
+      box.innerHTML = `<span class="tag ok">已溯源命中 ${res.matched_accounts.length} 个节点</span>${accHtml}${regHtml}`;
+    }
+
+    $("rag-ask-btn").onclick = () => askGraphRag($("rag-input").value);
+    $("rag-input").addEventListener("keydown", (e) => { if (e.key === "Enter") askGraphRag($("rag-input").value); });
+    $("rag-presets").querySelectorAll("button[data-q]").forEach(b => { b.onclick = () => askGraphRag(b.dataset.q); });
+    $("rag-presets").querySelectorAll("button[data-nl2sql]").forEach(b => {
+      b.onclick = async () => {
+        $("rag-input").value = b.dataset.nl2sql;
+        const res = await (await fetch("/api/nl2sql", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ query: b.dataset.nl2sql })
+        })).json();
+        const box = $("rag-result");
+        box.hidden = false;
+        if (res.blocked) {
+          box.innerHTML = `<span class="tag amber">SQL 护栏拦截</span> ${res.safety_reason}`;
+          return;
+        }
+        const ths = res.columns.map(c => `<th>${c}</th>`).join("");
+        const trs = res.rows.slice(0, 6).map(r => `<tr>${r.map(v => `<td>${v}</td>`).join("")}</tr>`).join("");
+        box.innerHTML = `<span class="tag ok">NL2SQL 只读执行 (${res.row_count} 行)</span>
+          <div style="font-family:var(--mono);font-size:11px;margin:6px 0;color:var(--fg)">${res.sql}</div>
+          <table class="top-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
+      };
+    });
+
+    $("btn-confirm").onclick = () => decide("confirm_sar");
+    $("btn-dismiss").onclick = () => decide("dismiss_fp");
+    ["alpha", "hl", "anch"].forEach(id => $(id).addEventListener("input", runAnalyze));
+    $("pattern-filters").querySelectorAll("button").forEach(b => {
+      b.onclick = () => {
+        $("pattern-filters").querySelectorAll("button").forEach(x => x.classList.remove("active"));
+        b.classList.add("active"); activePat = b.dataset.pat; drawGraph();
+      };
+    });
+    $("quick-accounts").querySelectorAll("button").forEach(b => { b.onclick = () => selectAccount(b.dataset.acc); });
+    $("eval-btn").onclick = async () => {
+      $("eval-panel").hidden = false;
+      const d = await (await fetch("/api/eval")).json();
+      $("eval-sum").textContent = `${d.passed}/${d.total} 通过 (${(d.pass_rate*100).toFixed(0)}%)`;
+      $("eval-grid").innerHTML = d.cases.map(c => `<div class="eval-item"><strong>${c.passed?"✅":"❌"} ${c.name}</strong><span>${c.detail}</span></div>`).join("");
+    };
+    $("eval-close").onclick = () => { $("eval-panel").hidden = true; };
+
+    (async () => {
+      lgNodes = (await (await fetch("/api/graph-topology")).json()).nodes;
+      renderLgStrip();
+      await runAnalyze();
+    })();
+  </script>
+
+<style>
+  .portfolio-float-bar{position:fixed;right:14px;bottom:14px;z-index:99999;display:flex;align-items:center;gap:8px;background:rgba(15,23,42,.92);color:#fff;padding:7px 13px;border-radius:999px;font:600 12px/1 "Inter","PingFang SC",sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(8px)}
+  .portfolio-float-bar a{color:#5eead4;text-decoration:none}
+  .portfolio-float-bar a:hover{text-decoration:underline}
+  .portfolio-float-dot{width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.25)}
+</style>
+<div class="portfolio-float-bar"><span class="portfolio-float-dot"></span><span>Live Cloud Demo</span><span>·</span><a href="../../">← 返回李兆晋作品集</a></div>
+
+</body>
+</html>
