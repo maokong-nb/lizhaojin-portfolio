@@ -288,7 +288,7 @@ window.PORTFOLIO_DATA = {
   selectedWork: [
     {
       id: "work-edge",
-      tagZh: "AIoT 算法与 FDE 实习 · 上海极点狐网络科技 · 2026.01 – 2026.03",
+      tagZh: "AI 应用开发工程师 · 上海极点狐网络科技 · 2026.01 – 2026.03",
       tagEn: "AIoT & FDE INTERNSHIP · JIDIANHU TECH · JAN – MAR 2026",
       titleZh: "EdgeVision FDE Copilot：端侧模型轻量化与 LangGraph 端云协同治理台",
       titleEn: "EdgeVision FDE Copilot: Edge Quantization & LangGraph Edge-Cloud FDE Console",
@@ -1025,7 +1025,7 @@ window.PORTFOLIO_DATA = {
       period: "2026.01 – 2026.03",
       orgZh: "上海极点狐网络科技有限公司",
       orgEn: "Shanghai Jidianhu Network Tech",
-      roleZh: "AIoT 算法实习生 · 工地安全检测模型剪枝量化与 RK3588 / Jetson 部署",
+      roleZh: "AI 应用开发工程师（实习）· 工地安全检测模型剪枝量化、RK3588 / Jetson 部署与端云协同",
       roleEn: "AIoT Algorithm Intern · Edge YOLO Compression & RK3588 / Jetson Deployment"
     },
     {
