@@ -205,19 +205,19 @@ window.PORTFOLIO_DATA = {
     },
     {
       date: "2026.05 – 2026.06",
-      titleZh: "蓝桥杯 / 米兰周 / CRAIC",
-      titleEn: "3 Provincial Awards",
-      subZh: "视觉设计二等奖 & 机器人省三",
-      subEn: "Lanqiao / Milan Design / CRAIC",
+      titleZh: "蓝桥杯 & 米兰设计周",
+      titleEn: "Design & Engineering Awards",
+      subZh: "视觉设计与工程创新省二等奖",
+      subEn: "Lanqiao Cup & Milan Design Week",
       pos: 60,
       side: "bottom",
       inst: "gdut",
       big: false,
       target: "honors",
-      popTitleZh: "多学科竞赛集中获奖",
-      popTitleEn: "Cross-Disciplinary Competition Wins",
-      popDescZh: "第十七届蓝桥杯省二、2026 米兰设计周省二（智慧叉车）、第二十八届中国机器人及人工智能大赛省三。",
-      popDescEn: "2nd Prizes in Lanqiao Cup & Milan Design Week (Smart Forklift), 3rd Prize in CRAIC Robotics Challenge."
+      popTitleZh: "多学科竞赛省赛二等奖",
+      popTitleEn: "Provincial Competition Awards",
+      popDescZh: "第十七届蓝桥杯省二等奖（阳明心学录视觉海报）、2026 米兰设计周省二等奖（智慧叉车工程设计）。",
+      popDescEn: "2nd Prizes in 17th Lanqiao Cup (Visual Design) & 2026 Milan Design Week (Smart Forklift)."
     },
     {
       date: "2026.06 – 2026.07",
@@ -815,24 +815,9 @@ window.PORTFOLIO_DATA = {
         { k: "单笔计算复杂度", v: "O(k) 常量时间 (~3.2 μs / tx)" },
         { k: "DBA 动态时延修正", v: "修正 ρ=0.2 下 615% (100kHz) / 297% 低估" }
       ],
-      shots: [
-        "assets/aiea-fig1-arch.png",
-        "assets/aiea-acceptance.jpg",
-        "assets/aiea-fig4-trust.png",
-        "assets/aiea-fig6-complexity.png"
-      ],
-      shotCaptionsZh: [
-        "Fig. 1 · Blockchain-IoA 三层架构与 QSL 矿工可信过滤框架（原文架构图）",
-        "第七届 IEEE-AIEA 2026 官方红章论文录用通知书（编号 226061511525377772）",
-        "Fig. 4 · 能力夸大 / 间歇欺诈 / 身份重置三类攻击下 QSL 声誉演化对比",
-        "Table I & Fig. 6 · 算法复杂度对比与 M=500 / N=5000 扩展性实验"
-      ],
-      shotCaptionsEn: [
-        "Fig. 1 · Blockchain-IoA & QSL Trustworthy Propagation Architecture",
-        "IEEE-AIEA 2026 Official Acceptance Notification (ID: 226061511525377772)",
-        "Fig. 4 · Trust Score Evolution under Three Threat Scenarios",
-        "Table I & Fig. 6 · Complexity Comparison & Scalability Benchmark"
-      ]
+      shots: [],
+      shotCaptionsZh: [],
+      shotCaptionsEn: []
     },
     {
       title: "Advanced Integration of Electromechanical Systems: Enhancing Robot Power Management through Simulation and Control Techniques",
@@ -849,21 +834,9 @@ window.PORTFOLIO_DATA = {
         { k: "系统续航延长", v: "+15% 电池运行寿命" },
         { k: "多物理场联合仿真", v: "Simulink + Adams + ANSYS 协同" }
       ],
-      shots: [
-        "assets/ibcee-fig1-energy.png",
-        "assets/ibcee-acceptance.jpg",
-        "assets/ibcee-paper-p1.jpg"
-      ],
-      shotCaptionsZh: [
-        "Fig. 1 · PID vs 自适应控制 vs MPC 机器人系统能效提升实验对比（>20%）",
-        "IBCEE 2025 官方论文录用通知书（Paper ID: IBCEE 2538，CPS 出版）",
-        "IBCEE 2025 论文首页与核心摘要（Vol. 13, pp. 1223–1228）"
-      ],
-      shotCaptionsEn: [
-        "Fig. 1 · Energy Efficiency Improvement (Adaptive Control & MPC vs PID)",
-        "IBCEE 2025 Official Acceptance Notification (ID: IBCEE 2538)",
-        "IBCEE 2025 Paper First Page & Abstract (pp. 1223–1228)"
-      ]
+      shots: [],
+      shotCaptionsZh: [],
+      shotCaptionsEn: []
     }
   ],
 
@@ -871,24 +844,44 @@ window.PORTFOLIO_DATA = {
     {
       id: "h-tnse",
       category: "academic",
-      badgeZh: "SCI 一区 · 第一作者",
-      badgeEn: "SCI Q1 · 1st Author",
+      badgeZh: "SCI 一区 · 含论文证明",
+      badgeEn: "SCI Q1 · 3 Proofs",
       date: "2026.08",
       titleZh: "IEEE TNSE 期刊第一作者论文录用发表",
       titleEn: "IEEE TNSE First-Author Paper Published",
       detailZh: "Vol. 13, pp. 11853–11868 · DOI: 10.1109/TNSE.2026.3731984；另有 IEEE-AIEA 2026（EI 一作）与 IBCEE 2025（独作）国际会议论文录用发表。",
-      detailEn: "Vol. 13, pp. 11853–11868 · DOI: 10.1109/TNSE.2026.3731984; plus IEEE-AIEA 2026 (1st author, EI) & IBCEE 2025 (sole author)."
+      detailEn: "Vol. 13, pp. 11853–11868 · DOI: 10.1109/TNSE.2026.3731984; plus IEEE-AIEA 2026 (1st author, EI) & IBCEE 2025 (sole author).",
+      hasGallery: true,
+      galleryImages: [
+        "assets/tnse-xplore-proof.jpg",
+        "assets/aiea-acceptance.jpg",
+        "assets/ibcee-acceptance.jpg"
+      ],
+      galleryCaptionsZh: [
+        "IEEE TNSE（SCI 一区）IEEE Xplore 已见刊官网页面证明",
+        "第七届 IEEE-AIEA 2026 官方红章论文录用通知书（EI / Scopus）",
+        "IBCEE 2025 国际会议官方论文录用通知书（CPS 出版）"
+      ]
     },
     {
       id: "h-gpa",
       category: "academic",
-      badgeZh: "专业前 1% · 双录取",
-      badgeEn: "Top 1% · Dual M.S. Offers",
+      badgeZh: "专业前 1% · 含成绩单与录取",
+      badgeEn: "Top 1% · Transcript & Offer",
       date: "2023 – 2027",
       titleZh: "广工 GPA 93.2/100 (4.32/5.00) · 港中深/中大硕士录取",
       titleEn: "GDUT GPA 93.2/100 (Top 1%) · CUHK-SZ & SYSU M.S. Offers",
       detailZh: "转专业补修 9 门核心课程仍保持专业前 1%，最终选择香港中文大学（深圳）通信工程硕士（2027.09 入学）。",
-      detailEn: "Maintained Top 1% rank despite 9 make-up courses after major transfer; admitted to CUHK-Shenzhen & Sun Yat-sen Univ. (chose CUHK-SZ)."
+      detailEn: "Maintained Top 1% rank despite 9 make-up courses after major transfer; admitted to CUHK-Shenzhen & Sun Yat-sen Univ. (chose CUHK-SZ).",
+      hasGallery: true,
+      galleryImages: [
+        "assets/cuhksz-admission.jpg",
+        "assets/gdut-transcript.jpg"
+      ],
+      galleryCaptionsZh: [
+        "香港中文大学（深圳）2027 秋季通信工程硕士正式录取通知书",
+        "广东工业大学官方中文学业成绩表（平均绩点 4.32/5.00，考核均分 93.15）"
+      ]
     },
     {
       id: "h-iscc",
@@ -957,18 +950,28 @@ window.PORTFOLIO_DATA = {
       galleryCaptionsZh: ["设计说明版：整体结构与 WMS 集成", "可视化大屏展示方案", "前期调研·市场分析与设计创新点", "2026 米兰设计周广东赛区二等奖获奖证书"]
     },
     {
-      id: "h-craic",
+      id: "h-cumcm",
       category: "competition",
-      badgeZh: "省级三等奖 · 含证书",
-      badgeEn: "Provincial 3rd Prize · Cert",
-      date: "2026.06",
-      titleZh: "第二十八届中国机器人及人工智能大赛（CRAIC）省级选拔赛",
-      titleEn: "28th China Robot & Artificial Intelligence Competition (Provincial)",
-      detailZh: "机器人任务挑战赛（目标射击）· 成员：李兆晋 · 指导教师：王方洁 · 编号：CRAIC2026-SJ-ZGKMZV。",
-      detailEn: "Robot Task Challenge (Target Shooting) · Cert: CRAIC2026-SJ-ZGKMZV.",
+      badgeZh: "广东赛区一等奖 · 含证书与图表",
+      badgeEn: "Provincial 1st Prize · Cert & Charts",
+      date: "2024.12",
+      titleZh: "2024 年全国大学生数学建模竞赛（高教社杯）广东赛区一等奖",
+      titleEn: "2024 CUMCM Mathematical Modeling Contest (Guangdong 1st Prize)",
+      detailZh: "C 题《农作物的种植策略》· 遗传算法与蒙特卡洛鲁棒规划 · 获奖者：张翊、杨梓华、李兆晋 · 证书编号：2404011197。",
+      detailEn: "Problem C: Crop Planting Strategy via Genetic Algorithm & Robust Optimization · Cert: 2404011197.",
       hasGallery: true,
-      galleryImages: ["assets/cert-robot.jpg"],
-      galleryCaptionsZh: ["第28届中国机器人及人工智能大赛省级三等奖证书"]
+      galleryImages: [
+        "assets/cert-cumcm.jpg",
+        "assets/cumcm-fig11-sensitivity.png",
+        "assets/cumcm-fig13-14-ga.png",
+        "assets/cumcm-fig23-24-spearman.png"
+      ],
+      galleryCaptionsZh: [
+        "2024 年全国大学生数学建模竞赛广东赛区一等奖官方证书（编号 2404011197）",
+        "数模论文核心图表 · 土地面积与季节约束下利润敏感性分析（Max Profit 165.36 万）",
+        "数模论文核心图表 · 滞销浪费与半价出售双情景遗传算法（GA）收敛曲线",
+        "数模论文核心图表 · 农作物产量/成本/销量/价格斯皮尔曼（Spearman）相关性与 P 值热力图"
+      ]
     },
     {
       id: "h-dachuang",
