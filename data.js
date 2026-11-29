@@ -140,20 +140,20 @@ window.PORTFOLIO_DATA = {
       popDescEn: "GPA 93.2/100 (Top 1%). Completed 9 make-up courses after switching majors while maintaining top rank."
     },
     {
-      date: "2025.04",
-      titleZh: "LeafGuard 视觉诊断系统",
-      titleEn: "LeafGuard Plant AI",
-      subZh: "计设大赛 · 47类 / 99.4% 测试准确率",
-      subEn: "47-class ResNet34 + Django Web",
+      date: "2024.12 – 2025.08",
+      titleZh: "数模省一 & 统计建模省二",
+      titleEn: "CUMCM 1st & Stat Modeling 2nd",
+      subZh: "遗传算法 / ARIMA-LSTM 预测",
+      subEn: "GA Optimization / ARIMA-LSTM",
       pos: 17,
       side: "bottom",
       inst: "gdut",
       big: false,
-      target: "atlas-leafguard",
-      popTitleZh: "中国大学生计算机设计大赛",
-      popTitleEn: "Chinese Collegiate Computing Contest",
-      popDescZh: "99,177 张叶片图像迁移学习，Django MTV 前后端闭环，9,231 张内部测试集准确率 99.40%。",
-      popDescEn: "99,177 images, 47 classes, ResNet34 + Django MTV web app with 99.40% internal test accuracy."
+      target: "honors",
+      popTitleZh: "数学建模省一 & 统计建模省二",
+      popTitleEn: "Provincial Modeling Honors",
+      popDescZh: "2024 高教社杯数学建模广东赛区一等奖（遗传算法鲁棒规划）；2025 统计建模广东赛区二等奖（ARIMA-LSTM 降雨与洪涝风险评估）。",
+      popDescEn: "2024 CUMCM Guangdong 1st Prize & 2025 National Statistical Modeling Contest Guangdong 2nd Prize."
     },
     {
       date: "2025.07 – 至今",
@@ -991,6 +991,30 @@ window.PORTFOLIO_DATA = {
         "数模论文核心图表 · 土地面积与季节约束下利润敏感性分析（Max Profit 165.36 万）",
         "数模论文核心图表 · 滞销浪费与半价出售双情景遗传算法（GA）收敛曲线",
         "数模论文核心图表 · 农作物产量/成本/销量/价格斯皮尔曼（Spearman）相关性与 P 值热力图"
+      ]
+    },
+    {
+      id: "h-tjjm",
+      category: "competition",
+      badgeZh: "广东赛区二等奖 · 含证书与图表",
+      badgeEn: "Provincial 2nd Prize · Cert & Charts",
+      date: "2025.08",
+      titleZh: "2025 年（第十一届）全国大学生统计建模大赛广东赛区二等奖",
+      titleEn: "2025 11th National Statistical Modeling Contest (Guangdong 2nd Prize)",
+      detailZh: "作品《大数据驱动下 ARIMA-LSTM 组合模型的降雨量预测及洪涝灾害动态风险评估与防控研究》· 队员：郑宇强、余哲辉、李兆晋 · 证书编号：20252901B0149（MAPE=8.15, RMSE=181.34）。",
+      detailEn: "ARIMA-LSTM Rainfall & Flood Dynamic Risk Assessment · Team: Yuqiang Zheng, Zehui Yu, Zhaojin Li · Cert: 20252901B0149.",
+      hasGallery: true,
+      galleryImages: [
+        "assets/cert-tjjm.jpg",
+        "assets/tjjm-fig-china-precip.jpg",
+        "assets/tjjm-fig-decades.png",
+        "assets/tjjm-fig-vulnerability.png"
+      ],
+      galleryCaptionsZh: [
+        "2025 年（第十一届）全国大学生统计建模大赛广东赛区二等奖证书（编号 20252901B0149）",
+        "统计建模报告图表 · 1961–1990 年全国降水量空间分布演化图谱",
+        "统计建模报告图表 · 十二个十年尺度降水时空演化二维热力矩阵",
+        "统计建模报告图表 · 2025–2035 年中国暴雨灾害脆弱性动态预测分布图"
       ]
     },
     {
