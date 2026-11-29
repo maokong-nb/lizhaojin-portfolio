@@ -2,7 +2,6 @@
   const D = window.PORTFOLIO_DATA;
   let lang = "zh";
   let honorFilter = "all";
-  let activeSandboxIdx = 0;
 
   // Theme initialization
   const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -532,33 +531,6 @@
     });
   }
 
-  function renderSandbox() {
-    const btns = document.getElementById("sandbox-buttons");
-    btns.innerHTML = D.investigativeSteps
-      .map(
-        (s, idx) => `
-      <button class="exp-btn ${idx === activeSandboxIdx ? "active" : ""}" type="button" data-sb-idx="${idx}">
-        <strong>${lang === "zh" ? s.labelZh : s.labelEn}</strong>
-        <span>${lang === "zh" ? s.actionZh : s.actionEn}</span>
-      </button>`
-      )
-      .join("");
-
-    const cur = D.investigativeSteps[activeSandboxIdx];
-    document.getElementById("sandbox-map-val").textContent = cur.mapVal;
-    const chip = document.getElementById("sandbox-status-pill");
-    chip.textContent = `${lang === "zh" ? cur.statusZh : cur.statusEn} (${cur.delta})`;
-    chip.className = `status-chip ${activeSandboxIdx >= 2 ? "ok" : "warn"}`;
-    document.getElementById("sandbox-console").innerHTML = `<code>${lang === "zh" ? cur.traceZh : cur.traceEn}</code>`;
-
-    btns.querySelectorAll(".exp-btn").forEach((b) => {
-      b.addEventListener("click", () => {
-        activeSandboxIdx = Number(b.getAttribute("data-sb-idx"));
-        renderSandbox();
-      });
-    });
-  }
-
   function renderPublications() {
     const list = document.getElementById("publications-list");
     list.innerHTML = D.publications
@@ -834,7 +806,6 @@
     renderTimeline();
     renderSelectedWork();
     renderAtlas();
-    renderSandbox();
     renderPublications();
     renderHonors();
     renderAbout();
