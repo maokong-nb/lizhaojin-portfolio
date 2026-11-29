@@ -50,9 +50,7 @@
                 <small>${lang === "zh" ? subsZh[idx] : subsEn[idx]}</small>
               </div>
             </div>
-            <div class="skill-tags">${s.items
-              .map((i, j) => `<span class="${j < 2 ? "skill-tag-core" : ""}">${i}</span>`)
-              .join("")}</div>
+            <div class="skill-tags">${s.items.map((i) => `<span>${i}</span>`).join("")}</div>
           </div>`
           )
           .join("")}
