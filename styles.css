@@ -1153,14 +1153,14 @@ button { font-family: inherit; cursor: pointer; }
 .shot-featured {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  aspect-ratio: 16 / 10;
+  border: 1px solid rgba(21, 35, 56, 0.10);
+  border-radius: 14px;
   overflow: hidden;
   background: var(--bg-alt);
   padding: 0;
   cursor: zoom-in;
-  box-shadow: 0 6px 20px rgba(21, 35, 56, 0.06);
+  box-shadow: 0 8px 24px rgba(21, 35, 56, 0.08);
   transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
 }
 .shot-featured:hover {

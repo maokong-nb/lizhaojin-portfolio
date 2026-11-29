@@ -583,12 +583,12 @@ window.PORTFOLIO_DATA = {
       shotCaptionsZh: [
         "MiniClaw Harness 商业级工作台：实时工具调用流 + 沙箱 Diff 隔离审查",
         "能力声明式安全审批弹窗：写工作区/副作用风险标签与人工 Approve/Deny",
-        "运行时指标与 5 项安全治理评测（沙箱隔离 / 密钥脱敏 / 后台权限收紧）"
+        "工具能力与权限策略矩阵（FS / PROC / PURE）及 Context Token 预算监控"
       ],
       shotCaptionsEn: [
         "MiniClaw Harness Studio: Live Tool Stream + Sandbox Diff Inspection",
         "Capability-Based Approval Modal with Risk Badges & Approve/Deny",
-        "Runtime Metrics & 5-Check Safety Governance Eval Suite"
+        "Tool Capability Policy Matrix (FS / PROC / PURE) & Context Token Budget"
       ],
       caseStudy: {
         oneLinerZh: "不依赖任何第三方 Agent 框架或厂商 SDK，从零手写 AgentLoop 状态机、ContextBuilder 预算裁剪、能力声明式权限策略（ALLOW/ASK/DENY）、工作区副本沙箱隔离、Redactor 密钥脱敏与 FastAPI + SSE 交互治理台。",
