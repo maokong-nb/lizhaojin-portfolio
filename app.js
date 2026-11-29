@@ -401,17 +401,42 @@
               <p>${choice}</p>
             </div>
             <div class="kpi-pair">${kpis}</div>
-            <button class="case-btn" type="button" data-case-id="${w.id}">${t("readCaseStudy")}</button>
+            <div class="work-copy-actions">
+              <button class="case-btn" type="button" data-case-id="${w.id}">${t("readCaseStudy")}</button>
+              ${w.repoUrl ? `<a class="repo-link-btn" href="${w.repoUrl}" target="_blank" rel="noopener">GitHub ↗</a>` : ""}
+            </div>
           </div>
           <div class="work-diagram">
-            ${buildDiagramHtml(w.diagramType, w.id)}
-            ${renderShotStripHtml(w.shots, lang === "zh" ? w.shotCaptionsZh : w.shotCaptionsEn, title, false)}
+            <div class="work-media-tabs">
+              <button type="button" class="work-media-tab active" data-wtab="shots">${lang === "zh" ? "实机界面与图集" : "Live UI & Figures"}</button>
+              <button type="button" class="work-media-tab" data-wtab="arch">${lang === "zh" ? "架构流水线与指标表" : "Architecture & Benchmarks"}</button>
+            </div>
+            <div class="work-media-pane" data-wpane="shots">
+              ${renderShotStripHtml(w.shots, lang === "zh" ? w.shotCaptionsZh : w.shotCaptionsEn, title, false)}
+            </div>
+            <div class="work-media-pane" data-wpane="arch" hidden>
+              ${buildDiagramHtml(w.diagramType, w.id)}
+            </div>
           </div>
         </article>`;
       })
       .join("");
 
     bindShotStrips(container);
+
+    // Bind top-level UI vs Architecture tab switchers inside each work card
+    container.querySelectorAll(".work-diagram").forEach((wd) => {
+      wd.querySelectorAll(".work-media-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-wtab");
+          wd.querySelectorAll(".work-media-tab").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          wd.querySelectorAll(".work-media-pane").forEach((p) => {
+            p.hidden = p.getAttribute("data-wpane") !== target;
+          });
+        });
+      });
+    });
 
     // Bind diagram tab switchers
     container.querySelectorAll(".diagram-frame").forEach((frame) => {
@@ -641,22 +666,6 @@
       <div class="skill-row">
         <strong>${lang === "zh" ? s.groupZh : s.groupEn}</strong>
         <div class="skill-tags">${s.items.map((i) => `<span>${i}</span>`).join("")}</div>
-      </div>`
-      )
-      .join("");
-
-    document.getElementById("roadmap-badge").textContent = lang === "zh" ? "2026.11–2027.01 工程实践" : "Active Engineering Sprint";
-    document.getElementById("roadmap-list").innerHTML = D.roadmapItems
-      .map(
-        (r) => `
-      <div class="roadmap-item">
-        <span class="roadmap-time">${r.time}</span>
-        <div>
-          <strong>${lang === "zh" ? r.nameZh : r.nameEn}${
-          r.repoUrl ? ` <a class="inline-repo-link" href="${r.repoUrl}" target="_blank" rel="noopener">GitHub ↗</a>` : ""
-        }</strong>
-          <span>${r.descZh}</span>
-        </div>
       </div>`
       )
       .join("");
