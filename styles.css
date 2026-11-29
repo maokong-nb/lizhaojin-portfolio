@@ -148,7 +148,13 @@ button { font-family: inherit; cursor: pointer; }
   padding: 6px 13px;
   font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: opacity .15s, transform .15s;
+}
+@media (max-width: 520px) {
+  .brand-text small { display: none; }
+  .resume-pill { padding: 6px 10px; font-size: 12px; }
 }
 .resume-pill:hover { opacity: .88; transform: translateY(-1px); }
 
