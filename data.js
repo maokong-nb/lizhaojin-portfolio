@@ -684,10 +684,19 @@ window.PORTFOLIO_DATA = {
       chips: ["Milvus Lite", "bge-small-zh-v1.5", "RAG Eval", "Citation"],
       demoUrl: "demos/rag-kb/",
       repoUrl: "https://github.com/maokong-nb/rag-private-knowledge-base",
-      hasRagVisual: true,
-      shots: [],
-      shotCaptionsZh: [],
-      shotCaptionsEn: [],
+      hasRagVisual: false,
+      shots: [
+        "assets/rag-kb-main.png",
+        "assets/rag-kb-refusal.png"
+      ],
+      shotCaptionsZh: [
+        "VaultRAG Enterprise 商业工作台：Obsidian 文档树 + 可点击 [1][2] 引用溯源 + Milvus Top-K 切片",
+        "相似度阈值与越界拒答护栏（Guardrail Refusal）：低于阈值自动拒答，零幻觉输出"
+      ],
+      shotCaptionsEn: [
+        "VaultRAG Enterprise Workbench: Document Tree + Clickable Citations + Milvus Top-K Chunks",
+        "Guardrail Refusal State: Automatic Out-of-Scope Rejection below Cosine Threshold"
+      ],
       caseStudy: {
         oneLinerZh: "针对工地安全规范等私有文档检索问答需求，基于 Milvus Lite 与 bge-small-zh-v1.5 完成文档切分、向量入库、引用溯源与 30 题自动化评测，实现 100% 检索命中与 ¥0.0712 超低评测成本。",
         oneLinerEn: "Implemented an end-to-end private RAG pipeline using Milvus Lite and bge-small-zh-v1.5 over 5 construction-safety docs, verified on a 30-question benchmark (100% retrieval, 28/28 answers, 2/2 refusals, 2.79s avg latency).",
