@@ -26,18 +26,23 @@
 
   function renderPillars() {
     const el = document.getElementById("pillars-strip");
-    el.innerHTML = D.i18n[lang].pillars
-      .map(
-        (p) => `
-      <div class="pillar-item">
-        <span class="pillar-idx">${p.idx}</span>
-        <div>
-          <strong>${p.title}</strong>
-          <span>${p.sub}</span>
-        </div>
-      </div>`
-      )
-      .join("");
+    el.className = "wrap hero-skills-wrap";
+    el.innerHTML = `
+      <div class="hero-skills-head">
+        <span class="mono-tag-teal">${lang === "zh" ? "CORE TECH STACK & CAPABILITIES · 核心技术栈与交付能力" : "CORE TECH STACK & CAPABILITIES"}</span>
+        <span class="hero-skills-sub">${lang === "zh" ? "SCI 一区一作 (IF=7.9) · Agent 运行时 / LangGraph HITL · 端边量化部署" : "SCI Q1 1st Author (IF=7.9) · Agent Runtime / LangGraph HITL · Edge Deployment"}</span>
+      </div>
+      <div class="hero-skills-grid">
+        ${D.skills
+          .map(
+            (s) => `
+          <div class="hero-skill-card">
+            <strong>${lang === "zh" ? s.groupZh : s.groupEn}</strong>
+            <div class="skill-tags">${s.items.map((i) => `<span>${i}</span>`).join("")}</div>
+          </div>`
+          )
+          .join("")}
+      </div>`;
   }
 
   function renderTimeline() {

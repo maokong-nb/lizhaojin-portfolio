@@ -29,7 +29,7 @@ window.PORTFOLIO_DATA = {
       heroRoleLine: "李兆晋 · 广东工业大学 '27 → 香港中文大学（深圳）'29",
       heroTitlePre: "让智能体在真实约束下",
       heroTitleEm: "可信、高效落地。",
-      heroLede: "广东工业大学物联网工程专业前 1%（GPA 93.2/100），已获香港中文大学（深圳）通信工程硕士录取。以第一作者身份在 IEEE TNSE（SCI 一区）发表论文，具备 RK3588 / Jetson 边缘模型轻量化部署、金融图风控原型及多智能体系统架构设计经验。",
+      heroLede: "求职意向：AI 应用开发工程师 / Agent 工程师 / FDE（前线部署）。广东工业大学物联网工程专业前 1%（GPA 93.2/100，获“学业之星”），已获香港中文大学（深圳）通信工程硕士录取，以第一作者发表 IEEE TNSE（SCI 一区，IF=7.9）。专注企业级 Agent 工作流（LangGraph / HITL / MCP / Milvus RAG / 零框架 Harness）、端边轻量化部署（RK3588 / Jetson / TensorRT）及图风控系统，具备极点狐 AI 应用开发与中信证券华南量化风控双段实习交付经验。",
       heroCtaPrimary: "浏览精选工程 →",
       heroCtaSecondary: "查看一页简历 ↗",
       heroSchoolLine: "M.S. 2027 · 香港中文大学（深圳）通信工程",
@@ -80,7 +80,7 @@ window.PORTFOLIO_DATA = {
       heroRoleLine: "Zhaojin Li · GDUT '27 → CUHK-Shenzhen '29",
       heroTitlePre: "Building reliable AI systems",
       heroTitleEm: "under real constraints.",
-      heroLede: "Top 1% IoT Engineering undergraduate at GDUT (GPA 93.2/100) and incoming M.S. student in Communication Engineering at CUHK-Shenzhen. First-author in IEEE TNSE (SCI Q1) with hands-on experience in RK3588/Jetson edge model compression, graph-based AML prototypes, and multi-agent system architecture.",
+      heroLede: "Target Roles: AI Application Engineer / Agent Engineer / Forward Deployed Engineer (FDE). Top 1% IoT Eng. at GDUT (GPA 93.2/100, Academic Star), incoming M.S. at CUHK-Shenzhen, and 1st-author in IEEE TNSE (SCI Q1, IF=7.9). Focused on production Agentic systems (LangGraph HITL, MCP, Milvus RAG, zero-framework Harness), edge AI deployment (RK3588/Jetson/TensorRT), and graph AML workbenches.",
       heroCtaPrimary: "Explore selected work →",
       heroCtaSecondary: "View 1-page résumé ↗",
       heroSchoolLine: "Incoming M.S. 2027 · CUHK-Shenzhen (Communication Eng.)",
@@ -769,9 +769,9 @@ window.PORTFOLIO_DATA = {
     {
       title: "Enhanced SageAttention2-Based GNNs for Reliable Block Propagation Optimization in Blockchain-Enabled Internet of Agents",
       authors: "<strong>Zhaojin Li</strong> (第一作者), Jinbo Wen, Jiana Liao, Xin Jin (通讯作者), Xiaqing Miao, Gaofeng Pan, Weifeng Zhong, Shengli Xie, Dong In Kim",
-      venue: "IEEE Transactions on Network Science and Engineering (IEEE TNSE) · Vol. 13, pp. 11853–11868 · SCI 一区",
-      statusZh: "2026-08 录用 · 2026-10 见刊",
-      statusEn: "Accepted Aug 2026 · Published Oct 2026",
+      venue: "IEEE Transactions on Network Science and Engineering (IEEE TNSE) · Vol. 13, pp. 11853–11868 · SCI 一区 (IF=7.9)",
+      statusZh: "2026-08 录用 · 2026-10 见刊 · SCI 一区 IF=7.9 · 第一作者",
+      statusEn: "Accepted Aug 2026 · Published Oct 2026 · SCI Q1 (IF=7.9) · 1st Author",
       doi: "10.1109/TNSE.2026.3731984",
       doiUrl: "https://doi.org/10.1109/TNSE.2026.3731984",
       summaryZh: "提出 DAoB 动态块新鲜度指标、FESLM 四元主观逻辑信任模型与支持 visited-node mask 及 FP32 数值防护的 GAT-ES2 序列强化学习路径优化框架。相比标准 GAT 最高降低 <b>84.8%</b> 显存占用，低带宽下较 Gossip 平均降低 <b>36%</b> 传播时延，三类恶意攻击检测率均超过 <b>95%</b>。",
@@ -781,24 +781,9 @@ window.PORTFOLIO_DATA = {
         { k: "100 kHz 传播时延 (vs Gossip)", v: "平均 −36% (65/101/200节点: −31.6% / −40.7% / −35.1%)" },
         { k: "On-off / Whitewashing 延迟", v: "中位 < 2 笔交易 / 身份重置后 ~1 笔交易" }
       ],
-      shots: [
-        "assets/tnse-fig-arch.jpg",
-        "assets/tnse-fig-gates2.jpg",
-        "assets/tnse-fig-perf.jpg",
-        "assets/tnse-fig-routes.jpg"
-      ],
-      shotCaptionsZh: [
-        "Fig. 1 · IoA 区块传播与 FESLM 信任闭环系统架构",
-        "Fig. 2 · GAT-ES2 量化图注意力序列强化学习架构",
-        "Fig. 6 · FESLM 三类恶意攻击检测率三维对比",
-        "Fig. 7 · N=65/101/150/200 节点区块传播最优路径"
-      ],
-      shotCaptionsEn: [
-        "Fig. 1 · IoA & FESLM Architecture",
-        "Fig. 2 · GAT-ES2 8-Step RL Pipeline",
-        "Fig. 6 · Attack Detection Comparison",
-        "Fig. 7 · Optimal Routes (N=65..200)"
-      ]
+      shots: [],
+      shotCaptionsZh: [],
+      shotCaptionsEn: []
     },
     {
       title: "A Reliable Trust Evaluation Scheme for Trustworthy Block Propagation in Blockchain-empowered Internet of Agents",
@@ -881,6 +866,26 @@ window.PORTFOLIO_DATA = {
       galleryCaptionsZh: [
         "香港中文大学（深圳）2027 秋季通信工程硕士正式录取通知书",
         "广东工业大学官方中文学业成绩表（平均绩点 4.32/5.00，考核均分 93.15）"
+      ]
+    },
+    {
+      id: "h-studystar",
+      category: "academic",
+      badgeZh: "校级学业最高荣誉 · 含现场图",
+      badgeEn: "GDUT Top Academic Honor · Photos",
+      date: "2026",
+      titleZh: "广东工业大学第十二届「星耀工大·筑梦成长」学业之星",
+      titleEn: "GDUT 12th 'Academic Star' (Top Undergraduate Honor)",
+      detailZh: "全校级学业标兵评选荣誉，凭借转专业补修 9 门课程仍稳居专业前 1%（GPA 4.32/5.00）及 SCI 一区一作（IF=7.9）等成果入选。",
+      detailEn: "Awarded GDUT Academic Star for maintaining Top 1% rank (GPA 4.32/5.00) after 9 make-up courses and 1st-author SCI Q1 paper (IF=7.9).",
+      hasGallery: true,
+      galleryImages: [
+        "assets/gdut-study-star-1.jpg",
+        "assets/gdut-study-star-2.jpg"
+      ],
+      galleryCaptionsZh: [
+        "广东工业大学第十二届「星耀工大·筑梦成长」学业之星现场留影",
+        "「学业之星」现场答辩汇报（绩点 V 型回升 4.32 与科研成长路径）"
       ]
     },
     {
