@@ -758,11 +758,10 @@
 
       <div class="res-sec">
         <h4>实习经历</h4>
-        <div class="res-row"><span>上海极点狐网络科技有限公司 · AIoT 算法实习生</span><span>2026.01 – 2026.03</span></div>
+        <div class="res-row"><span>上海极点狐网络科技有限公司 · AIoT 算法与 FDE 实习生</span><span>2026.01 – 2026.03</span></div>
         <ul>
-          <li>负责工地安全检测模型轻量化与双平台部署：完成 .pt → ONNX → RKNN / TensorRT 转换、500 张场景校准集构建与 10%–50% L1 剪枝扫描（选定 30% 剪枝，mAP 0.855，时延 −22%）。</li>
-          <li>针对 RK3588 INT8 后夜间 mAP 从 0.83 降至 0.41 问题，定位红外夜视伪 RGB 偏移至 backbone 前三层，通过 30% 红外校准 + 前三层保留 FP16 将夜间 mAP 恢复至 0.81（近 FP32 的 0.82）。</li>
-          <li>设计 RTSP 多线程拉流 + FFmpeg 硬解码 + 最新帧覆盖队列调度：RK3588 以 28ms 支撑 4 路 1080p（CPU &lt; 60%），Jetson Orin Nano 组合方案由 22ms 降至 8.5ms、支撑 10 路并发。</li>
+          <li>负责工地安全检测模型轻量化与双平台部署：完成 .pt → ONNX → RKNN / TensorRT 转换、500 张场景校准集与 30% L1 剪枝（mAP 0.855，时延 −22%）；定位红外夜视伪 RGB 偏移至 backbone 前三层，通过 30% 红外校准 + 前三层 FP16 将夜间 mAP 从 0.41 恢复至 0.81。</li>
+          <li>设计 RTSP 多线程硬解码调度（RK3588 28ms 4 路；Jetson 8.5ms 10 路），并升级沉淀为 <strong>EdgeVision FDE Copilot</strong>：LangGraph 5 节点 <code>SqliteSaver</code> + HITL OTA 审批门、端云协同路由（节省 94.5% 本地带宽）、部署手册 RAG 与集群只读 NL2SQL（<code>5/5</code> FDE 评测 &amp; Docker/K8s/CI 全绿）。</li>
         </ul>
 
         <div class="res-row"><span>中信证券华南股份有限公司（广州番禺福华路营业部）· 量化研究员</span><span>2026.06 – 2026.07</span></div>

@@ -288,19 +288,32 @@ window.PORTFOLIO_DATA = {
   selectedWork: [
     {
       id: "work-edge",
-      tagZh: "AIoT 算法实习 · 上海极点狐网络科技 · 2026.01 – 2026.03",
-      tagEn: "AIoT INTERNSHIP · JIDIANHU TECH · JAN – MAR 2026",
-      titleZh: "工地安全检测的边缘模型轻量化与双平台部署",
-      titleEn: "Edge Model Compression & Dual-Platform Deployment for Construction Safety",
-      summaryZh: "针对工地安全帽与反光衣检测在低算力边缘盒子的多路实时瓶颈，完成 500 张场景化校准集构建、L1 通道结构化剪枝、INT8 混合精度与 RK3588 / Jetson Orin Nano 双平台视频调度适配。",
-      summaryEn: "Bridged pre-trained YOLO models to field edge boxes (RK3588 & Jetson Orin Nano) via scene-stratified INT8 calibration, 30% L1 structured channel pruning, layer-wise mixed precision, and RTSP hardware-decoded frame-drop scheduling.",
-      choiceZh: "先用 500 张分场景无标注校准集覆盖夜间/逆光/远距分布，再通过逐层敏感度切回定位红外夜视伪 RGB 偏移，仅对 backbone 前三层保留 FP16 即可在保持多路速度的同时买回夜间精度。",
-      choiceEn: "Instead of uniformly tuning thresholds or adding generic night images, isolate IR pseudo-RGB shift to the first 3 backbone layers and retain FP16 only there while keeping 30% L1 pruning + INT8 elsewhere.",
+      tagZh: "AIoT 算法与 FDE 实习 · 上海极点狐网络科技 · 2026.01 – 2026.03",
+      tagEn: "AIoT & FDE INTERNSHIP · JIDIANHU TECH · JAN – MAR 2026",
+      titleZh: "EdgeVision FDE Copilot：端侧模型轻量化与 LangGraph 端云协同治理台",
+      titleEn: "EdgeVision FDE Copilot: Edge Quantization & LangGraph Edge-Cloud FDE Console",
+      summaryZh: "围绕 RK3588 / Jetson Orin Nano 多路工地安全检测落地，完成 30% L1 剪枝（22ms→8.5ms / 10路）、红外夜视偏移修复（0.41→0.81），并进一步升级为 EdgeVision FDE Copilot：集成 LangGraph 5 节点 HITL OTA 灰度审批、端云协同路由（94.5% 本地带宽节省）、部署手册 RAG 与集群只读 NL2SQL。",
+      summaryEn: "Compressed and deployed YOLO detectors to RK3588 & Jetson Orin Nano (22ms→8.5ms, 10 streams; IR night mAP 0.41→0.81), and built EdgeVision FDE Copilot: 5-node LangGraph HITL OTA gate, edge-cloud cost/privacy routing (94.5% bandwidth saved), Runbook RAG & Fleet NL2SQL.",
+      choiceZh: "先用 500 张分场景校准集与逐层回退定位红外伪 RGB 偏移（前三层 FP16 恢复至 0.81），再用 LangGraph SqliteSaver + HITL 门控保障 OTA 灰度下发零回归，实现端侧极致推理与云端协同兜底。",
+      choiceEn: "Isolate IR pseudo-RGB shift to the first 3 backbone layers (FP16 restores night mAP to 0.81), then wrap fleet rollout in a LangGraph SqliteSaver + HITL OTA gate with 94.5% local edge-cloud bandwidth savings.",
       kpis: [
-        { val: "22ms → 8.5ms", labelZh: "Jetson Orin Nano 单帧时延（10 路并发）", labelEn: "Jetson Orin Nano Latency (10 Streams)" },
-        { val: "0.41 → 0.81", labelZh: "RK3588 夜间 INT8 mAP 恢复（FP32 为 0.82）", labelEn: "Nighttime INT8 mAP Recovery (FP32: 0.82)" }
+        { val: "22ms → 8.5ms", labelZh: "Jetson Orin Nano 10路并发（94.5% 带宽节省）", labelEn: "Jetson 10-Stream Latency (94.5% BW Saved)" },
+        { val: "0.41 → 0.81", labelZh: "RK3588 夜间 INT8 修复 + LangGraph HITL OTA", labelEn: "Nighttime mAP Recovery + LangGraph HITL OTA" }
       ],
       diagramType: "edge",
+      repoUrl: "https://github.com/maokong-nb/edge-vision-fde-copilot",
+      shots: [
+        "assets/edge-fde-main.png",
+        "assets/edge-fde-hitl.png"
+      ],
+      shotCaptionsZh: [
+        "EdgeVision FDE Copilot 商业工作台：剪枝/红外实时仿真 + 集群遥测 + LangGraph OTA + NL2SQL",
+        "LangGraph 5 节点诊断在 hitl_ota_gate 挂起：4 步消融证据 + 端云路由权衡"
+      ],
+      shotCaptionsEn: [
+        "EdgeVision FDE Copilot Console: Pruning/IR Sim + Fleet Telemetry + LangGraph OTA + NL2SQL",
+        "5-Node LangGraph Diagnosis Paused at hitl_ota_gate with 4-Step Ablation & Edge-Cloud Routing"
+      ],
       caseStudy: {
         oneLinerZh: "为了让公司已训练的工地安全帽与反光衣检测模型在边缘盒子上兼顾精度和多路实时性，我完成了场景化校准、量化／剪枝／蒸馏对比和 RK3588、Jetson Orin Nano 双平台部署，最终使 RK3588 端以 28ms 单帧推理支撑 4 路 1080p 检测（CPU < 60%），Jetson 端最终组合方案由 22ms 降至 8.5ms、支撑 10 路并发。",
         oneLinerEn: "Compressed and deployed pre-trained construction safety YOLO detectors to RK3588 (28ms, 4×1080p streams, CPU < 60%) and Jetson Orin Nano (22ms → 8.5ms, 10 concurrent streams), recovering nighttime INT8 mAP from 0.41 to 0.81.",

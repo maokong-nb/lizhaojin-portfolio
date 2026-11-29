@@ -9,6 +9,7 @@
 
 | 平台 / 开源仓库 | 核心技术栈与前沿亮点 | 闭环验证与实测指标 |
 | :--- | :--- | :--- |
+| **[EdgeVision FDE Copilot](https://github.com/maokong-nb/edge-vision-fde-copilot)** | RK3588 / Jetson 端侧轻量化 + **LangGraph 5 节点 HITL OTA** + **端云协同路由** + Runbook RAG + 集群只读 NL2SQL + Docker/K8s | `22ms → 8.5ms` (10路) · `0.41 → 0.81` 红外修复 · `94.5%` 带宽节省 · `3/3` 单测 & `5/5` FDE 评测 |
 | **[AML Graph Copilot](https://github.com/maokong-nb/aml-graph-copilot)** | 五类洗钱图结构检测 + 60 天半衰期信任传播 + **LangGraph 5 节点 HITL**（`SqliteSaver` + `interrupt()`）+ **Graph-RAG 合规问答与越界拒答护栏**（`/api/query`）+ 2-Hop 资金链取证 + SAR JSON 导出 + Docker | `14/14` 核心命中 · `6.06×` 风险区分度 · `4/4` 单测 & `5/5` 合规评测通过（严守 100% 模拟数据边界） |
 | **[MiniClaw Harness](https://github.com/maokong-nb/mini-openclaw-harness)** | **零框架手写 AgentLoop** · Context 预算裁剪 · 能力声明式权限策略（`ALLOW/ASK/DENY`）· 工作区副本沙箱 Diff 隔离 · AIoT RK3588 故障热修复闭环 · SSE 密钥脱敏 · 治理审计包导出 + Docker | `8/8` WebUI 单测 & `5/5` 安全治理评测通过 · 源码零污染隔离 |
 | **[Campaign Studio (LangGraph RSI)](https://github.com/maokong-nb/campaign-studio)** | **5 节点 LangGraph StateGraph** 策略自进化 + `SqliteSaver` 检查点审计日志 + HITL `interrupt()` 审批门 + 消费者落地页（`/live`）+ Playwright 浏览器自动化验收 | 隐藏测试集 `9/12 → 12/12` · `32` 项 pytest 单测（含 `7` 项 subtests）全通过 |
