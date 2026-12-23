@@ -1366,6 +1366,39 @@ button { font-family: inherit; cursor: pointer; }
   object-position: top center;
   display: block;
 }
+.shot-featured img[src$=".svg"],
+.shot-featured img[src*="loopx-workbench"],
+.shot-featured img[src*="openviking-studio"] {
+  object-fit: contain;
+  object-position: center;
+  background: #FFFFFF;
+  padding: 6px 6px 32px;
+}
+.shot-featured img[src*="openviking-studio-dark"] {
+  background: #0F1724;
+  padding: 0;
+  object-fit: cover;
+}
+.shot-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+.shot-thumb img[src$=".svg"],
+.shot-thumb img[src*="loopx-workbench"],
+.shot-thumb img[src*="openviking-studio"] {
+  object-fit: contain;
+  object-position: center;
+  background: #FFFFFF;
+  padding: 3px;
+}
+.shot-thumb img[src*="openviking-studio-dark"] {
+  background: #0F1724;
+  padding: 0;
+  object-fit: cover;
+}
 .shot-featured-bar {
   position: absolute;
   left: 0;
@@ -1421,13 +1454,6 @@ button { font-family: inherit; cursor: pointer; }
 .shot-thumb.active {
   border-color: var(--cuhk);
   box-shadow: 0 0 0 2px var(--teal-soft);
-}
-.shot-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  display: block;
 }
 .shot-thumb-badge {
   position: absolute;
