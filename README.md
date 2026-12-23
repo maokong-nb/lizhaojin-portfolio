@@ -1,7 +1,16 @@
 # 李兆晋 · Zhaojin Li | AI Systems, Edge Deployment & Agent Engineering Portfolio
 
 > **广东工业大学物联网工程 '27（GPA 93.2/100，专业前 1%）→ 香港中文大学（深圳）通信工程硕士 '28**  
-> **IEEE TNSE (SCI 一区) 第一作者** · **AI 解决方案 / 前线部署工程师 (FDE) / AI Agent 开发工程师**
+> **IEEE TNSE (SCI 一区) 第一作者** · **OpenViking (44k★) & LoopX (6.9k★) 开源贡献者** · **AI 应用与 Agent 研发工程师**
+
+---
+
+## 头部开源贡献（2026.10 – 至今）
+
+| 仓库 | 核心 PR 与技术栈 | 实测验证 | 状态 |
+| :--- | :--- | :--- | :---: |
+| **[volcengine/OpenViking](https://github.com/volcengine/OpenViking)** *(44k Stars)* | [#9676](https://github.com/volcengine/OpenViking/pull/9676) 11 路异步队列并发唤醒与退避（空载轮询降 10 倍）· [#9660](https://github.com/volcengine/OpenViking/pull/9660) DeepSeek 思考模式多轮工具调用协议修复 · [#9690](https://github.com/volcengine/OpenViking/pull/9690) OTLP / Langfuse 无内容脱敏 Trace | `5/5` · `15/15` · `3/3` 通过 | Open |
+| **[loopx-project/loopx](https://github.com/loopx-project/loopx)** *(6.9k Stars)* | [#12011](https://github.com/loopx-project/loopx/pull/12011) M0–M3 离线评测基准与 A4 干净分支真实回放 · [#12013](https://github.com/loopx-project/loopx/pull/12013) `turn_memory_provider_v1` 仅召回记忆扩展 · [#12014](https://github.com/loopx-project/loopx/pull/12014) DSH 后台任务等待所有权契约（TS / Driver 接入） | `13/13` · `9/9` pytest · `9/9` vitest | Open |
 
 ---
 

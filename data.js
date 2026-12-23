@@ -29,11 +29,11 @@ window.PORTFOLIO_DATA = {
       heroRoleLine: "香港中文大学（深圳）2028 届硕士 · 广东工业大学 2027 届本科（前 1% · 学业之星）",
       heroTitlePre: "让智能体在真实约束下",
       heroTitleEm: "可信、高效落地。",
-      heroLede: "求职意向：AI 应用开发工程师 / Agent 工程师 / FDE（前线部署）。广东工业大学物联网工程专业前 1%（GPA 93.2/100，获“学业之星”），已获香港中文大学（深圳）2028 届通信工程硕士录取，以第一作者发表 IEEE TNSE（SCI 一区，IF=7.9）。专注企业级 Agent 工作流（LangGraph / HITL / MCP / Milvus RAG / 零框架 Harness）、端边轻量化部署（RK3588 / Jetson / TensorRT）及图风控系统，具备极点狐 AI 应用开发与中信证券华南量化风控双段实习交付经验。",
+      heroLede: "求职意向：AI 应用与 Agent 研发工程师 / FDE。广东工业大学物联网工程专业前 1%（GPA 93.2/100，全校学业之星），已获香港中文大学（深圳）2028 届通信工程硕士申请制提前录取，以第一作者发表 IEEE TNSE（SCI 一区，IF=7.9）。活跃贡献于字节跳动 OpenViking（44k Stars）与 LoopX（6.9k Stars）开源生态，具备中信证券华南（LangGraph HITL / Graph-RAG / 只读 NL2SQL）与上海极点狐（RK3588 / Jetson 量化剪枝与端云治理）双段实习经验。可立即到岗，连续稳定实习 8 个月以上。",
       heroCtaPrimary: "浏览精选工程 →",
       heroCtaSecondary: "查看一页简历 ↗",
       heroSchoolLine: "2027.09 – 2028.06 · 香港中文大学（深圳）2028 届通信工程硕士（已录取）",
-      heroSpiritLine: "转专业补修 9 门课仍居前 1% · 曾获国家一级短跑运动员 · ENTJ",
+      heroSpiritLine: "可立即到岗 · 连续稳定实习 8 个月以上 · 曾获国家一级短跑运动员 · ENTJ",
       fig1Tag: "FIG. 01 · PROFILE & SNAPSHOT",
       fig1Caption: "工程指标先行 · 端边量化部署 · 有限信任图推理",
       pillars: [
@@ -80,11 +80,11 @@ window.PORTFOLIO_DATA = {
       heroRoleLine: "M.S. '28 @ CUHK-Shenzhen · B.Eng. '27 @ GDUT (Top 1% · Academic Star)",
       heroTitlePre: "Building reliable AI systems",
       heroTitleEm: "under real constraints.",
-      heroLede: "Target Roles: AI Application Engineer / Agent Engineer / Forward Deployed Engineer (FDE). Top 1% IoT Eng. '27 at GDUT (GPA 93.2/100, Academic Star), incoming M.S. '28 at CUHK-Shenzhen, and 1st-author in IEEE TNSE (SCI Q1, IF=7.9). Focused on production Agentic systems (LangGraph HITL, MCP, Milvus RAG, zero-framework Harness), edge AI deployment (RK3588/Jetson/TensorRT), and graph AML workbenches.",
+      heroLede: "Target Roles: AI Agent / Systems Engineer / FDE. Top 1% IoT Eng. '27 at GDUT (GPA 93.2/100, Academic Star), incoming M.S. '28 at CUHK-Shenzhen, and 1st-author in IEEE TNSE (SCI Q1, IF=7.9). Active open-source contributor to ByteDance's OpenViking (44k Stars) and LoopX (6.9k Stars), with internships at CITIC Securities South China (LangGraph HITL, Graph-RAG, read-only NL2SQL) and Shanghai Jidianhu (RK3588/Jetson quantization & edge-cloud console). Available immediately for an 8+ month internship.",
       heroCtaPrimary: "Explore selected work →",
       heroCtaSecondary: "View 1-page résumé ↗",
       heroSchoolLine: "2027.09 – 2028.06 · M.S. '28 @ CUHK-Shenzhen (Admitted)",
-      heroSpiritLine: "Top 1% despite 9 make-up courses · Former National 1st-Class Sprinter · ENTJ",
+      heroSpiritLine: "Available immediately (8+ mo) · Former National 1st-Class Sprinter · ENTJ",
       fig1Tag: "FIG. 01 · PROFILE & SNAPSHOT",
       fig1Caption: "Metric-first engineering · Edge quantization · Trust-aware graph routing",
       pillars: [
@@ -127,8 +127,8 @@ window.PORTFOLIO_DATA = {
       date: "2023.09",
       titleZh: "入读广东工业大学",
       titleEn: "Enrolled at GDUT",
-      subZh: "物联网工程 · 转专业补修9门课仍前1%",
-      subEn: "IoT Eng. · Top 1% w/ 9 make-up courses",
+      subZh: "物联网工程 · GPA 93.2 前 1%",
+      subEn: "IoT Eng. · GPA 93.2 (Top 1%)",
       pos: 5,
       side: "top",
       inst: "gdut",
@@ -136,8 +136,8 @@ window.PORTFOLIO_DATA = {
       target: "about",
       popTitleZh: "学业与跨学科基础",
       popTitleEn: "Academic Foundation",
-      popDescZh: "GPA 93.2/100（4.32/5.00），专业前 1%；转专业补修 9 门课程仍保持年级顶尖水平，获港中深与中大双硕士录取。",
-      popDescEn: "GPA 93.2/100 (Top 1%). Completed 9 make-up courses after switching majors while maintaining top rank."
+      popDescZh: "GPA 93.2/100（4.32/5.00），专业前 1%，获全校学业之星及香港中文大学（深圳）通信工程硕士申请制提前录取。",
+      popDescEn: "GPA 93.2/100 (Top 1%), Academic Star, admitted to CUHK-Shenzhen M.S. in Communication Engineering."
     },
     {
       date: "2024.12 – 2025.08",
@@ -157,10 +157,10 @@ window.PORTFOLIO_DATA = {
     },
     {
       date: "2025.07 – 至今",
-      titleZh: "MeteXlab 团队负责人",
-      titleEn: "MeteXlab Team Lead",
-      subZh: "统筹 16 人 AI 与区块链创新团队",
-      subEn: "Leading 16-member AI & Blockchain team",
+      titleZh: "科创团队本科生负责人",
+      titleEn: "Undergrad Research Team Lead",
+      subZh: "统筹广东工业大学科创团队研发与竞赛",
+      subEn: "Leading GDUT undergrad innovation team",
       pos: 28,
       side: "top",
       inst: "gdut",
@@ -268,6 +268,22 @@ window.PORTFOLIO_DATA = {
       popDescEn: "Proposed DAoB, FESLM, and GAT-ES2 for IoA block propagation. Lowest DAoB across all 18 configs, >95% attack detection."
     },
     {
+      date: "2026.10 – 至今",
+      titleZh: "OpenViking & LoopX 开源贡献",
+      titleEn: "OpenViking & LoopX PRs",
+      subZh: "44k★ & 6.9k★ · 6 项核心 PR",
+      subEn: "44k★ & 6.9k★ · 6 Core PRs",
+      pos: 92,
+      side: "top",
+      inst: "gdut",
+      big: true,
+      target: "work-openviking",
+      popTitleZh: "字节跳动 OpenViking & LoopX 开源贡献",
+      popTitleEn: "ByteDance OpenViking & LoopX Open-Source PRs",
+      popDescZh: "在 OpenViking（44k★）提交异步并发退避、DeepSeek 协议修复与 OTLP/Langfuse 脱敏 Trace；在 LoopX（6.9k★）提交 M0-M3 评测基准、语义记忆扩展与 DSH 等待所有权契约。",
+      popDescEn: "Contributed 6 core PRs across OpenViking (44k★) and LoopX (6.9k★): concurrency, DeepSeek protocol, OTLP redaction, M0-M3 eval, memory adapter, and TS wait ownership."
+    },
+    {
       date: "2027.09 – 2028.06",
       titleZh: "入读港中深 · 硕士",
       titleEn: "CUHK-Shenzhen M.S.",
@@ -286,6 +302,78 @@ window.PORTFOLIO_DATA = {
   ],
 
   selectedWork: [
+    {
+      id: "work-openviking",
+      tagZh: "开源贡献者 · 字节跳动 volcengine/OpenViking · 44k Stars · 2026.10 – 至今",
+      tagEn: "OPEN-SOURCE CONTRIBUTOR · VOLCENGINE/OPENVIKING · 44K STARS · OCT 2026 – PRESENT",
+      titleZh: "volcengine/OpenViking：字节跳动开源 Agent 上下文数据库核心贡献",
+      titleEn: "volcengine/OpenViking: Core PRs for ByteDance's Agent Context Database",
+      summaryZh: "针对 44k Stars AI Agent 上下文数据库提交 3 项核心 PR（均为 Open 审核中）：覆盖 11 路异步队列并发调度与 CPU 治理（空载轮询降 10 倍）、DeepSeek 思考模式多轮工具调用协议修复（15/15 通过）以及 OTLP 与 Langfuse 双端无内容脱敏 Trace（3/3 单测 + ruff 零告警）。",
+      summaryEn: "Contributed 3 core Open PRs to ByteDance's 44k-star Agent context database: event-driven wakeup & bounded idle backoff for 11 async queues (10x less idle polling), DeepSeek reasoning_content preservation across multi-agent tool rounds (15/15 tests), and content-free OTLP/Langfuse redaction traces (3/3 tests + ruff clean).",
+      choiceZh: "坚持最小侵入与向后兼容：用中间件跨线程唤醒消除 55 Hz 空转轮询同时保留跨进程兜底；脱敏模式采用字段白名单而非黑名单。",
+      choiceEn: "Minimal intrusion & backward compatibility: non-invasive queue wakeup middleware keeps cross-process fallback intact, and OTLP redaction uses strict allow-listing.",
+      kpis: [
+        { val: "10× ↓", labelZh: "PR #9676 空载轮询频次直降（5/5 并发回归）", labelEn: "PR #9676 Idle Polling Drop (5/5 Tests)" },
+        { val: "15/15", labelZh: "PR #9660 DeepSeek 多轮协议回归（#9690 3/3）", labelEn: "PR #9660 DeepSeek Protocol (#9690 3/3)" }
+      ],
+      diagramType: "agent",
+      repoUrl: "https://github.com/volcengine/OpenViking",
+      shots: [],
+      caseStudy: {
+        oneLinerZh: "为字节跳动开源 Agent 上下文数据库 OpenViking（44k Stars）贡献异步队列并发调度、思考模型协议修复与多租户安全 Trace 三项核心 PR。",
+        oneLinerEn: "Core Open PRs for OpenViking (44k Stars): async queue concurrency, DeepSeek tool-call protocol fix, and content-free OTLP/Langfuse tracing.",
+        backgroundZh: "OpenViking 将 Agent 的知识 RAG、记忆与技能统一组织在 viking:// 虚拟文件系统中（Python/TypeScript/Rust，AGPL-3.0）。我在日常源码剖析中定位了空载 CPU 占用过高、兼容网关丢失思维链字段和多租户 Trace 泄露语料隐私三个真实痛点。",
+        backgroundEn: "OpenViking unifies Agent knowledge RAG, memory, and skills in a virtual filesystem. Contributed targeted fixes for idle CPU burn, gateway reasoning_content loss, and multi-tenant trace privacy.",
+        challengeZh: "1）11 路后台队列以 0.2s 间隔持续 55 Hz 轮询，消耗 ARM64 32%–48% 单核 CPU；2）DeepSeek 思考模式在多轮工具调用中因字段丢失引发 HTTP 400；3）默认导出全量 Trace 会泄露 Prompt 与语料。",
+        challengeEn: "1) 55 Hz polling burned 32–48% ARM64 CPU; 2) Missing reasoning_content caused HTTP 400 in multi-turn tool rounds; 3) Full trace export leaked tenant prompts.",
+        storylineZh: [
+          "PR #9676：设计无侵入中间件拦截入队事件，统一线程事件与异步事件循环跨线程唤醒，配合 0.2s–2.0s 有界指数退避，空载轮询直降 10 倍，并发回归 5/5 全通。",
+          "PR #9660：打通提供商路由归类、响应扩展字段解析与多智能体工具轮上下文透传，在非思考模型零改动下根治 HTTP 400，15/15 回归通过。",
+          "PR #9690：在 OTLP 服务端与 Langfuse 客户端双端新增默认向后兼容的无内容脱敏模式，保留耗时、状态码、Token 用量与成功状态，3/3 单测且静态检查零告警。"
+        ],
+        storylineEn: [
+          "PR #9676: Event-driven wakeup middleware + 0.2s–2.0s bounded idle backoff (10x idle polling reduction, 5/5 tests).",
+          "PR #9660: End-to-end reasoning_content propagation across routing, parsing & subagent tool rounds (15/15 tests).",
+          "PR #9690: Allow-listed content-free trace mode for OTLP & Langfuse (3/3 tests + ruff clean)."
+        ]
+      }
+    },
+    {
+      id: "work-loopx",
+      tagZh: "开源贡献者 · 字节跳动员工维护 loopx-project/loopx · 6.9k Stars · 2026.10 – 至今",
+      tagEn: "OPEN-SOURCE CONTRIBUTOR · LOOPX-PROJECT/LOOPX · 6.9K STARS · OCT 2026 – PRESENT",
+      titleZh: "loopx-project/loopx：原生 Agent Harness 与 24/7 控制面核心贡献",
+      titleEn: "loopx-project/loopx: Architecture PRs for 24/7 Agent Control Plane",
+      summaryZh: "按仓库 RFC 与协议规范独立提交 3 项架构级 PR（Open 状态，均完成多轮 @loopx-agent P1/P2 代码审查闭环）：覆盖 M0–M3 离线评测基准与 RSI 证据链（13/13 pytest）、turn_memory_provider_v1 仅召回语义记忆扩展（9/9 pytest）及 TypeScript 版 DSH 后台任务等待所有权契约（9/9 vitest）。",
+      summaryEn: "Authored 3 architecture-level Open PRs with multi-round @loopx-agent review fixes: offline M0–M3 exploration eval harness (13/13 pytest), Phase 1 recall-only semantic memory adapter (9/9 pytest), and TypeScript DSH background-job wait ownership wired into LoopXContinuationDriver (9/9 vitest).",
+      choiceZh: "所有边界严守 fail-closed 与单测锁死：A4 评测真实编译执行干净分支回放代码、多语言 token 使用 UTF-8 字节上界、settleJob 严格校验 expectedSessionId。",
+      choiceEn: "Fail-closed boundaries backed by regression tests: A4 executes replayed candidate code, CJK token budgeting uses UTF-8 byte upper bounds, and settleJob enforces session ownership.",
+      kpis: [
+        { val: "13/13", labelZh: "PR #12011 M0–M3 评测基准 pytest 全通", labelEn: "PR #12011 M0–M3 Eval Harness Pytest" },
+        { val: "9/9 · 9/9", labelZh: "PR #12013 pytest & PR #12014 Vitest 全通", labelEn: "PR #12013 Pytest & PR #12014 Vitest" }
+      ],
+      diagramType: "agent",
+      repoUrl: "https://github.com/loopx-project/loopx",
+      shots: [],
+      caseStudy: {
+        oneLinerZh: "为 24/7 常驻 Agent 控制面 LoopX（6.9k Stars）贡献 M0–M3 评测基准、语义记忆扩展与 DSH 等待所有权契约 3 项架构 PR，并完成多轮代码审查修复闭环。",
+        oneLinerEn: "3 architecture Open PRs for LoopX (6.9k Stars): M0–M3 eval harness, recall-only semantic memory adapter, and DSH wait ownership contract.",
+        backgroundZh: "LoopX 是与具体运行时解耦的开源 Agent 控制面（Python / TypeScript，Apache-2.0），支持 Codex、Claude Code 与 DeepSeek Harness。围绕评测可信度、跨目标记忆隔离与长耗时后台任务空转烧配额三大问题提交 PR 并跟进多轮 Review。",
+        backgroundEn: "LoopX is a harness-agnostic 24/7 Agent control plane. Contributed 3 PRs targeting eval integrity, scope-isolated memory recall, and background-job wait ownership.",
+        challengeZh: "1）A4 交接需真实执行回放代码且缺失账单不可压低均值；2）受限宿主子进程无全局 API Key 环境变量且中文 token 不能用字符除以三低估；3）跨会话取消/失败通知不得误释放原会话等待。",
+        challengeEn: "1) A4 must execute replayed code and keep missing bills unknown; 2) Restricted subprocesses lack API key env vars and len/3 undercounts CJK tokens; 3) Cross-session failure events must not clear the owning session's wait.",
+        storylineZh: [
+          "PR #12011（最新 3c5cd52）：零依赖 M0–M3 评测套件，A4 真实编译执行回放代码并校验原样/空补丁对照，拒绝重复键与预算不一致，缺失账单保留未知，按 (finding_id, commit_id) 严格对齐 RSI 采纳计数，13/13 pytest 通过。",
+          "PR #12013（最新 6c46f26）：严格对齐 5 字段 turn_memory_provider_v1（≤5 条 / ≤4096 字节），UTF-8 字节上界防多语言超预算，私有目录凭据配置与安全降级，无标签与错误 JSON 失败闭环，9/9 pytest 通过。",
+          "PR #12014（最新 50037d1）：TypeScript 实现四元组等待注册表并接入 LoopXContinuationDriver 真实生命周期，settleJob 强制校验 expectedSessionId 防跨会话误释放，迁至 Vitest 9/9 通过。"
+        ],
+        storylineEn: [
+          "PR #12011 (3c5cd52): Zero-dep M0–M3 harness with real A4 replay, strict duplicate/budget/RSI matching (13/13 pytest).",
+          "PR #12013 (6c46f26): 5-field turn_memory_provider_v1 adapter with UTF-8 byte bound, private auth & fail-closed response checks (9/9 pytest).",
+          "PR #12014 (50037d1): TypeScript 4-tuple wait registry wired into LoopXContinuationDriver with session-scoped settleJob (9/9 vitest)."
+        ]
+      }
+    },
     {
       id: "work-edge",
       tagZh: "AI 应用开发工程师 · 上海极点狐网络科技 · 2026.01 – 2026.03",
@@ -880,7 +968,7 @@ window.PORTFOLIO_DATA = {
       date: "2023 – 2027",
       titleZh: "广工 GPA 93.2/100 (4.32/5.00) · 港中深/中大硕士录取",
       titleEn: "GDUT GPA 93.2/100 (Top 1%) · CUHK-SZ & SYSU M.S. Offers",
-      detailZh: "转专业补修 9 门核心课程仍保持专业前 1%，最终选择香港中文大学（深圳）通信工程硕士（2027.09 入学）。",
+      detailZh: "GPA 93.2/100，专业前 1%，获香港中文大学（深圳）通信工程硕士申请制提前录取（2027.09 入学）。",
       detailEn: "Maintained Top 1% rank despite 9 make-up courses after major transfer; admitted to CUHK-Shenzhen & Sun Yat-sen Univ. (chose CUHK-SZ).",
       hasGallery: true,
       galleryImages: [
@@ -900,7 +988,7 @@ window.PORTFOLIO_DATA = {
       date: "2026",
       titleZh: "广东工业大学第十二届「星耀工大·筑梦成长」学业之星",
       titleEn: "GDUT 12th 'Academic Star' (Top Undergraduate Honor)",
-      detailZh: "全校级学业标兵评选荣誉，凭借转专业补修 9 门课程仍稳居专业前 1%（GPA 4.32/5.00）及 SCI 一区一作（IF=7.9）等成果入选。",
+      detailZh: "全校级学业标兵评选荣誉，凭借专业前 1%（GPA 4.32/5.00）及 SCI 一区一作（IF=7.9）等成果入选。",
       detailEn: "Awarded GDUT Academic Star for maintaining Top 1% rank (GPA 4.32/5.00) after 9 make-up courses and 1st-author SCI Q1 paper (IF=7.9).",
       hasGallery: true,
       galleryImages: [
@@ -1046,10 +1134,10 @@ window.PORTFOLIO_DATA = {
       badgeZh: "团队负责人证明 · 含备案表",
       badgeEn: "Team Lead Proof · Certified",
       date: "2025.07 – 至今",
-      titleZh: "MeteXlab 团队负责人 · 曾获国家一级短跑运动员 · 雅思 6.5",
-      titleEn: "MeteXlab Team Lead · Former National 1st-Class Sprinter · IELTS 6.5",
-      detailZh: "任广东工业大学自动化学院 MeteXlab 学生创新创业团队队长/负责人，统筹 16 人团队 AI 与区块链科研分工及竞赛申报（附学院红章备案表）；曾获国家一级短跑运动员称号，具备高强度目标拆解与执行习惯。",
-      detailEn: "Captain/Lead of MeteXlab innovation team (16 members, School of Automation, GDUT, official stamped filing attached); Former National 1st-Class Sprinter; IELTS 6.5.",
+      titleZh: "广东工业大学科创团队本科生负责人 · 国家一级短跑运动员 · 雅思 6.5",
+      titleEn: "GDUT Undergrad Team Lead · Former National 1st-Class Sprinter · IELTS 6.5",
+      detailZh: "任广东工业大学科创团队本科生负责人，统筹 AI 与区块链科研分工及竞赛申报（附学院红章备案表）；曾获国家一级短跑运动员称号，具备高强度目标拆解与执行习惯。",
+      detailEn: "Undergrad Lead of GDUT innovation team (official stamped filing attached); Former National 1st-Class Sprinter; IELTS 6.5.",
       hasGallery: true,
       galleryImages: ["assets/metexlab-proof-p1.jpg", "assets/metexlab-proof-p2.jpg"],
       galleryCaptionsZh: [
@@ -1068,6 +1156,13 @@ window.PORTFOLIO_DATA = {
       roleEn: "M.S. in Communication Engineering (Admitted) · AI Systems & Greater Bay Area Internships"
     },
     {
+      period: "2026.10 – 至今",
+      orgZh: "OpenViking (44k★) & LoopX (6.9k★)",
+      orgEn: "OpenViking (44k★) & LoopX (6.9k★)",
+      roleZh: "开源贡献者 · 异步队列并发调度、思考模型协议、安全 Trace、M0-M3 评测基准、语义记忆扩展与 DSH 等待所有权契约",
+      roleEn: "Open-Source Contributor · Async Concurrency, DeepSeek Protocol, OTLP Redaction, M0-M3 Eval, Memory Adapter & DSH Wait Ownership"
+    },
+    {
       period: "2026.06 – 2026.07",
       orgZh: "中信证券华南股份有限公司",
       orgEn: "CITIC Securities South China",
@@ -1083,10 +1178,10 @@ window.PORTFOLIO_DATA = {
     },
     {
       period: "2025.07 – 至今",
-      orgZh: "MeteXlab 学生创新创业团队",
-      orgEn: "MeteXlab Innovation Team",
-      roleZh: "队长 / 团队负责人（自动化学院备案）· 统筹 16 人团队 AI 与区块链项目研发及竞赛申报",
-      roleEn: "Team Captain & Lead (School-Certified) · Coordinating 16-Member AI & Blockchain R&D"
+      orgZh: "广东工业大学科创团队",
+      orgEn: "GDUT Student Innovation Team",
+      roleZh: "本科生负责人（自动化学院备案）· 统筹 AI 与区块链项目研发及竞赛申报",
+      roleEn: "Undergrad Lead (School-Certified) · Coordinating AI & Blockchain R&D"
     },
     {
       period: "2023.09 – 2027.06",
