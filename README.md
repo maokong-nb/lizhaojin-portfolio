@@ -1,6 +1,6 @@
 # 李兆晋 · Zhaojin Li | AI Systems, Edge Deployment & Agent Engineering Portfolio
 
-> **广东工业大学物联网工程 '27（GPA 93.2/100，专业前 1%）→ 香港中文大学（深圳）通信工程硕士 '29**  
+> **广东工业大学物联网工程 '27（GPA 93.2/100，专业前 1%）→ 香港中文大学（深圳）通信工程硕士 '28**  
 > **IEEE TNSE (SCI 一区) 第一作者** · **AI 解决方案 / 前线部署工程师 (FDE) / AI Agent 开发工程师**
 
 ---
