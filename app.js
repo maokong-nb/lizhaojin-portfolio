@@ -340,7 +340,7 @@
         .map(
           (src, idx) => `
         <button class="shot-thumb ${idx === 0 ? "active" : ""}" type="button" data-shot-idx="${idx}" title="${(captions && captions[idx]) || title}">
-          <img src="${src}" alt="${(captions && captions[idx]) || title}" loading="lazy" />
+          <img src="${src}" alt="${(captions && captions[idx]) || title}" loading="lazy" decoding="async" />
           <span class="shot-thumb-badge">${idx + 1}/${shots.length}</span>
         </button>`
         )
@@ -349,7 +349,7 @@
         : "";
     return `<div class="shot-showcase" data-gallery="${payload}">
       <button class="shot-featured" type="button" data-featured-btn data-active-idx="0" title="${firstCap}">
-        <img src="${shots[0]}" alt="${firstCap}" loading="lazy" />
+        <img src="${shots[0]}" alt="${firstCap}" loading="eager" decoding="async" />
         <span class="shot-featured-bar">
           <span class="shot-featured-caption">${firstCap}</span>
           <span class="shot-featured-zoom">${zoomLabel}</span>
@@ -530,11 +530,12 @@
         overlay.id = "video-modal-overlay";
         overlay.className = "video-modal-backdrop";
         const mediaHtml = isVideo
-          ? `<video src="${src}" controls autoplay playsinline class="video-modal-player"></video>`
-          : `<img src="${src}" alt="${vTitle.replace(/"/g, "&quot;")}" class="video-modal-player video-modal-gif" />`;
+          ? `<video src="${src}" controls autoplay playsinline webkit-playsinline="true" x5-playsinline="true" x5-video-player-type="h5" preload="auto" class="video-modal-player"></video>`
+          : `<img src="${src}" alt="${vTitle.replace(/"/g, "&quot;")}" decoding="async" class="video-modal-player video-modal-gif" />`;
         const hintText = isVideo
-          ? (lang === "zh" ? "HTML5 原生高清播放" : "HTML5 HD Playback")
+          ? (lang === "zh" ? "HTML5 原生高清播放 · 兼容微信/Safari" : "HTML5 HD Playback · Mobile Ready")
           : (lang === "zh" ? "官方实机动态录屏 · 循环播放" : "Official animated walkthrough · Looping");
+        const fallbackText = lang === "zh" ? "若手机浏览器加载较慢，点此直接打开原文件 ↗" : "Open raw media directly ↗";
         overlay.innerHTML = `
           <div class="video-modal-panel" role="dialog" aria-modal="true">
             <div class="video-modal-head">
@@ -545,6 +546,9 @@
               <button type="button" class="video-modal-close" aria-label="Close">✕</button>
             </div>
             ${mediaHtml}
+            <div class="video-modal-foot">
+              <a href="${src}" target="_blank" rel="noopener">${fallbackText}</a>
+            </div>
           </div>`;
         const onKeyDown = (e) => { if (e.key === "Escape") close(); };
         const close = () => {
@@ -557,6 +561,10 @@
         overlay.querySelector(".video-modal-close").addEventListener("click", close);
         overlay.addEventListener("click", (e) => { if (e.target === overlay) close(); });
         document.body.appendChild(overlay);
+        if (isVideo) {
+          const vid = overlay.querySelector("video");
+          if (vid) vid.play().catch(() => {});
+        }
       });
     });
 
