@@ -29,7 +29,7 @@ window.PORTFOLIO_DATA = {
       heroRoleLine: "香港中文大学（深圳）2028 届硕士 · 广东工业大学 2027 届本科（前 1% · 学业之星）",
       heroTitlePre: "让智能体在真实约束下",
       heroTitleEm: "可信、高效落地。",
-      heroLede: "求职意向：AI 应用与 Agent 研发工程师 / FDE。广东工业大学物联网工程专业前 1%（GPA 93.2/100，全校学业之星），已获香港中文大学（深圳）2028 届通信工程硕士申请制提前录取，以第一作者发表 IEEE TNSE（SCI 一区，IF=7.9）。活跃贡献于字节跳动 OpenViking（44k Stars）与 LoopX（6.9k Stars）开源生态，具备中信证券华南（LangGraph HITL / Graph-RAG / 只读 NL2SQL）与上海极点狐（RK3588 / Jetson 量化剪枝与端云治理）双段实习经验。可立即到岗，连续稳定实习 8 个月以上。",
+      heroLede: "求职意向：AI 应用与 Agent 研发工程师 / FDE。广东工业大学物联网工程专业前 1%（GPA 93.2/100，全校学业之星），已获香港中文大学（深圳）2028 届通信工程硕士申请制提前录取，以第一作者发表 IEEE TNSE（SCI 一区，IF=7.9）。活跃贡献于字节跳动 OpenViking（44k Stars）与 LoopX（6.9k Stars）开源生态，具备两段 AI Agent 相关实习经历——中信证券华南（量化研究与 AI Agent：LangGraph HITL / Graph-RAG / 只读 NL2SQL）与上海极点狐（AI 开发与端云 Agent 治理：RK3588 / Jetson 量化剪枝 + LangGraph 治理台）。可立即到岗，连续稳定实习 8 个月以上。",
       heroCtaPrimary: "浏览精选工程 →",
       heroCtaSecondary: "查看一页简历 ↗",
       heroSchoolLine: "2027.09 – 2028.06 · 香港中文大学（深圳）2028 届通信工程硕士（已录取）",
@@ -80,7 +80,7 @@ window.PORTFOLIO_DATA = {
       heroRoleLine: "M.S. '28 @ CUHK-Shenzhen · B.Eng. '27 @ GDUT (Top 1% · Academic Star)",
       heroTitlePre: "Building reliable AI systems",
       heroTitleEm: "under real constraints.",
-      heroLede: "Target Roles: AI Agent / Systems Engineer / FDE. Top 1% IoT Eng. '27 at GDUT (GPA 93.2/100, Academic Star), incoming M.S. '28 at CUHK-Shenzhen, and 1st-author in IEEE TNSE (SCI Q1, IF=7.9). Active open-source contributor to ByteDance's OpenViking (44k Stars) and LoopX (6.9k Stars), with internships at CITIC Securities South China (LangGraph HITL, Graph-RAG, read-only NL2SQL) and Shanghai Jidianhu (RK3588/Jetson quantization & edge-cloud console). Available immediately for an 8+ month internship.",
+      heroLede: "Target Roles: AI Agent / Systems Engineer / FDE. Top 1% IoT Eng. '27 at GDUT (GPA 93.2/100, Academic Star), incoming M.S. '28 at CUHK-Shenzhen, and 1st-author in IEEE TNSE (SCI Q1, IF=7.9). Active open-source contributor to ByteDance's OpenViking (44k Stars) and LoopX (6.9k Stars), with two AI Agent internships at CITIC Securities South China (Quant & AI Agent: LangGraph HITL, Graph-RAG, read-only NL2SQL) and Shanghai Jidianhu (AI Dev & Edge-Cloud Agent Console: RK3588/Jetson quantization + LangGraph governance). Available immediately for an 8+ month internship.",
       heroCtaPrimary: "Explore selected work →",
       heroCtaSecondary: "View 1-page résumé ↗",
       heroSchoolLine: "2027.09 – 2028.06 · M.S. '28 @ CUHK-Shenzhen (Admitted)",
@@ -303,6 +303,78 @@ window.PORTFOLIO_DATA = {
 
   selectedWork: [
     {
+      id: "work-tnse",
+      tagZh: "IEEE TNSE 2026 (SCI 一区) · 第一作者 · VOL. 13, PP. 11853–11868",
+      tagEn: "IEEE TNSE 2026 (SCI Q1) · FIRST AUTHOR · VOL. 13, PP. 11853–11868",
+      titleZh: "智能体互联网的可信区块传播优化（DAoB · FESLM · GAT-ES2）",
+      titleEn: "Reliable Block Propagation Optimization in Blockchain-Enabled Internet of Agents",
+      summaryZh: "针对智能体互联网（IoA）中区块大小随 Agent 交易动态变化、策略性作恶难以被传统平均声誉及时识别、以及标准 GAT 显存随节点平方爆炸三大痛点，构建从动态指标、四元主观逻辑信任到量化图注意力强化学习的闭环框架。",
+      summaryEn: "Proposed a closed-loop optimization framework for public blockchain-enabled IoA: Dynamic Age of Block (DAoB) metric, Four-Element Subjective Logic Model (FESLM) with O(1) volatility tracking, and Enhanced SageAttention2-GNN (GAT-ES2) for sequential RL routing.",
+      choiceZh: "先用 DAoB 修对优化目标、FESLM 接入图节点约束，最后将 SageAttention2 从并行推理改造为支持 visited-node mask 的序列决策模型；选择 INT8 Q/K + FP32 logits 而非 INT4，保住路径质量与 RL 收敛。",
+      choiceEn: "Formulate DAoB first so the objective reflects metadata inflation, decouple behavioral volatility ν in FESLM to block on-off/whitewashing relays, then adapt SageAttention2 with visited-node masks, INT8 Q/K, and FP32 logits for stable sequential RL.",
+      kpis: [
+        { val: "−84.8%", labelZh: "显存占用（200 节点 128 维：6936 → 1056 MiB）", labelEn: "GPU Memory Reduction (6936 → 1056 MiB)" },
+        { val: "−36% / >95%", labelZh: "低带宽时延降幅（vs Gossip）/ 三类攻击检测率", labelEn: "Avg. Latency Drop (vs Gossip) / Attack Detection" }
+      ],
+      diagramType: "tnse",
+      shots: [
+        "assets/tnse-fig-arch.jpg",
+        "assets/tnse-fig-gates2.jpg",
+        "assets/tnse-fig-perf.jpg",
+        "assets/tnse-fig-reputation.jpg",
+        "assets/tnse-fig-routes.jpg"
+      ],
+      shotCaptionsZh: [
+        "Fig. 1 · IoA 区块传播与 FESLM 信任闭环系统架构",
+        "Fig. 2 · GAT-ES2 量化图注意力序列强化学习 8 步流水线",
+        "Fig. 6 · FESLM 在三类攻击下的检测率三维对比 (>95%)",
+        "Fig. 5 · 能力夸大 / On-off / 洗白攻击下的声誉收敛曲线",
+        "Fig. 7 · N=65 / 101 / 150 / 200 节点区块传播最优路径拓扑"
+      ],
+      shotCaptionsEn: [
+        "Fig. 1 · IoA Block Propagation & FESLM Closed-Loop Architecture",
+        "Fig. 2 · GAT-ES2 Quantized Sparse Attention 8-Step RL Pipeline",
+        "Fig. 6 · FESLM Attack Detection Rate Comparison (>95%)",
+        "Fig. 5 · Agent Reputation Curves under 3 Attack Models",
+        "Fig. 7 · Optimal Propagation Routes for N=65/101/150/200"
+      ],
+      caseStudy: {
+        oneLinerZh: "为了让区块链智能体互联网在动态交易负载下兼顾区块传播速度、矿工信任与模型部署成本，我设计并实现了 DAoB 动态时延指标、FESLM 信任模型和 GAT-ES2 路径优化方法，论文以第一作者被 IEEE TNSE 录用发表（DOI: 10.1109/TNSE.2026.3731984）。",
+        oneLinerEn: "Designed DAoB, FESLM, and GAT-ES2 to jointly optimize block propagation latency, miner trustworthiness, and GPU memory efficiency in IoA. Published as first author in IEEE TNSE, Vol. 13, 2026.",
+        backgroundZh: "IoA 中跨组织 Agent 通过 A2A 协议协作并将声誉与交互上链。传播越慢，欺诈发生到全网识别的窗口越长。现有研究将传播与信任割裂：AoB 假定固定块大小，忽略了携带能力声明的 Agent 交易（体积为普通交易的 γ=6 倍）；传统主观逻辑依赖长期累计，容易被先做好事再作恶（On-off）或重置数字资产卡身份（Whitewashing）稀释。",
+        backgroundEn: "In A2A-driven IoA, slow block propagation widens the fraud window. Prior work assumes fixed block sizes (ignoring γ=6× metadata-heavy agent transactions) and uses cumulative trust models vulnerable to capability exaggeration, on-off attacks, and identity whitewashing.",
+        challengeZh: "1）如何量化动态负载下的传播新鲜度与反欺诈实时硬约束；2）如何在 O(1) 单笔更新开销下立即捕捉近期行为突变与洗白；3）标准 GAT 显存呈 O(N²) 增长，而 SageAttention2 原生面向并行前向推理，不支持自回归逐跳解码的 visited-node mask，直接用于 RL 易数值溢出或梯度爆炸。",
+        challengeEn: "1) Modeling heterogeneous payload delays; 2) Detecting sudden behavioral shifts without historical dilution; 3) Standard GAT scales O(N²) in memory, whereas SageAttention2 lacks arbitrary/visited-node masking and overflows when logits are divided by softmax temperatures in RL.",
+        storylineZh: [
+          "DAoB 动态时延建模：B_block(ρ) = B_header + n_total·S_normal·[1+(γ−1)ρ]，结合香农信道容量、中断重传 1/(1−P_out) 与 M/M/1 排队推导端到端 Θ_i(ρ) 及欺诈窗口 W_fraud(ρ)，确立 T_adapt < W_fraud(ρ) 硬约束。",
+          "FESLM 四元信任模型：构建四元意见 (τ, φ, μ, ν)，定义能力欺骗因子 δ = |κ^Claim − κ^True|/κ^Claim，使用 Welford 在线算法以 O(1) 复杂度维护滑窗标准差 σ_δ，并融合 DAC 修改频率 f^Modify 与均欺骗度惩罚，合成声誉 R = (τ+χμ)(1−ν)(1−μ) 过滤矿工子图 G_valid。",
+          "GAT-ES2 序列强化学习架构：3 层编码器用 INT8 Q/K + FP16/FP8 PV 替换全矩阵注意力，每层显存由 O(N²) 降至 O(N'd)；自回归指针解码器扩展 kernel 接收 visited-node mask，全程保留 FP32 logits（tanh clipping + NaN/Inf 防护 + 全屏蔽 fallback），配合 Stage/Resample/Adaptive 三路动态温度调度与 Rollout baseline 策略梯度稳定收敛。"
+        ],
+        storylineEn: [
+          "DAoB: Models block inflation Φ(ρ)=1+(γ−1)ρ into Shannon transmission, retransmission, and M/M/1 queueing delay, turning fraud window W_fraud(ρ) into a hard adaptation-time constraint.",
+          "FESLM: Decouples behavioral volatility ν from belief space (τ, φ, μ) via Welford's O(1) sliding-window std dev of capability deception δ plus DAC identity-modification frequency, filtering untrusted miners from G_valid.",
+          "GAT-ES2: Replaces O(N²) encoder attention with O(N'd) tiled INT8 Q/K SageAttention2 kernels; equips the pointer decoder with visited-node masks, FP32 logits + tanh clipping + NaN/Inf/all-masked fallbacks, and a 3-signal dynamic temperature scheduler with rollout baseline RL."
+        ],
+        tables: [
+          {
+            captionZh: "表 1：RTX 3080Ti (12288 MiB) 上 18 种配置 DAoB(s) 与显存核心对比（节选论文 Table IV & Fig. 3）",
+            captionEn: "Table 1: Selected Benchmark Results on RTX 3080Ti (Paper Table IV & Fig. 3)",
+            headers: ["指标维度 / Dimension", "GAT-ES2 (Ours)", "对比基线 / Baselines", "结论 / Gain"],
+            rows: [
+              ["200 节点 128 维显存", "1056 MiB", "GAT: 6936 / GAT-F2: 3864 / GAT-F1: OOM", "显存降低 84.8% (vs GAT)"],
+              ["200 节点 W=100kHz DAoB", "422.7 s", "Gossip: 651.3s / GAT-S2: 457.1s / Greedy: 432.1s", "较 Gossip -35.1%, 较未适配 GAT-S2 少 34.4s"],
+              ["101 节点 W=100kHz DAoB", "221.4 s", "Gossip: 373.4s / GAT: 梯度爆炸 / GAT-F2: 276.9s", "较 Gossip -40.7%, 大规模稳定收敛"],
+              ["65 节点 W=100kHz DAoB", "146.7 s", "Gossip: 214.4s / GAT: 204.0s / Greedy: 156.7s", "较 Gossip -31.6%, 18 种配置均最低"],
+              ["三类攻击检测率 & 延迟", ">95% | On-off <2 tx", "Traditional Logic / TSL / BRS / EigenTrust", "洗白重置后约 1 笔交易重新识别"]
+            ]
+          }
+        ],
+        boundaryZh: "事实边界：本研究为基于 PyTorch 2.0.1 + DGL 1.0.2 的随机几何图仿真研究（65/101/150/200 节点）；相对同条件 Greedy 的优势约为 2.2%，表明简单启发式在小规模弱约束下已较有效，本方案核心优势在于大规模、强信任约束及防梯度爆炸场景。"
+        ,
+        boundaryEn: "Scope & Fact Boundary: Evaluated in simulation (PyTorch 2.0.1, DGL 1.0.2, random geometric graphs up to 200 nodes). Outperforms Greedy by ~2.2% under identical valid subgraphs while eliminating quadratic memory bottlenecks and gradient explosion."
+      }
+    },
+    {
       id: "work-openviking",
       tagZh: "开源贡献者 · 字节跳动 volcengine/OpenViking · 44k Stars · 2026.10 – 至今",
       tagEn: "OPEN-SOURCE CONTRIBUTOR · VOLCENGINE/OPENVIKING · 44K STARS · OCT 2026 – PRESENT",
@@ -318,7 +390,21 @@ window.PORTFOLIO_DATA = {
       ],
       diagramType: "agent",
       repoUrl: "https://github.com/volcengine/OpenViking",
-      shots: [],
+      shots: [
+        "assets/openviking-studio.png",
+        "assets/openviking-dolphinbench.svg",
+        "assets/openviking-studio-dark.png"
+      ],
+      shotCaptionsZh: [
+        "OpenViking Studio 官方可视化文件系统（viking:// 统一管理知识、记忆与技能）",
+        "OpenViking 官方 DolphinBench 评测对比（475/600 = 79.2%，中位耗时 33.6s）",
+        "OpenViking Studio 深色模式界面（支持多端上下文浏览与编辑）"
+      ],
+      shotCaptionsEn: [
+        "OpenViking Studio Filesystem (viking:// unifying knowledge, memory & skills)",
+        "Official DolphinBench Benchmark (475/600 = 79.2%, median 33.6s)",
+        "OpenViking Studio Dark Mode Interface"
+      ],
       caseStudy: {
         oneLinerZh: "为字节跳动开源 Agent 上下文数据库 OpenViking（44k Stars）贡献异步队列并发调度、思考模型协议修复与多租户安全 Trace 三项核心 PR。",
         oneLinerEn: "Core Open PRs for OpenViking (44k Stars): async queue concurrency, DeepSeek tool-call protocol fix, and content-free OTLP/Langfuse tracing.",
@@ -354,7 +440,21 @@ window.PORTFOLIO_DATA = {
       ],
       diagramType: "agent",
       repoUrl: "https://github.com/loopx-project/loopx",
-      shots: [],
+      shots: [
+        "assets/loopx-workbench.webp",
+        "assets/loopx-harness-arch.svg",
+        "assets/loopx-control-plane.svg"
+      ],
+      shotCaptionsZh: [
+        "LoopX 2.0 官方长程研究工作台（Workbench 实机预览）",
+        "LoopX 官方架构图：与具体 Harness 解耦的 24/7 控制面",
+        "LoopX 官方受控状态迁移看板（Goal / Todo / 租约 / 审批门控）"
+      ],
+      shotCaptionsEn: [
+        "LoopX 2.0 Official Research Workbench Hero",
+        "Official Architecture: Harness-Neutral 24/7 Agent Control Plane",
+        "Official Governed State-Transition Control Plane Board"
+      ],
       caseStudy: {
         oneLinerZh: "为 24/7 常驻 Agent 控制面 LoopX（6.9k Stars）贡献 M0–M3 评测基准、语义记忆扩展与 DSH 等待所有权契约 3 项架构 PR，并完成多轮代码审查修复闭环。",
         oneLinerEn: "3 architecture Open PRs for LoopX (6.9k Stars): M0–M3 eval harness, recall-only semantic memory adapter, and DSH wait ownership contract.",
@@ -454,78 +554,6 @@ window.PORTFOLIO_DATA = {
       }
     },
     {
-      id: "work-tnse",
-      tagZh: "IEEE TNSE 2026 (SCI 一区) · 第一作者 · VOL. 13, PP. 11853–11868",
-      tagEn: "IEEE TNSE 2026 (SCI Q1) · FIRST AUTHOR · VOL. 13, PP. 11853–11868",
-      titleZh: "智能体互联网的可信区块传播优化（DAoB · FESLM · GAT-ES2）",
-      titleEn: "Reliable Block Propagation Optimization in Blockchain-Enabled Internet of Agents",
-      summaryZh: "针对智能体互联网（IoA）中区块大小随 Agent 交易动态变化、策略性作恶难以被传统平均声誉及时识别、以及标准 GAT 显存随节点平方爆炸三大痛点，构建从动态指标、四元主观逻辑信任到量化图注意力强化学习的闭环框架。",
-      summaryEn: "Proposed a closed-loop optimization framework for public blockchain-enabled IoA: Dynamic Age of Block (DAoB) metric, Four-Element Subjective Logic Model (FESLM) with O(1) volatility tracking, and Enhanced SageAttention2-GNN (GAT-ES2) for sequential RL routing.",
-      choiceZh: "先用 DAoB 修对优化目标、FESLM 接入图节点约束，最后将 SageAttention2 从并行推理改造为支持 visited-node mask 的序列决策模型；选择 INT8 Q/K + FP32 logits 而非 INT4，保住路径质量与 RL 收敛。",
-      choiceEn: "Formulate DAoB first so the objective reflects metadata inflation, decouple behavioral volatility ν in FESLM to block on-off/whitewashing relays, then adapt SageAttention2 with visited-node masks, INT8 Q/K, and FP32 logits for stable sequential RL.",
-      kpis: [
-        { val: "−84.8%", labelZh: "显存占用（200 节点 128 维：6936 → 1056 MiB）", labelEn: "GPU Memory Reduction (6936 → 1056 MiB)" },
-        { val: "−36% / >95%", labelZh: "低带宽时延降幅（vs Gossip）/ 三类攻击检测率", labelEn: "Avg. Latency Drop (vs Gossip) / Attack Detection" }
-      ],
-      diagramType: "tnse",
-      shots: [
-        "assets/tnse-fig-arch.jpg",
-        "assets/tnse-fig-gates2.jpg",
-        "assets/tnse-fig-perf.jpg",
-        "assets/tnse-fig-reputation.jpg",
-        "assets/tnse-fig-routes.jpg"
-      ],
-      shotCaptionsZh: [
-        "Fig. 1 · IoA 区块传播与 FESLM 信任闭环系统架构",
-        "Fig. 2 · GAT-ES2 量化图注意力序列强化学习 8 步流水线",
-        "Fig. 6 · FESLM 在三类攻击下的检测率三维对比 (>95%)",
-        "Fig. 5 · 能力夸大 / On-off / 洗白攻击下的声誉收敛曲线",
-        "Fig. 7 · N=65 / 101 / 150 / 200 节点区块传播最优路径拓扑"
-      ],
-      shotCaptionsEn: [
-        "Fig. 1 · IoA Block Propagation & FESLM Closed-Loop Architecture",
-        "Fig. 2 · GAT-ES2 Quantized Sparse Attention 8-Step RL Pipeline",
-        "Fig. 6 · FESLM Attack Detection Rate Comparison (>95%)",
-        "Fig. 5 · Agent Reputation Curves under 3 Attack Models",
-        "Fig. 7 · Optimal Propagation Routes for N=65/101/150/200"
-      ],
-      caseStudy: {
-        oneLinerZh: "为了让区块链智能体互联网在动态交易负载下兼顾区块传播速度、矿工信任与模型部署成本，我设计并实现了 DAoB 动态时延指标、FESLM 信任模型和 GAT-ES2 路径优化方法，论文以第一作者被 IEEE TNSE 录用发表（DOI: 10.1109/TNSE.2026.3731984）。",
-        oneLinerEn: "Designed DAoB, FESLM, and GAT-ES2 to jointly optimize block propagation latency, miner trustworthiness, and GPU memory efficiency in IoA. Published as first author in IEEE TNSE, Vol. 13, 2026.",
-        backgroundZh: "IoA 中跨组织 Agent 通过 A2A 协议协作并将声誉与交互上链。传播越慢，欺诈发生到全网识别的窗口越长。现有研究将传播与信任割裂：AoB 假定固定块大小，忽略了携带能力声明的 Agent 交易（体积为普通交易的 γ=6 倍）；传统主观逻辑依赖长期累计，容易被先做好事再作恶（On-off）或重置数字资产卡身份（Whitewashing）稀释。",
-        backgroundEn: "In A2A-driven IoA, slow block propagation widens the fraud window. Prior work assumes fixed block sizes (ignoring γ=6× metadata-heavy agent transactions) and uses cumulative trust models vulnerable to capability exaggeration, on-off attacks, and identity whitewashing.",
-        challengeZh: "1）如何量化动态负载下的传播新鲜度与反欺诈实时硬约束；2）如何在 O(1) 单笔更新开销下立即捕捉近期行为突变与洗白；3）标准 GAT 显存呈 O(N²) 增长，而 SageAttention2 原生面向并行前向推理，不支持自回归逐跳解码的 visited-node mask，直接用于 RL 易数值溢出或梯度爆炸。",
-        challengeEn: "1) Modeling heterogeneous payload delays; 2) Detecting sudden behavioral shifts without historical dilution; 3) Standard GAT scales O(N²) in memory, whereas SageAttention2 lacks arbitrary/visited-node masking and overflows when logits are divided by softmax temperatures in RL.",
-        storylineZh: [
-          "DAoB 动态时延建模：B_block(ρ) = B_header + n_total·S_normal·[1+(γ−1)ρ]，结合香农信道容量、中断重传 1/(1−P_out) 与 M/M/1 排队推导端到端 Θ_i(ρ) 及欺诈窗口 W_fraud(ρ)，确立 T_adapt < W_fraud(ρ) 硬约束。",
-          "FESLM 四元信任模型：构建四元意见 (τ, φ, μ, ν)，定义能力欺骗因子 δ = |κ^Claim − κ^True|/κ^Claim，使用 Welford 在线算法以 O(1) 复杂度维护滑窗标准差 σ_δ，并融合 DAC 修改频率 f^Modify 与均欺骗度惩罚，合成声誉 R = (τ+χμ)(1−ν)(1−μ) 过滤矿工子图 G_valid。",
-          "GAT-ES2 序列强化学习架构：3 层编码器用 INT8 Q/K + FP16/FP8 PV 替换全矩阵注意力，每层显存由 O(N²) 降至 O(N'd)；自回归指针解码器扩展 kernel 接收 visited-node mask，全程保留 FP32 logits（tanh clipping + NaN/Inf 防护 + 全屏蔽 fallback），配合 Stage/Resample/Adaptive 三路动态温度调度与 Rollout baseline 策略梯度稳定收敛。"
-        ],
-        storylineEn: [
-          "DAoB: Models block inflation Φ(ρ)=1+(γ−1)ρ into Shannon transmission, retransmission, and M/M/1 queueing delay, turning fraud window W_fraud(ρ) into a hard adaptation-time constraint.",
-          "FESLM: Decouples behavioral volatility ν from belief space (τ, φ, μ) via Welford's O(1) sliding-window std dev of capability deception δ plus DAC identity-modification frequency, filtering untrusted miners from G_valid.",
-          "GAT-ES2: Replaces O(N²) encoder attention with O(N'd) tiled INT8 Q/K SageAttention2 kernels; equips the pointer decoder with visited-node masks, FP32 logits + tanh clipping + NaN/Inf/all-masked fallbacks, and a 3-signal dynamic temperature scheduler with rollout baseline RL."
-        ],
-        tables: [
-          {
-            captionZh: "表 1：RTX 3080Ti (12288 MiB) 上 18 种配置 DAoB(s) 与显存核心对比（节选论文 Table IV & Fig. 3）",
-            captionEn: "Table 1: Selected Benchmark Results on RTX 3080Ti (Paper Table IV & Fig. 3)",
-            headers: ["指标维度 / Dimension", "GAT-ES2 (Ours)", "对比基线 / Baselines", "结论 / Gain"],
-            rows: [
-              ["200 节点 128 维显存", "1056 MiB", "GAT: 6936 / GAT-F2: 3864 / GAT-F1: OOM", "显存降低 84.8% (vs GAT)"],
-              ["200 节点 W=100kHz DAoB", "422.7 s", "Gossip: 651.3s / GAT-S2: 457.1s / Greedy: 432.1s", "较 Gossip -35.1%, 较未适配 GAT-S2 少 34.4s"],
-              ["101 节点 W=100kHz DAoB", "221.4 s", "Gossip: 373.4s / GAT: 梯度爆炸 / GAT-F2: 276.9s", "较 Gossip -40.7%, 大规模稳定收敛"],
-              ["65 节点 W=100kHz DAoB", "146.7 s", "Gossip: 214.4s / GAT: 204.0s / Greedy: 156.7s", "较 Gossip -31.6%, 18 种配置均最低"],
-              ["三类攻击检测率 & 延迟", ">95% | On-off <2 tx", "Traditional Logic / TSL / BRS / EigenTrust", "洗白重置后约 1 笔交易重新识别"]
-            ]
-          }
-        ],
-        boundaryZh: "事实边界：本研究为基于 PyTorch 2.0.1 + DGL 1.0.2 的随机几何图仿真研究（65/101/150/200 节点）；相对同条件 Greedy 的优势约为 2.2%，表明简单启发式在小规模弱约束下已较有效，本方案核心优势在于大规模、强信任约束及防梯度爆炸场景。"
-        ,
-        boundaryEn: "Scope & Fact Boundary: Evaluated in simulation (PyTorch 2.0.1, DGL 1.0.2, random geometric graphs up to 200 nodes). Outperforms Greedy by ~2.2% under identical valid subgraphs while eliminating quadratic memory bottlenecks and gradient explosion."
-      }
-    },
-    {
       id: "work-aml",
       tagZh: "量化研究实习 · 中信证券华南 · 2026.06.01 – 2026.07.03",
       tagEn: "QUANT RESEARCH INTERN · CITIC SECURITIES SOUTH CHINA · JUN – JUL 2026",
@@ -597,7 +625,7 @@ window.PORTFOLIO_DATA = {
     }
   ],
 
-  researchAtlas: [
+  researchAtlas: [,
     {
       id: "atlas-intermodal",
       num: "01",
@@ -809,7 +837,7 @@ window.PORTFOLIO_DATA = {
     }
   ],
 
-  investigativeSteps: [
+  investigativeSteps: [,
     {
       id: "step1",
       labelZh: "假设 01 · 增加夜间样本占比",
