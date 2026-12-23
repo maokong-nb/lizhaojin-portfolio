@@ -394,9 +394,13 @@ window.PORTFOLIO_DATA = {
         { val: "10× ↓", labelZh: "PR #9676 轮询直降（#9660 15/15 · #9690 3/3）", labelEn: "PR #9676 Polling Drop (15/15 · 3/3)" }
       ],
       diagramType: "agent",
-      videoUrl: "https://github.com/user-attachments/assets/6d459488-4834-40ef-90bc-d6649c4f0ef1",
-      videoLabelZh: "▶ 播放官方演示视频",
-      videoLabelEn: "▶ Watch Official Video",
+      videoUrl: "assets/openviking-demo.gif",
+      videoFormatZh: "GIF 实机",
+      videoFormatEn: "GIF DEMO",
+      videoLabelZh: "播放官方工作区实机演示（动态录屏）",
+      videoLabelEn: "Play Official Studio Walkthrough",
+      videoSubZh: "volcengine/OpenViking · ★ 44k Stars · 站内高清弹窗播放",
+      videoSubEn: "volcengine/OpenViking · ★ 44k Stars · Inline HD viewer",
       repoUrl: "https://github.com/volcengine/OpenViking",
       shots: [
         "assets/openviking-studio.png",
@@ -456,8 +460,19 @@ window.PORTFOLIO_DATA = {
       ],
       diagramType: "agent",
       videoUrl: "assets/loopx-dsh-demo.mp4",
-      videoLabelZh: "▶ 播放 DSH 演示视频",
-      videoLabelEn: "▶ Play DSH Video",
+      videoFormatZh: "MP4 高清",
+      videoFormatEn: "MP4 HD",
+      videoLabelZh: "播放 LoopX × DSH 后台任务控制面演示视频",
+      videoLabelEn: "Play LoopX × DSH Control Plane Demo",
+      videoSubZh: "loopx-project/loopx · ★ 6.9k Stars · 站内原生播放",
+      videoSubEn: "loopx-project/loopx · ★ 6.9k Stars · Inline HTML5 player",
+      secondaryVideoUrl: "assets/loopx-dashboard-demo.mp4",
+      secondaryVideoFormatZh: "MP4 看板",
+      secondaryVideoFormatEn: "MP4 UI",
+      secondaryVideoLabelZh: "播放 LoopX 官方控制台看板演示",
+      secondaryVideoLabelEn: "Play LoopX Dashboard Walkthrough",
+      secondaryVideoSubZh: "Goal / Todo / 租约状态迁移全流程录屏",
+      secondaryVideoSubEn: "Full Goal / Todo / Lease state transition recording",
       repoUrl: "https://github.com/loopx-project/loopx",
       shots: [
         "assets/loopx-workbench.webp",
@@ -484,12 +499,12 @@ window.PORTFOLIO_DATA = {
         storylineZh: [
           "PR #12011（最新 3c5cd52）：零依赖 M0–M3 评测套件，A4 真实编译执行回放代码并校验原样/空补丁对照，拒绝重复键与预算不一致，缺失账单保留未知，按 (finding_id, commit_id) 严格对齐 RSI 采纳计数，13/13 pytest 通过。",
           "PR #12013（最新 6c46f26）：严格对齐 5 字段 turn_memory_provider_v1（≤5 条 / ≤4096 字节），UTF-8 字节上界防多语言超预算，私有目录凭据配置与安全降级，无标签与错误 JSON 失败闭环，9/9 pytest 通过。",
-          "PR #12014（最新 50037d1）：TypeScript 实现四元组等待注册表并接入 LoopXContinuationDriver 真实生命周期，settleJob 强制校验 expectedSessionId 防跨会话误释放，迁至 Vitest 9/9 通过。"
+          "PR #12014（最新 7b29b06）：TypeScript 实现四元组等待注册表并接入 LoopXContinuationDriver 真实生命周期，settleJob 强制校验 expectedSessionId 防跨会话误释放，暂停期间完成仍记录终态，迁至 Vitest 10/10 通过。"
         ],
         storylineEn: [
           "PR #12011 (3c5cd52): Zero-dep M0–M3 harness with real A4 replay, strict duplicate/budget/RSI matching (13/13 pytest).",
           "PR #12013 (6c46f26): 5-field turn_memory_provider_v1 adapter with UTF-8 byte bound, private auth & fail-closed response checks (9/9 pytest).",
-          "PR #12014 (50037d1): TypeScript 4-tuple wait registry wired into LoopXContinuationDriver with session-scoped settleJob (9/9 vitest)."
+          "PR #12014 (7b29b06): TypeScript 4-tuple wait registry wired into LoopXContinuationDriver with session-scoped settleJob and pause-time settlement (10/10 vitest)."
         ]
       }
     },

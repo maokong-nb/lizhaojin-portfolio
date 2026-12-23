@@ -411,10 +411,29 @@
               .map((b) => `<span class="oss-badge oss-badge-${b.kind || "default"}">${lang === "zh" ? b.textZh : b.textEn}</span>`)
               .join("")}</div>`
           : "";
-        const videoBtnHtml = w.videoUrl
-          ? (w.videoUrl.endsWith(".mp4")
-              ? `<button class="video-play-btn" type="button" data-video-src="${w.videoUrl}" data-video-title="${title.replace(/"/g, "&quot;")}">${lang === "zh" ? (w.videoLabelZh || "▶ 播放演示视频") : (w.videoLabelEn || "▶ Play Demo Video")}</button>`
-              : `<a class="video-play-btn" href="${w.videoUrl}" target="_blank" rel="noopener">${lang === "zh" ? (w.videoLabelZh || "▶ 播放演示视频 ↗") : (w.videoLabelEn || "▶ Watch Video ↗")}</a>`)
+        const safeTitle = title.replace(/"/g, "&quot;");
+        const buildVideoCtaCard = (url, labelZh, labelEn, subZh, subEn, fmtZh, fmtEn, isSecondary = false) => {
+          if (!url) return "";
+          const label = lang === "zh" ? (labelZh || "播放官方演示") : (labelEn || "Play Official Demo");
+          const sub = lang === "zh" ? (subZh || "") : (subEn || "");
+          const fmt = lang === "zh" ? (fmtZh || (url.endsWith(".mp4") ? "MP4 视频" : "GIF 实机")) : (fmtEn || (url.endsWith(".mp4") ? "MP4" : "GIF"));
+          const subHtml = sub ? `<span class="work-video-cta-sub">${sub}</span>` : "";
+          const cls = isSecondary ? "work-video-cta work-video-cta-secondary" : "work-video-cta";
+          return `
+            <button class="${cls}" type="button" data-video-src="${url}" data-video-title="${safeTitle} — ${label.replace(/"/g, "&quot;")}">
+              <span class="work-video-cta-icon" aria-hidden="true">▶</span>
+              <span class="work-video-cta-body">
+                <span class="work-video-cta-title">${label}</span>
+                ${subHtml}
+              </span>
+              <span class="work-video-cta-badge">${fmt}</span>
+            </button>`;
+        };
+        const videoCtaGroupHtml = w.videoUrl
+          ? `<div class="work-video-cta-group">
+              ${buildVideoCtaCard(w.videoUrl, w.videoLabelZh, w.videoLabelEn, w.videoSubZh, w.videoSubEn, w.videoFormatZh, w.videoFormatEn, false)}
+              ${w.secondaryVideoUrl ? buildVideoCtaCard(w.secondaryVideoUrl, w.secondaryVideoLabelZh, w.secondaryVideoLabelEn, w.secondaryVideoSubZh, w.secondaryVideoSubEn, w.secondaryVideoFormatZh, w.secondaryVideoFormatEn, true) : ""}
+            </div>`
           : "";
 
         return `
@@ -431,7 +450,6 @@
             <div class="kpi-pair">${kpis}</div>
             <div class="work-copy-actions">
               <button class="case-btn" type="button" data-case-id="${w.id}">${t("readCaseStudy")}</button>
-              ${videoBtnHtml}
               ${w.demoUrl ? `<a class="demo-link-btn" href="${w.demoUrl}" target="_blank" rel="noopener">${lang === "zh" ? "在线演示 ↗" : "Live Demo ↗"}</a>` : ""}
               ${w.repoUrl ? `<a class="repo-link-btn" href="${w.repoUrl}" target="_blank" rel="noopener">GitHub ↗</a>` : ""}
             </div>
@@ -447,6 +465,7 @@
             <div class="work-media-pane" data-wpane="arch" hidden>
               ${buildDiagramHtml(w.diagramType, w.id)}
             </div>
+            ${videoCtaGroupHtml}
           </div>
         </article>`;
       })
@@ -454,30 +473,43 @@
 
     bindShotStrips(container);
 
-    // Inline HTML5 video modal for local MP4 demos (e.g. LoopX DSH demo)
+    // Inline modal viewer for local MP4 videos and animated GIF walkthroughs
     container.querySelectorAll("button[data-video-src]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const src = btn.getAttribute("data-video-src");
         const vTitle = btn.getAttribute("data-video-title") || "Demo Video";
         if (!src) return;
+        const isVideo = /\.(mp4|webm|ogg)(\?.*)?$/i.test(src);
         let overlay = document.getElementById("video-modal-overlay");
         if (overlay) overlay.remove();
         overlay = document.createElement("div");
         overlay.id = "video-modal-overlay";
         overlay.className = "video-modal-backdrop";
+        const mediaHtml = isVideo
+          ? `<video src="${src}" controls autoplay playsinline class="video-modal-player"></video>`
+          : `<img src="${src}" alt="${vTitle.replace(/"/g, "&quot;")}" class="video-modal-player video-modal-gif" />`;
+        const hintText = isVideo
+          ? (lang === "zh" ? "HTML5 原生高清播放" : "HTML5 HD Playback")
+          : (lang === "zh" ? "官方实机动态录屏 · 循环播放" : "Official animated walkthrough · Looping");
         overlay.innerHTML = `
           <div class="video-modal-panel" role="dialog" aria-modal="true">
             <div class="video-modal-head">
-              <strong>${vTitle}</strong>
+              <div class="video-modal-head-text">
+                <strong>${vTitle}</strong>
+                <span>${hintText}</span>
+              </div>
               <button type="button" class="video-modal-close" aria-label="Close">✕</button>
             </div>
-            <video src="${src}" controls autoplay playsinline class="video-modal-player"></video>
+            ${mediaHtml}
           </div>`;
+        const onKeyDown = (e) => { if (e.key === "Escape") close(); };
         const close = () => {
+          document.removeEventListener("keydown", onKeyDown);
           const vid = overlay.querySelector("video");
           if (vid) vid.pause();
           overlay.remove();
         };
+        document.addEventListener("keydown", onKeyDown);
         overlay.querySelector(".video-modal-close").addEventListener("click", close);
         overlay.addEventListener("click", (e) => { if (e.target === overlay) close(); });
         document.body.appendChild(overlay);
