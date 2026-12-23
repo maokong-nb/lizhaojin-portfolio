@@ -406,9 +406,21 @@
           )
           .join("");
 
+        const badgesHtml = Array.isArray(w.badges) && w.badges.length
+          ? `<div class="oss-badges">${w.badges
+              .map((b) => `<span class="oss-badge oss-badge-${b.kind || "default"}">${lang === "zh" ? b.textZh : b.textEn}</span>`)
+              .join("")}</div>`
+          : "";
+        const videoBtnHtml = w.videoUrl
+          ? (w.videoUrl.endsWith(".mp4")
+              ? `<button class="video-play-btn" type="button" data-video-src="${w.videoUrl}" data-video-title="${title.replace(/"/g, "&quot;")}">${lang === "zh" ? (w.videoLabelZh || "▶ 播放演示视频") : (w.videoLabelEn || "▶ Play Demo Video")}</button>`
+              : `<a class="video-play-btn" href="${w.videoUrl}" target="_blank" rel="noopener">${lang === "zh" ? (w.videoLabelZh || "▶ 播放演示视频 ↗") : (w.videoLabelEn || "▶ Watch Video ↗")}</a>`)
+          : "";
+
         return `
         <article id="${w.id}" class="work-row ${rev}">
           <div class="work-copy">
+            ${badgesHtml}
             <p class="mono-tag-teal">${tag}</p>
             <h3 class="work-title">${title}</h3>
             <p class="work-summary">${summary}</p>
@@ -419,6 +431,7 @@
             <div class="kpi-pair">${kpis}</div>
             <div class="work-copy-actions">
               <button class="case-btn" type="button" data-case-id="${w.id}">${t("readCaseStudy")}</button>
+              ${videoBtnHtml}
               ${w.demoUrl ? `<a class="demo-link-btn" href="${w.demoUrl}" target="_blank" rel="noopener">${lang === "zh" ? "在线演示 ↗" : "Live Demo ↗"}</a>` : ""}
               ${w.repoUrl ? `<a class="repo-link-btn" href="${w.repoUrl}" target="_blank" rel="noopener">GitHub ↗</a>` : ""}
             </div>
@@ -440,6 +453,36 @@
       .join("");
 
     bindShotStrips(container);
+
+    // Inline HTML5 video modal for local MP4 demos (e.g. LoopX DSH demo)
+    container.querySelectorAll("button[data-video-src]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const src = btn.getAttribute("data-video-src");
+        const vTitle = btn.getAttribute("data-video-title") || "Demo Video";
+        if (!src) return;
+        let overlay = document.getElementById("video-modal-overlay");
+        if (overlay) overlay.remove();
+        overlay = document.createElement("div");
+        overlay.id = "video-modal-overlay";
+        overlay.className = "video-modal-backdrop";
+        overlay.innerHTML = `
+          <div class="video-modal-panel" role="dialog" aria-modal="true">
+            <div class="video-modal-head">
+              <strong>${vTitle}</strong>
+              <button type="button" class="video-modal-close" aria-label="Close">✕</button>
+            </div>
+            <video src="${src}" controls autoplay playsinline class="video-modal-player"></video>
+          </div>`;
+        const close = () => {
+          const vid = overlay.querySelector("video");
+          if (vid) vid.pause();
+          overlay.remove();
+        };
+        overlay.querySelector(".video-modal-close").addEventListener("click", close);
+        overlay.addEventListener("click", (e) => { if (e.target === overlay) close(); });
+        document.body.appendChild(overlay);
+      });
+    });
 
     // Bind top-level UI vs Architecture tab switchers inside each work card
     container.querySelectorAll(".work-diagram").forEach((wd) => {

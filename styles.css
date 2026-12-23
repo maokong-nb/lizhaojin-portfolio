@@ -1367,6 +1367,7 @@ button { font-family: inherit; cursor: pointer; }
   display: block;
 }
 .shot-featured img[src$=".svg"],
+.shot-featured img[src$=".gif"],
 .shot-featured img[src*="loopx-workbench"],
 .shot-featured img[src*="openviking-studio"] {
   object-fit: contain;
@@ -1387,12 +1388,101 @@ button { font-family: inherit; cursor: pointer; }
   display: block;
 }
 .shot-thumb img[src$=".svg"],
+.shot-thumb img[src$=".gif"],
 .shot-thumb img[src*="loopx-workbench"],
 .shot-thumb img[src*="openviking-studio"] {
   object-fit: contain;
   object-position: center;
   background: #FFFFFF;
   padding: 3px;
+}
+.oss-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.oss-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  letter-spacing: 0.2px;
+}
+.oss-badge-org {
+  background: #0B356E;
+  color: #FFFFFF;
+}
+.oss-badge-star {
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #F59E0B;
+}
+.oss-badge-pr {
+  background: #ECFDF5;
+  color: #065F46;
+  border: 1px solid #10B981;
+}
+.video-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  background: #0B356E;
+  color: #FFFFFF !important;
+  font-size: 12.5px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform .15s, background .15s;
+}
+.video-play-btn:hover {
+  background: #092B5A;
+  transform: translateY(-1px);
+}
+.video-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 36, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+}
+.video-modal-panel {
+  width: min(960px, 100%);
+  background: #0F172A;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+}
+.video-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  color: #F8FAFC;
+  font-size: 13.5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.video-modal-close {
+  background: transparent;
+  border: none;
+  color: #CBD5E1;
+  font-size: 18px;
+  cursor: pointer;
+}
+.video-modal-player {
+  width: 100%;
+  max-height: 75vh;
+  display: block;
+  background: #000;
 }
 .shot-thumb img[src*="openviking-studio-dark"] {
   background: #0F1724;

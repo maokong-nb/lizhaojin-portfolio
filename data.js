@@ -129,7 +129,7 @@ window.PORTFOLIO_DATA = {
       titleEn: "Enrolled at GDUT",
       subZh: "物联网工程 · GPA 93.2 前 1%",
       subEn: "IoT Eng. · GPA 93.2 (Top 1%)",
-      pos: 5,
+      pos: 4,
       side: "top",
       inst: "gdut",
       big: true,
@@ -145,7 +145,7 @@ window.PORTFOLIO_DATA = {
       titleEn: "CUMCM 1st & Stat Modeling 2nd",
       subZh: "遗传算法 / ARIMA-LSTM 预测",
       subEn: "GA Optimization / ARIMA-LSTM",
-      pos: 17,
+      pos: 14,
       side: "bottom",
       inst: "gdut",
       big: false,
@@ -161,7 +161,7 @@ window.PORTFOLIO_DATA = {
       titleEn: "Undergrad Research Team Lead",
       subZh: "统筹广东工业大学科创团队研发与竞赛",
       subEn: "Leading GDUT undergrad innovation team",
-      pos: 28,
+      pos: 25,
       side: "top",
       inst: "gdut",
       big: false,
@@ -177,7 +177,7 @@ window.PORTFOLIO_DATA = {
       titleEn: "3D Design · 1st Prize",
       subZh: "龙鼎奖 · 失能老人康养机器人",
       subEn: "Care Robot for Disabled Elderly",
-      pos: 38,
+      pos: 36,
       side: "bottom",
       inst: "gdut",
       big: false,
@@ -193,7 +193,7 @@ window.PORTFOLIO_DATA = {
       titleEn: "Jidianhu · AI App Engineer",
       subZh: "端云协同 + RK3588/Jetson 部署",
       subEn: "Edge-Cloud + 8.5ms Jetson",
-      pos: 49,
+      pos: 46,
       side: "top",
       inst: "gdut",
       big: true,
@@ -209,7 +209,7 @@ window.PORTFOLIO_DATA = {
       titleEn: "Design & Engineering Awards",
       subZh: "视觉设计与工程创新省二等奖",
       subEn: "Lanqiao Cup & Milan Design Week",
-      pos: 60,
+      pos: 56,
       side: "bottom",
       inst: "gdut",
       big: false,
@@ -225,7 +225,7 @@ window.PORTFOLIO_DATA = {
       titleEn: "CITIC Sec. · Quant Intern",
       subZh: "图方法可疑交易识别原型",
       subEn: "Graph AML & Trust Propagation",
-      pos: 70,
+      pos: 66,
       side: "top",
       inst: "gdut",
       big: true,
@@ -241,7 +241,7 @@ window.PORTFOLIO_DATA = {
       titleEn: "ISCC 2026 Nat'l 3rd",
       subZh: "全国信息安全与对抗总决赛",
       subEn: "InfoSec & Adversarial Contest",
-      pos: 79,
+      pos: 74,
       side: "bottom",
       inst: "gdut",
       big: false,
@@ -252,12 +252,12 @@ window.PORTFOLIO_DATA = {
       popDescEn: "National 3rd Prize in Information Security and Adversarial Technology Competition."
     },
     {
-      date: "2026.08 – 2026.10",
+      date: "2025.06 – 2026.07",
       titleZh: "IEEE TNSE 第一作者",
       titleEn: "IEEE TNSE 1st Author",
       subZh: "SCI 一区 · 显存 -84.8% / 时延 -36%",
       subEn: "SCI Q1 · -84.8% Mem / -36% Latency",
-      pos: 88,
+      pos: 81,
       side: "top",
       inst: "gdut",
       big: true,
@@ -269,12 +269,12 @@ window.PORTFOLIO_DATA = {
     },
     {
       date: "2026.10 – 至今",
-      titleZh: "OpenViking & LoopX 开源贡献",
+      titleZh: "字节开源双项目贡献",
       titleEn: "OpenViking & LoopX PRs",
       subZh: "44k★ & 6.9k★ · 6 项核心 PR",
       subEn: "44k★ & 6.9k★ · 6 Core PRs",
-      pos: 92,
-      side: "top",
+      pos: 89,
+      side: "bottom",
       inst: "gdut",
       big: true,
       target: "work-openviking",
@@ -290,7 +290,7 @@ window.PORTFOLIO_DATA = {
       subZh: "通信工程 · 深耕 AI 工程落地",
       subEn: "Communication Eng. · AI Systems",
       pos: 96,
-      side: "bottom",
+      side: "top",
       inst: "cuhk",
       big: true,
       target: "about",
@@ -376,32 +376,43 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "work-openviking",
-      tagZh: "开源贡献者 · 字节跳动 volcengine/OpenViking · 44k Stars · 2026.10 – 至今",
-      tagEn: "OPEN-SOURCE CONTRIBUTOR · VOLCENGINE/OPENVIKING · 44K STARS · OCT 2026 – PRESENT",
-      titleZh: "volcengine/OpenViking：字节跳动开源 Agent 上下文数据库核心贡献",
-      titleEn: "volcengine/OpenViking: Core PRs for ByteDance's Agent Context Database",
-      summaryZh: "针对 44k Stars AI Agent 上下文数据库提交 3 项核心 PR（均为 Open 审核中）：覆盖 11 路异步队列并发调度与 CPU 治理（空载轮询降 10 倍）、DeepSeek 思考模式多轮工具调用协议修复（15/15 通过）以及 OTLP 与 Langfuse 双端无内容脱敏 Trace（3/3 单测 + ruff 零告警）。",
+      tagZh: "开源贡献者 · 字节跳动 VOLCENGINE/OPENVIKING · 2026.10 – 至今",
+      tagEn: "OPEN-SOURCE CONTRIBUTOR · BYTEDANCE VOLCENGINE/OPENVIKING · OCT 2026 – PRESENT",
+      badges: [
+        { kind: "org", textZh: "字节跳动火山引擎开源", textEn: "ByteDance Volcengine" },
+        { kind: "star", textZh: "★ 44k Stars · 3.8k Forks", textEn: "★ 44k Stars · 3.8k Forks" },
+        { kind: "pr", textZh: "3 项核心 PR", textEn: "3 Core PRs" }
+      ],
+      titleZh: "volcengine/OpenViking（字节跳动 · 44k★）：Agent 上下文数据库核心贡献",
+      titleEn: "volcengine/OpenViking (ByteDance · 44k★): Agent Context Database PRs",
+      summaryZh: "针对字节跳动开源 44k Stars AI Agent 上下文数据库提交 3 项核心 PR（均为 Open 审核中）：覆盖 11 路异步队列并发调度与 CPU 治理（空载轮询降 10 倍）、DeepSeek 思考模式多轮工具调用协议修复（15/15 通过）以及 OTLP 与 Langfuse 双端无内容脱敏 Trace（3/3 单测 + ruff 零告警）。",
       summaryEn: "Contributed 3 core Open PRs to ByteDance's 44k-star Agent context database: event-driven wakeup & bounded idle backoff for 11 async queues (10x less idle polling), DeepSeek reasoning_content preservation across multi-agent tool rounds (15/15 tests), and content-free OTLP/Langfuse redaction traces (3/3 tests + ruff clean).",
       choiceZh: "坚持最小侵入与向后兼容：用中间件跨线程唤醒消除 55 Hz 空转轮询同时保留跨进程兜底；脱敏模式采用字段白名单而非黑名单。",
       choiceEn: "Minimal intrusion & backward compatibility: non-invasive queue wakeup middleware keeps cross-process fallback intact, and OTLP redaction uses strict allow-listing.",
       kpis: [
-        { val: "10× ↓", labelZh: "PR #9676 空载轮询频次直降（5/5 并发回归）", labelEn: "PR #9676 Idle Polling Drop (5/5 Tests)" },
-        { val: "15/15", labelZh: "PR #9660 DeepSeek 多轮协议回归（#9690 3/3）", labelEn: "PR #9660 DeepSeek Protocol (#9690 3/3)" }
+        { val: "★ 44k", labelZh: "字节跳动开源背书 · 3.8k Forks", labelEn: "ByteDance OSS · 3.8k Forks" },
+        { val: "10× ↓", labelZh: "PR #9676 轮询直降（#9660 15/15 · #9690 3/3）", labelEn: "PR #9676 Polling Drop (15/15 · 3/3)" }
       ],
       diagramType: "agent",
+      videoUrl: "https://github.com/user-attachments/assets/6d459488-4834-40ef-90bc-d6649c4f0ef1",
+      videoLabelZh: "▶ 播放官方演示视频",
+      videoLabelEn: "▶ Watch Official Video",
       repoUrl: "https://github.com/volcengine/OpenViking",
       shots: [
         "assets/openviking-studio.png",
+        "assets/openviking-demo.gif",
         "assets/openviking-dolphinbench.svg",
         "assets/openviking-studio-dark.png"
       ],
       shotCaptionsZh: [
         "OpenViking Studio 官方可视化文件系统（viking:// 统一管理知识、记忆与技能）",
+        "OpenViking Studio 工作区配置动态演示（GIF 实机录屏）",
         "OpenViking 官方 DolphinBench 评测对比（475/600 = 79.2%，中位耗时 33.6s）",
         "OpenViking Studio 深色模式界面（支持多端上下文浏览与编辑）"
       ],
       shotCaptionsEn: [
         "OpenViking Studio Filesystem (viking:// unifying knowledge, memory & skills)",
+        "OpenViking Studio Workspace Setup (Animated GIF Walkthrough)",
         "Official DolphinBench Benchmark (475/600 = 79.2%, median 33.6s)",
         "OpenViking Studio Dark Mode Interface"
       ],
@@ -426,19 +437,27 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "work-loopx",
-      tagZh: "开源贡献者 · 字节跳动员工维护 loopx-project/loopx · 6.9k Stars · 2026.10 – 至今",
-      tagEn: "OPEN-SOURCE CONTRIBUTOR · LOOPX-PROJECT/LOOPX · 6.9K STARS · OCT 2026 – PRESENT",
-      titleZh: "loopx-project/loopx：原生 Agent Harness 与 24/7 控制面核心贡献",
-      titleEn: "loopx-project/loopx: Architecture PRs for 24/7 Agent Control Plane",
-      summaryZh: "按仓库 RFC 与协议规范独立提交 3 项架构级 PR（Open 状态，均完成多轮 @loopx-agent P1/P2 代码审查闭环）：覆盖 M0–M3 离线评测基准与 RSI 证据链（13/13 pytest）、turn_memory_provider_v1 仅召回语义记忆扩展（9/9 pytest）及 TypeScript 版 DSH 后台任务等待所有权契约（9/9 vitest）。",
-      summaryEn: "Authored 3 architecture-level Open PRs with multi-round @loopx-agent review fixes: offline M0–M3 exploration eval harness (13/13 pytest), Phase 1 recall-only semantic memory adapter (9/9 pytest), and TypeScript DSH background-job wait ownership wired into LoopXContinuationDriver (9/9 vitest).",
-      choiceZh: "所有边界严守 fail-closed 与单测锁死：A4 评测真实编译执行干净分支回放代码、多语言 token 使用 UTF-8 字节上界、settleJob 严格校验 expectedSessionId。",
-      choiceEn: "Fail-closed boundaries backed by regression tests: A4 executes replayed candidate code, CJK token budgeting uses UTF-8 byte upper bounds, and settleJob enforces session ownership.",
+      tagZh: "开源贡献者 · 字节跳动员工维护 LOOPX-PROJECT/LOOPX · 2026.10 – 至今",
+      tagEn: "OPEN-SOURCE CONTRIBUTOR · LOOPX-PROJECT/LOOPX · OCT 2026 – PRESENT",
+      badges: [
+        { kind: "org", textZh: "字节跳动员工维护", textEn: "ByteDance Engineer Maintained" },
+        { kind: "star", textZh: "★ 6.9k Stars · 658 Forks", textEn: "★ 6.9k Stars · 658 Forks" },
+        { kind: "pr", textZh: "3 项架构 PR", textEn: "3 Architecture PRs" }
+      ],
+      titleZh: "loopx-project/loopx（字节跳动员工维护 · 6.9k★）：Agent Harness 控制面核心贡献",
+      titleEn: "loopx-project/loopx (6.9k★): 24/7 Agent Harness Control Plane PRs",
+      summaryZh: "按仓库 RFC 与协议规范独立提交 3 项架构级 PR（Open 状态，均完成多轮 @loopx-agent P1/P2 代码审查闭环）：覆盖 M0–M3 离线评测基准与 RSI 证据链（13/13 pytest）、turn_memory_provider_v1 仅召回语义记忆扩展（9/9 pytest）及 TypeScript 版 DSH 后台任务等待所有权契约（10/10 vitest）。",
+      summaryEn: "Authored 3 architecture-level Open PRs with multi-round @loopx-agent review fixes: offline M0–M3 exploration eval harness (13/13 pytest), Phase 1 recall-only semantic memory adapter (9/9 pytest), and TypeScript DSH background-job wait ownership wired into LoopXContinuationDriver (10/10 vitest).",
+      choiceZh: "所有边界严守 fail-closed 与单测锁死：A4 评测真实编译执行干净分支回放代码、多语言 token 使用 UTF-8 字节上界、暂停期间完成仍记录终态。",
+      choiceEn: "Fail-closed boundaries backed by regression tests: A4 executes replayed candidate code, CJK token budgeting uses UTF-8 byte upper bounds, and pause-time completion settles cleanly.",
       kpis: [
-        { val: "13/13", labelZh: "PR #12011 M0–M3 评测基准 pytest 全通", labelEn: "PR #12011 M0–M3 Eval Harness Pytest" },
-        { val: "9/9 · 9/9", labelZh: "PR #12013 pytest & PR #12014 Vitest 全通", labelEn: "PR #12013 Pytest & PR #12014 Vitest" }
+        { val: "★ 6.9k", labelZh: "字节跳动员工维护 · 145 贡献者", labelEn: "24/7 Control Plane · 145 Contributors" },
+        { val: "13/13 · 10/10", labelZh: "PR #12011 pytest · #12013 9/9 · #12014 Vitest", labelEn: "PR #12011/#12013 Pytest & #12014 Vitest" }
       ],
       diagramType: "agent",
+      videoUrl: "assets/loopx-dsh-demo.mp4",
+      videoLabelZh: "▶ 播放 DSH 演示视频",
+      videoLabelEn: "▶ Play DSH Video",
       repoUrl: "https://github.com/loopx-project/loopx",
       shots: [
         "assets/loopx-workbench.webp",
@@ -1194,15 +1213,15 @@ window.PORTFOLIO_DATA = {
       period: "2026.06 – 2026.07",
       orgZh: "中信证券华南股份有限公司",
       orgEn: "CITIC Securities South China",
-      roleZh: "量化研究员（广州番禺福华路营业部）· 图方法可疑交易识别与信任传播原型",
-      roleEn: "Quantitative Research Intern · Graph-Based AML & Trust Propagation Prototype"
+      roleZh: "量化研究与 AI Agent 实习生（广州番禺福华路营业部）· 图风控与 LangGraph HITL 合规工作台",
+      roleEn: "Quant Research & AI Agent Intern · Graph AML & LangGraph HITL Workbench"
     },
     {
       period: "2026.01 – 2026.03",
       orgZh: "上海极点狐网络科技有限公司",
       orgEn: "Shanghai Jidianhu Network Tech",
-      roleZh: "AI 应用开发工程师（实习）· 工地安全检测模型剪枝量化、RK3588 / Jetson 部署与端云协同",
-      roleEn: "AIoT Algorithm Intern · Edge YOLO Compression & RK3588 / Jetson Deployment"
+      roleZh: "AI 开发工程师实习生 · 端侧量化剪枝、RK3588 / Jetson 部署与 LangGraph 端云 Agent 治理台",
+      roleEn: "AI Dev Intern · Edge Quantization, RK3588/Jetson & LangGraph Edge-Cloud Agent Console"
     },
     {
       period: "2025.07 – 至今",
@@ -1221,10 +1240,10 @@ window.PORTFOLIO_DATA = {
   ],
 
   skills: [
-    { groupZh: "Agent 运行时与工作流编排", groupEn: "Agent Runtime & Orchestration", items: ["Context Engineering (预算裁剪/记忆压缩)", "Harness Engineering (沙箱/权限/脱敏)", "LangGraph (StateGraph / HITL / SqliteSaver)", "MCP Server / Client & Skills", "RAG (Milvus / BGE / 引用溯源与拒答)", "离线 Eval & Badcase 复盘"] },
-    { groupZh: "端边轻量化与部署 (端云权衡)", groupEn: "Edge & Cloud Deployment", items: ["YOLOv5 / YOLOv8", "RKNN-Toolkit2 (INT8)", "TensorRT (FP16 / INT8 混合精度)", "L1 通道剪枝 / 知识蒸馏", "RTSP + FFmpeg 硬解码", "FastAPI / Docker / SSE"] },
-    { groupZh: "全栈与图计算", groupEn: "Systems & Graph", items: ["Python / TypeScript", "React / Vue", "SQLite3 / PostgreSQL / MySQL", "NetworkX", "C / C++", "AI Coding (Cursor / Claude Code / SDD)"] },
-    { groupZh: "科研与商业交付素质", groupEn: "Research & FDE Delivery", items: ["端到端 PoC 到上线交付", "实验对照与消融设计", "IEEE 学术写作", "雅思 6.5", "团队统筹 (ENTJ)", "曾获国家一级短跑运动员"] }
+    { groupZh: "Agent 与 Harness 工程", groupEn: "Agent & Harness Engineering", items: ["LangGraph (StateGraph / HITL / SqliteSaver)", "MCP Server / Client & Skills", "RAG (Milvus / BGE / 引用溯源与拒答)", "只读 NL2SQL & Graph-RAG", "Agent Eval / RSI 证据链", "OpenTelemetry OTLP & Langfuse"] },
+    { groupZh: "端边轻量化与部署", groupEn: "Edge & Cloud Deployment", items: ["PyTorch / YOLOv8", "RKNN-Toolkit2 (INT8)", "TensorRT (FP16 / INT8 混合精度)", "L1 通道剪枝 / 知识蒸馏", "RTSP + FFmpeg 硬解码", "FastAPI / Docker / SSE"] },
+    { groupZh: "语言、测试与图计算", groupEn: "Languages, Testing & Graph", items: ["Python / TypeScript / Asyncio", "Pytest / Vitest / DCO CI", "React / Vue", "SQLite3 / PostgreSQL / MySQL", "NetworkX / DGL / GNN", "Linux / Git / Cursor / Claude Code"] },
+    { groupZh: "科研与商业交付素质", groupEn: "Research & FDE Delivery", items: ["端到端 PoC 到上线交付", "实验对照与消融设计", "IEEE TNSE (SCI 一区) 写作", "雅思 6.5", "团队统筹 (ENTJ)", "曾获国家一级短跑运动员"] }
   ],
 
   roadmapItems: [
