@@ -404,19 +404,16 @@ window.PORTFOLIO_DATA = {
       repoUrl: "https://github.com/volcengine/OpenViking",
       shots: [
         "assets/openviking-studio.png",
-        "assets/openviking-demo.gif",
         "assets/openviking-dolphinbench.svg",
         "assets/openviking-studio-dark.png"
       ],
       shotCaptionsZh: [
         "OpenViking Studio 官方可视化文件系统（viking:// 统一管理知识、记忆与技能）",
-        "OpenViking Studio 工作区配置动态演示（GIF 实机录屏）",
         "OpenViking 官方 DolphinBench 评测对比（475/600 = 79.2%，中位耗时 33.6s）",
         "OpenViking Studio 深色模式界面（支持多端上下文浏览与编辑）"
       ],
       shotCaptionsEn: [
         "OpenViking Studio Filesystem (viking:// unifying knowledge, memory & skills)",
-        "OpenViking Studio Workspace Setup (Animated GIF Walkthrough)",
         "Official DolphinBench Benchmark (475/600 = 79.2%, median 33.6s)",
         "OpenViking Studio Dark Mode Interface"
       ],

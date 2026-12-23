@@ -349,7 +349,7 @@
         : "";
     return `<div class="shot-showcase" data-gallery="${payload}">
       <button class="shot-featured" type="button" data-featured-btn data-active-idx="0" title="${firstCap}">
-        <img src="${shots[0]}" alt="${firstCap}" loading="eager" decoding="async" />
+        <img src="${shots[0]}" alt="${firstCap}" loading="${compact ? "lazy" : "eager"}" fetchpriority="${compact ? "auto" : "high"}" decoding="async" />
         <span class="shot-featured-bar">
           <span class="shot-featured-caption">${firstCap}</span>
           <span class="shot-featured-zoom">${zoomLabel}</span>
