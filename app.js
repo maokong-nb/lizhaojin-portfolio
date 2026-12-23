@@ -26,6 +26,50 @@
     document.getElementById("lang-toggle").textContent = t("langBtn");
   }
 
+  function renderQuickPaths() {
+    const el = document.getElementById("hero-quick-paths");
+    if (!el) return;
+    const items = lang === "zh"
+      ? [
+          { target: "work-tnse", accent: "sci", tag: "01 · SCI 一区", title: "看 SCI 一区一作", sub: "IEEE TNSE · 显存 -84.8% / 时延 -36%" },
+          { target: "work-openviking", accent: "oss", tag: "02 · 字节开源", title: "看字节开源 PR 与演示视频", sub: "OpenViking 44k★ & LoopX 6.9k★ · 6 项 PR" },
+          { target: "work-edge", accent: "edge", tag: "03 · 端侧落地", title: "看端侧夜间精度恢复实录", sub: "RK3588 / Jetson · mAP 0.41 → 0.81" }
+        ]
+      : [
+          { target: "work-tnse", accent: "sci", tag: "01 · SCI Q1", title: "IEEE TNSE First-Author Paper", sub: "VRAM −84.8% / Latency −36%" },
+          { target: "work-openviking", accent: "oss", tag: "02 · BYTEDANCE OSS", title: "ByteDance OSS PRs & Video Demos", sub: "OpenViking 44k★ & LoopX 6.9k★ · 6 PRs" },
+          { target: "work-edge", accent: "edge", tag: "03 · EDGE FDE", title: "Edge Nighttime mAP Recovery", sub: "RK3588 / Jetson · mAP 0.41 → 0.81" }
+        ];
+    const headLabel = lang === "zh" ? "招聘方 3 秒直达 · QUICK PATHS" : "RECRUITER QUICK PATHS";
+    el.innerHTML = `
+      <div class="quick-paths-head">
+        <span class="mono-tag-teal" style="margin:0">${headLabel}</span>
+      </div>
+      <div class="quick-paths-grid">
+        ${items
+          .map(
+            (it) => `
+          <button type="button" class="quick-path-card" data-accent="${it.accent}" data-jump-target="${it.target}">
+            <span class="quick-path-tag">${it.tag}</span>
+            <span class="quick-path-title">${it.title} <i aria-hidden="true">↓</i></span>
+            <span class="quick-path-sub">${it.sub}</span>
+          </button>`
+          )
+          .join("")}
+      </div>`;
+    el.querySelectorAll("[data-jump-target]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-jump-target");
+        const target = document.getElementById(id);
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+          target.classList.add("highlight-flash");
+          setTimeout(() => target.classList.remove("highlight-flash"), 1600);
+        }
+      });
+    });
+  }
+
   function renderPillars() {
     const el = document.getElementById("pillars-strip");
     el.className = "wrap hero-skills-wrap";
@@ -877,6 +921,7 @@
 
   function renderAll() {
     applyI18nStatic();
+    renderQuickPaths();
     renderPillars();
     renderTimeline();
     renderSelectedWork();

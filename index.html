@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261223b" />
+  <link rel="stylesheet" href="styles.css?v=20261223c" />
 </head>
 <body>
   <!-- Top woven dual-campus ribbon (GDUT Terracotta × Navy × CUHK-SZ Teal) -->
@@ -92,23 +92,11 @@
         </div>
       </div>
 
+      <!-- Recruiter 3-second quick paths -->
+      <div class="wrap hero-quick-paths-wrap" id="hero-quick-paths" aria-label="Recruiter quick paths"></div>
+
       <!-- 3-Pillar Strip -->
       <div class="wrap pillars-strip" id="pillars-strip"></div>
-    </section>
-
-    <!-- Dual-Institution Interactive Timeline (yudian2006.com inspired) -->
-    <section class="timeline-section" aria-label="Academic and engineering timeline">
-      <div class="tl-wrap">
-        <div class="tl-head">
-          <span class="tl-key g"><i></i><span data-i18n="tlLegendLeft">广东工业大学（本科前 1%） 2023.09 – 2027.06</span></span>
-          <span class="tl-key m"><i></i><span data-i18n="tlLegendRight">香港中文大学（深圳）（硕士） 2027.09 – 2028.06</span></span>
-          <span class="tl-hint" data-i18n="tlHint">带下划虚线的节点支持悬停预览与点击跳转</span>
-        </div>
-        <div class="tl" id="interactive-timeline">
-          <div class="tl-rail" style="--split: 90%"></div>
-          <!-- Rendered by JS -->
-        </div>
-      </div>
     </section>
 
     <!-- 01 / SELECTED WORK -->
@@ -123,6 +111,21 @@
         </div>
 
         <div id="selected-work-list" class="selected-work-list"></div>
+      </div>
+    </section>
+
+    <!-- Dual-Institution Interactive Timeline (moved after Selected Work) -->
+    <section class="timeline-section" aria-label="Academic and engineering timeline">
+      <div class="tl-wrap">
+        <div class="tl-head">
+          <span class="tl-key g"><i></i><span data-i18n="tlLegendLeft">广东工业大学（本科前 1%） 2023.09 – 2027.06</span></span>
+          <span class="tl-key m"><i></i><span data-i18n="tlLegendRight">香港中文大学（深圳）（硕士） 2027.09 – 2028.06</span></span>
+          <span class="tl-hint" data-i18n="tlHint">带下划虚线的节点支持悬停预览与点击跳转</span>
+        </div>
+        <div class="tl" id="interactive-timeline">
+          <div class="tl-rail" style="--split: 90%"></div>
+          <!-- Rendered by JS -->
+        </div>
       </div>
     </section>
 
@@ -280,7 +283,7 @@
     </div>
   </div>
 
-  <script src="data.js?v=20261223b"></script>
-  <script src="app.js?v=20261223b"></script>
+  <script src="data.js?v=20261223c"></script>
+  <script src="app.js?v=20261223c"></script>
 </body>
 </html>
