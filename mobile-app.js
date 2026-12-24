@@ -1,14 +1,14 @@
 /* ==========================================================================
-   Native Mobile App Controller (3-Level Progressive Disclosure UI)
-   Level 1: Home Profile & Directory (Fits 1 Viewport)
-   Level 2: QQ-Style Underline-Tab Compact Summary Cards / Inset Grouped Profile
-   Level 3: Segmented Detail View (Inline Video / Gallery + KPIs + 3 Sub-Tabs)
+   Native Mobile App Controller v2 (QQ 9.0 / iOS 18 Full-Screen Progressive UI)
+   - Full school name: 香港中文大学（深圳） everywhere (no short form)
+   - Prominent SCI 一区 + IF = 7.9 badges and hero KPI banner
+   - Instant WeChat/iOS external navigation (zero target="_blank" popup block)
+   - Full-screen Home layout (Bento visual showcase + 6 authentic squircle icons)
    ========================================================================== */
 (function () {
   const D = window.PORTFOLIO_DATA;
   if (!D) return;
 
-  // Support ?view=mobile on desktop for instant testing/preview
   const params = new URLSearchParams(window.location.search);
   if (params.get("view") === "mobile") {
     document.documentElement.setAttribute("data-force-mobile", "1");
@@ -21,21 +21,14 @@
   let depth = 0; // 0 = Home, 1 = Category List, 2 = Item Detail
   let activeTab = "all";
   let activeItemId = null;
-  let detailSeg = "highlights"; // highlights | tech | data
+  let detailSeg = "highlights";
   let activeMediaIdx = 0;
-  let activeDiagStep = 3; // default show step 4 resolved or step 1..4 interactive
+  let activeDiagStep = 3;
 
-  // Clean 1.8px-stroke duotone vector icons (Zero tacky emojis)
-  const ICONS = {
+  const UI_ICONS = {
     chevron: '<svg class="m-chevron" viewBox="0 0 20 20" fill="none"><path d="M7.5 4.5L13 10L7.5 15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     back: '<svg viewBox="0 0 24 24" fill="none"><path d="M15 5L8 12L15 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     play: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 6.5v11l9-5.5-9-5.5z"/></svg>',
-    sci: '<svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="#F59E0B" fill-opacity="0.14"/><path d="M8 8.5h8M8 12h8M8 15.5h5" stroke="#D97706" stroke-width="1.8" stroke-linecap="round"/></svg>',
-    oss: '<svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="#0066FF" fill-opacity="0.12"/><circle cx="8.5" cy="8.5" r="1.8" stroke="#0066FF" stroke-width="1.7"/><circle cx="8.5" cy="15.5" r="1.8" stroke="#0066FF" stroke-width="1.7"/><circle cx="15.5" cy="12" r="1.8" stroke="#0066FF" stroke-width="1.7"/><path d="M8.5 10.3v3.4M10.2 9.2l3.6 2" stroke="#0066FF" stroke-width="1.7" stroke-linecap="round"/></svg>',
-    intern: '<svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="#0EA5E9" fill-opacity="0.13"/><path d="M7.5 10h9v6.5a1.5 1.5 0 01-1.5 1.5H9a1.5 1.5 0 01-1.5-1.5V10z" stroke="#0284C7" stroke-width="1.7"/><path d="M9.8 10V8.4c0-.8.6-1.4 1.4-1.4h1.6c.8 0 1.4.6 1.4 1.4V10" stroke="#0284C7" stroke-width="1.7"/></svg>',
-    system: '<svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="#10B981" fill-opacity="0.13"/><path d="M12 7l4.5 2.6v5.2L12 17.4l-4.5-2.6V9.6L12 7z" stroke="#059669" stroke-width="1.7" stroke-linejoin="round"/></svg>',
-    award: '<svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="#F43F5E" fill-opacity="0.12"/><circle cx="12" cy="10.5" r="3.4" stroke="#E11D48" stroke-width="1.7"/><path d="M9.8 13.4L8.8 17.5L12 16l3.2 1.5-1-4.1" stroke="#E11D48" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    profile: '<svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="#6366F1" fill-opacity="0.13"/><circle cx="12" cy="10" r="2.6" stroke="#4F46E5" stroke-width="1.7"/><path d="M7.8 16.8c.9-1.8 2.4-2.7 4.2-2.7s3.3.9 4.2 2.7" stroke="#4F46E5" stroke-width="1.7" stroke-linecap="round"/></svg>',
     grid: '<svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" stroke="currentColor" stroke-width="1.7"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" stroke="currentColor" stroke-width="1.7"/></svg>',
     moon: '<svg viewBox="0 0 24 24" fill="none"><path d="M19.5 14.5A7.5 7.5 0 019.5 4.5a7.5 7.5 0 1010 10z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
     doc: '<svg viewBox="0 0 24 24" fill="none"><rect x="5" y="3.5" width="14" height="17" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
@@ -58,7 +51,6 @@
     return String(html || "").replace(/<[^>]+>/g, "");
   }
 
-  // Build unified catalog of items across all categories from PORTFOLIO_DATA
   function buildCatalog() {
     const items = [];
     const byId = {};
@@ -66,15 +58,42 @@
     const atlasMap = {};
     (D.researchAtlas || []).forEach((a) => { if (a) atlasMap[a.id] = a; });
 
-    // 1. LoopX (Merged Highlight + Video)
+    // 1. IEEE TNSE SCI Q1 (IF = 7.9 Prominently Featured #1!)
+    if (byId["work-tnse"]) {
+      const w = byId["work-tnse"];
+      items.push({
+        id: "work-tnse",
+        cat: "research",
+        featured: true,
+        isSciQ1: true,
+        topBadge: zh() ? "SCI 一区顶刊 · IF = 7.9 · 第一作者" : "SCI Q1 · IF = 7.9 · First Author",
+        topBadgeClass: "m-sci-banner-pill",
+        kicker: zh() ? "SCI 一区顶刊 · IEEE TNSE 第一作者 · IF = 7.9" : "SCI Q1 · IEEE TNSE 1st Author · IF = 7.9",
+        title: zh() ? "【SCI 一区 · IF 7.9】IEEE TNSE 第一作者：量化图注意力与可信传播优化" : "[SCI Q1 · IF 7.9] IEEE TNSE 1st Author: Quantized Graph Attention Routing",
+        sub: zh() ? "影响因子 IF = 7.9 已正式见刊 · 200节点显存直降 84.8% (6936→1056 MiB) · 时延降 36%" : "Published in IEEE TNSE (IF = 7.9) · 84.8% lower VRAM, 36% lower latency, >95% attack detection",
+        metaLeft: zh() ? "SCI 一区 · IF = 7.9" : "SCI Q1 · IF = 7.9",
+        metaClass: "m-meta-sci",
+        metaRight: zh() ? "IEEE TNSE 正式见刊" : "Published · Vol.13",
+        thumb: "assets/tnse-fig-arch.jpg",
+        rawType: "work",
+        raw: w,
+        prLinks: [
+          { label: zh() ? "IEEE Xplore 正式见刊论文主页 (SCI 一区)" : "IEEE Xplore Official Paper (SCI Q1)", status: "IF = 7.9", url: "https://doi.org/10.1109/TNSE.2026.3731984" }
+        ]
+      });
+    }
+
+    // 2. LoopX (Merged Highlight + Video)
     if (byId["work-loopx"]) {
       const w = byId["work-loopx"];
       items.push({
         id: "work-loopx",
         cat: "oss",
         featured: true,
+        topBadge: zh() ? "字节跳动生态 · PR #12013 已 Merged" : "ByteDance OSS · PR #12013 Merged",
+        topBadgeClass: "m-oss-banner-pill",
         kicker: zh() ? "字节跳动员工维护 · ★ 6.9k Stars" : "ByteDance Ecosystem · ★ 6.9k Stars",
-        title: zh() ? "LoopX：Agent 控制面 4 项架构 PR（含已合入主干）" : "LoopX (6.9k★): 4 Control-Plane PRs (PR #12013 Merged)",
+        title: zh() ? "LoopX (6.9k★)：Agent 控制面 4 项架构 PR（含已合入主干）" : "LoopX (6.9k★): 4 Control-Plane PRs (PR #12013 Merged)",
         sub: zh() ? "PR #12013 已正式 Merged 合入主干 · 协同升级 Supermemory v5 · 36/36 测试全通" : "PR #12013 Merged into main + Supermemory v5 migration + M0-M3 Eval + TS Wait Ownership",
         metaLeft: zh() ? "Merged 合入主干 ✓" : "Merged into main ✓",
         metaClass: "m-meta-merged",
@@ -85,31 +104,9 @@
         raw: w,
         prLinks: [
           { label: "PR #12013 · Phase 1 语义记忆扩展", status: "Merged ✓", url: "https://github.com/loopx-project/loopx/pull/12013" },
-          { label: "PR #12275 · Supermemory v5 命名空间迁移", status: "Approved / Open", url: "https://github.com/loopx-project/loopx/pull/12275" },
+          { label: "PR #12275 · Supermemory v5 命名空间迁移", status: "10/10 Pytest", url: "https://github.com/loopx-project/loopx/pull/12275" },
           { label: "PR #12011 · LayerFS M0-M3 离线评测套件", status: "14/14 Pytest", url: "https://github.com/loopx-project/loopx/pull/12011" },
           { label: "PR #12014 · DSH 后台任务等待归属权 (TS)", status: "12/12 Vitest", url: "https://github.com/loopx-project/loopx/pull/12014" }
-        ]
-      });
-    }
-
-    // 2. IEEE TNSE SCI Q1
-    if (byId["work-tnse"]) {
-      const w = byId["work-tnse"];
-      items.push({
-        id: "work-tnse",
-        cat: "research",
-        featured: true,
-        kicker: zh() ? "SCI 一区 · IEEE TNSE 第一作者 · IF 7.9" : "SCI Q1 · IEEE TNSE 1st Author · IF 7.9",
-        title: zh() ? "量化图注意力 GAT-ES2 与四元信任区块传播优化" : "Quantized SageAttention2-GNN & FESLM Trust Routing",
-        sub: zh() ? "200节点显存直降 84.8% (6936→1056 MiB) · 时延降 36% · 攻击检出率 >95%" : "84.8% lower VRAM (6936→1056 MiB), 36% lower latency vs Gossip, >95% attack detection",
-        metaLeft: zh() ? "已正式见刊 · Vol.13" : "Published · Vol.13",
-        metaClass: "m-meta-highlight",
-        metaRight: "DOI: 10.1109/TNSE.2026.3731984",
-        thumb: "assets/tnse-fig-arch.jpg",
-        rawType: "work",
-        raw: w,
-        prLinks: [
-          { label: zh() ? "IEEE Xplore 正式见刊论文主页" : "IEEE Xplore Official Paper", status: "SCI Q1", url: "https://doi.org/10.1109/TNSE.2026.3731984" }
         ]
       });
     }
@@ -121,8 +118,8 @@
         id: "work-openviking",
         cat: "oss",
         featured: true,
-        kicker: zh() ? "字节跳动火山引擎开源 · ★ 44k Stars" : "ByteDance Volcengine · ★ 44k Stars",
-        title: zh() ? "OpenViking：Agent 上下文数据库 3 项核心贡献" : "OpenViking (44k★): 3 Core Agent Context DB PRs",
+        kicker: zh() ? "字节跳动火山引擎开源 · ★ 44.0k Stars" : "ByteDance Volcengine · ★ 44.0k Stars",
+        title: zh() ? "字节跳动 OpenViking (44k★)：Agent 上下文数据库 3 项核心贡献" : "ByteDance OpenViking (44k★): 3 Core Agent Context DB PRs",
         sub: zh() ? "11路队列退避轮询降10倍 · DeepSeek思考工具链修复 · OTLP无内容脱敏 Trace" : "10x idle polling drop, DeepSeek reasoning_content tool-round fix, content-free OTLP trace",
         metaLeft: "★ 44.0k Stars",
         metaClass: "m-meta-highlight",
@@ -147,7 +144,7 @@
         cat: "intern",
         featured: true,
         kicker: zh() ? "中信证券华南 · 量化研究与 AI Agent 实习" : "CITIC Securities South China · AI Agent Intern",
-        title: zh() ? "可疑交易有向图风控与 LangGraph 合规审批台" : "AML Directed Graph Detection & LangGraph HITL Workbench",
+        title: zh() ? "中信证券华南：可疑交易图风控与 LangGraph 合规审批台" : "CITIC Sec: AML Directed Graph & LangGraph HITL Workbench",
         sub: zh() ? "69账户117有向边五类结构命中 14/14 · 6.06× 风险区分度 · Graph-RAG + 只读 NL2SQL" : "14/14 core targets hit, 6.06x risk separation, 5-node LangGraph HITL + Graph-RAG",
         metaLeft: "2026.06 – 2026.07",
         metaClass: "m-meta-highlight",
@@ -166,11 +163,11 @@
         cat: "intern",
         featured: true,
         kicker: zh() ? "上海极点狐 · AI 开发工程师实习" : "Shanghai Jidianhu · AI Dev & Edge Agent Intern",
-        title: zh() ? "RK3588/Jetson 端侧量化剪枝与端云 Agent 治理台" : "RK3588/Jetson Edge Quantization & LangGraph Console",
+        title: zh() ? "上海极点狐：RK3588/Jetson 端侧量化与端云 Agent 治理台" : "Jidianhu: RK3588/Jetson Quantization & LangGraph Console",
         sub: zh() ? "夜间 INT8 mAP 从 0.41 恢复至 0.81 · Jetson 8.5ms 10路并发 · 助签 8 家客户" : "Night INT8 mAP 0.41→0.81, Jetson 8.5ms/10 streams, 94.5% bandwidth saved",
         metaLeft: "2026.01 – 2026.03",
         metaClass: "m-meta-highlight",
-        metaRight: zh() ? "内置 4 步交互排障复盘" : "4-Step Interactive Trace",
+        metaRight: zh() ? "内置 4 步交互排障" : "4-Step Interactive Trace",
         thumb: "assets/edge-fde-main.png",
         hasDiagnostic: true,
         rawType: "work",
@@ -178,7 +175,7 @@
       });
     }
 
-    // 6. Research Atlas Systems (National Grant + MiniClaw + Campaign Studio + VaultRAG)
+    // 6. BayTransit National Grant
     if (atlasMap["atlas-intermodal"]) {
       const a = atlasMap["atlas-intermodal"];
       items.push({
@@ -232,7 +229,6 @@
       });
     });
 
-    // Honors & Original Certificates
     (D.honors || []).forEach((h) => {
       items.push({
         id: h.id,
@@ -256,8 +252,8 @@
 
   const TABS = [
     { key: "all", zh: "精选总览", en: "Featured" },
+    { key: "research", zh: "SCI一区与大创", en: "SCI Q1 & Grant" },
     { key: "oss", zh: "字节开源", en: "ByteDance OSS" },
-    { key: "research", zh: "顶刊与大创", en: "SCI & Grant" },
     { key: "intern", zh: "Agent实习", en: "Internships" },
     { key: "system", zh: "自研系统", en: "Systems" },
     { key: "honors", zh: "荣誉与原件", en: "Honors" },
@@ -265,7 +261,6 @@
     { key: "resume", zh: "一页简历", en: "1-Page CV" }
   ];
 
-  // Toast helper
   let toastTimer = null;
   function showToast(msg) {
     const el = root.querySelector("#m-toast");
@@ -278,7 +273,7 @@
 
   function copyText(val, label) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(val).then(() => showToast((zh() ? "已复制" : "Copied ") + label));
+      navigator.clipboard.writeText(val).then(() => showToast((zh() ? "已复制 " : "Copied ") + label));
     } else {
       const ta = document.createElement("textarea");
       ta.value = val;
@@ -286,11 +281,19 @@
       ta.select();
       document.execCommand("copy");
       ta.remove();
-      showToast((zh() ? "已复制" : "Copied ") + label);
+      showToast((zh() ? "已复制 " : "Copied ") + label);
     }
   }
 
-  // Open existing gallery modal for full-screen certificate/diagram zoom
+  // Instant WeChat & iOS WebView External URL Navigation (bypasses target="_blank" popup block!)
+  function openExternalImmediate(url) {
+    if (!url) return;
+    const mask = root.querySelector("#m-contact-mask");
+    if (mask) mask.classList.remove("is-open");
+    showToast(zh() ? "正在跳转..." : "Opening...");
+    window.location.assign(url);
+  }
+
   function openZoomGallery(images, captions, startIdx) {
     const modal = document.getElementById("cert-modal");
     const imgEl = document.getElementById("cert-img");
@@ -318,13 +321,12 @@
 
   function openOnePageResume() {
     if (activeTab === "resume" && depth === 1) {
-      window.open("assets/lizhaojin-resume-v20.pdf", "_blank", "noopener");
+      openExternalImmediate("assets/lizhaojin-resume-v20.pdf");
       return;
     }
     pushToList("resume");
   }
 
-  // Navigation Stack Management (with WeChat / iOS swipe-back history support)
   function pushToList(tabKey, fromPop) {
     activeTab = tabKey || "all";
     depth = 1;
@@ -335,7 +337,11 @@
     }
   }
 
-  function pushToDetail(itemId, fromPop) {
+  function pushToDetail(itemId, optTab, fromPop) {
+    if (optTab) {
+      activeTab = optTab;
+      renderListScreen();
+    }
     activeItemId = itemId;
     detailSeg = "highlights";
     activeMediaIdx = 0;
@@ -350,7 +356,6 @@
   }
 
   function goBack() {
-    // Pause any playing mobile video before sliding out
     root.querySelectorAll("video").forEach((v) => { try { v.pause(); } catch (_) {} });
     if (history.state && history.state.mApp) {
       history.back();
@@ -395,64 +400,64 @@
   }
 
   // ========================================================================
-  // Render Level 1: Home Drawer
+  // Render Level 1: Full-Screen Lush Home Drawer
   // ========================================================================
   function renderHomeScreen() {
     const dirRows = [
       {
         tab: "oss",
-        icon: ICONS.oss,
-        title: zh() ? "字节开源贡献" : "ByteDance OSS",
-        hint: zh() ? "44k★ & 6.9k★ 已合入" : "44k★ · Merged PR",
-        thumb: "assets/loopx-workbench.webp",
-        dot: true
+        iconSrc: "assets/m-icon-bytedance.svg",
+        title: zh() ? "字节跳动开源贡献" : "ByteDance Open Source",
+        subline: zh() ? "OpenViking 44k★ · LoopX 6.9k★" : "OpenViking 44k★ · LoopX 6.9k★",
+        pill: zh() ? "已合入主干" : "Merged ✓",
+        pillClass: "is-merged"
       },
       {
         tab: "research",
-        icon: ICONS.sci,
-        title: zh() ? "SCI 一区与大创" : "SCI Q1 & Grant",
-        hint: zh() ? "IEEE TNSE · 显存-85%" : "IEEE TNSE · -84.8%",
-        thumb: "assets/tnse-fig-arch.jpg",
-        dot: false
+        iconSrc: "assets/m-icon-sci.webp",
+        title: zh() ? "SCI 一区顶刊与大创" : "SCI Q1 Paper & Grant",
+        subline: zh() ? "IEEE TNSE 一作见刊 · 国家级大创" : "IEEE TNSE 1st Author · Nat'l Grant",
+        pill: "IF = 7.9",
+        pillClass: "is-sci"
       },
       {
         tab: "intern",
-        icon: ICONS.intern,
-        title: zh() ? "两段 Agent 实习" : "Agent Internships",
-        hint: zh() ? "中信华南 · 极点狐" : "CITIC · Jidianhu",
-        thumb: "assets/aml-copilot-main.png",
-        dot: false
+        iconSrc: "assets/m-icon-intern.webp",
+        title: zh() ? "两段 AI Agent 实习" : "AI Agent Internships",
+        subline: zh() ? "中信证券华南 · 上海极点狐" : "CITIC Securities · Jidianhu Tech",
+        pill: zh() ? "2 段实战" : "2 Roles",
+        pillClass: ""
       },
       {
         tab: "system",
-        icon: ICONS.system,
-        title: zh() ? "自研 Agent 系统" : "Agent Systems",
-        hint: zh() ? "MiniClaw · 状态图" : "MiniClaw · HITL",
-        thumb: "assets/harness-ui-main.png",
-        dot: false
+        iconSrc: "assets/m-icon-agent.webp",
+        title: zh() ? "自研 Agent 系统矩阵" : "Agent Harness & RAG",
+        subline: zh() ? "MiniClaw · LangGraph · 知识库" : "MiniClaw · LangGraph · Milvus",
+        pill: zh() ? "4 套系统" : "4 Systems",
+        pillClass: ""
       },
       {
         tab: "honors",
-        icon: ICONS.award,
-        title: zh() ? "荣誉与证书原件" : "Awards & Proofs",
-        hint: zh() ? "录取书 · 9项省国奖" : "Offer · 9 Awards",
-        thumb: "assets/cuhksz-admission.jpg",
-        dot: false
+        iconSrc: "assets/m-icon-honor.webp",
+        title: zh() ? "荣誉与证书原件" : "Awards & Certificates",
+        subline: zh() ? "硕士录取书 · 成绩单 · 9项省国奖" : "Admission Offer · 9+ Awards",
+        pill: zh() ? "原件可查" : "Verified",
+        pillClass: ""
       },
       {
         tab: "profile",
-        icon: ICONS.profile,
-        title: zh() ? "双校履历与技术栈" : "Bio & Tech Stack",
-        hint: zh() ? "广工前1% → 港中深" : "GDUT → CUHK-SZ '28",
-        thumb: "",
-        dot: false
+        iconSrc: "assets/m-icon-cuhksz.webp",
+        title: zh() ? "双校教育与技术栈" : "Education & Tech Stack",
+        subline: zh() ? "香港中文大学（深圳）· 广东工业大学" : "CUHK-Shenzhen · GDUT Top 1%",
+        pill: zh() ? "前 1%" : "Top 1%",
+        pillClass: ""
       }
     ];
 
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-
     const el = root.querySelector("#m-home-screen");
     if (!el) return;
+
     el.innerHTML = `
       <div class="m-home-scroll">
         <div class="m-home-banner">
@@ -473,12 +478,13 @@
               <div class="m-name-row">
                 <span class="m-name">${zh() ? "李兆晋" : "Zhaojin Li"}</span>
                 <span class="m-role-capsule">${zh() ? "AI 应用 & Agent 研发" : "AI Agent & Systems"}</span>
-                <img src="assets/cuhksz-emblem.png" alt="CUHK-SZ" class="m-crest-icon" />
+                <img src="assets/cuhksz-emblem-clean.webp" alt="香港中文大学（深圳）" class="m-crest-icon" />
               </div>
-              <p class="m-school-line">${zh() ? "港中深 28届硕士 · 广工前 1%（学业之星）" : "M.S. '28 @ CUHK-SZ · Top 1% @ GDUT"}</p>
+              <p class="m-school-primary">${zh() ? "香港中文大学（深圳）2028届通信工程硕士" : "M.S. '28 @ CUHK-Shenzhen (Comm. Eng.)"}</p>
+              <p class="m-school-secondary">${zh() ? "广东工业大学物联网本科 · 前 1%（学业之星）" : "B.Eng. @ GDUT · GPA 93.2 (Top 1% Star)"}</p>
               <div class="m-cred-row">
-                <span class="m-cred-chip is-gold">${zh() ? "SCI 一区一作 (IF 7.9)" : "IEEE TNSE 1st Author"}</span>
-                <span class="m-cred-chip is-blue">${zh() ? "字节开源已合入主干" : "ByteDance OSS Merged"}</span>
+                <span class="m-cred-chip is-sci">${zh() ? "SCI 一区一作 · IF 7.9" : "SCI Q1 1st · IF 7.9"}</span>
+                <span class="m-cred-chip is-blue">${zh() ? "字节开源已合入主干" : "ByteDance Merged"}</span>
               </div>
             </div>
           </div>
@@ -493,45 +499,67 @@
             </div>
             <button type="button" class="m-outline-pill-btn" data-m-push-tab="all">
               <span>${zh() ? "全部成果总览" : "Browse All"}</span>
-              ${ICONS.chevron}
+              ${UI_ICONS.chevron}
             </button>
           </div>
         </div>
 
-        <div class="m-dir-list" role="navigation" aria-label="Portfolio directory">
-          ${dirRows.map((r) => `
-            <button type="button" class="m-dir-cell" data-m-push-tab="${r.tab}">
-              <span class="m-dir-icon">${r.icon}</span>
-              <span class="m-dir-title">${esc(r.title)}</span>
-              <span class="m-dir-right">
-                <span class="m-dir-hint">${esc(r.hint)}</span>
-                ${r.thumb ? `
-                  <span class="m-dir-thumb-wrap">
-                    <img src="${r.thumb}" alt="" class="m-dir-thumb" loading="lazy" />
-                    ${r.dot ? '<i class="m-dir-dot"></i>' : ""}
-                  </span>` : ""}
-                ${ICONS.chevron}
-              </span>
-            </button>
-          `).join("")}
+        <!-- 2 Representative Visual Bento Cards (Direct Jump to SCI Q1 & ByteDance OSS Video) -->
+        <div class="m-bento-row">
+          <button type="button" class="m-bento-card" data-m-open-item="work-tnse" data-m-from-tab="research">
+            <div class="m-bento-cover">
+              <img src="assets/tnse-fig-arch.jpg" alt="IEEE TNSE SCI Q1" />
+              <span class="m-bento-badge is-sci">${zh() ? "SCI 一区 · IF 7.9" : "SCI Q1 · IF 7.9"}</span>
+            </div>
+            <div class="m-bento-title">${zh() ? "IEEE TNSE 一作见刊" : "IEEE TNSE 1st Author"}</div>
+            <div class="m-bento-sub">${zh() ? "显存 -84.8% · 时延 -36%" : "VRAM -84.8% · Lat -36%"}</div>
+          </button>
+
+          <button type="button" class="m-bento-card" data-m-open-item="work-loopx" data-m-from-tab="oss">
+            <div class="m-bento-cover">
+              <img src="assets/loopx-workbench.webp" alt="ByteDance Open Source" />
+              <span class="m-bento-badge is-oss">${zh() ? "▶ 视频 · Merged" : "▶ Video · Merged"}</span>
+            </div>
+            <div class="m-bento-title">${zh() ? "字节开源 50.9k★" : "ByteDance 50.9k★"}</div>
+            <div class="m-bento-sub">${zh() ? "OpenViking & LoopX 主干" : "OpenViking & LoopX PRs"}</div>
+          </button>
+        </div>
+
+        <!-- Inset-Grouped Directory Card with Authentic Brand & Tactile App Icons -->
+        <div class="m-dir-card-wrap">
+          <div class="m-dir-list" role="navigation" aria-label="Portfolio directory">
+            ${dirRows.map((r) => `
+              <button type="button" class="m-dir-cell" data-m-push-tab="${r.tab}">
+                <img src="${r.iconSrc}" alt="" class="m-dir-appicon" />
+                <span class="m-dir-text-col">
+                  <span class="m-dir-title">${esc(r.title)}</span>
+                  <span class="m-dir-subline">${esc(r.subline)}</span>
+                </span>
+                <span class="m-dir-right">
+                  <span class="m-dir-pill ${r.pillClass}">${esc(r.pill)}</span>
+                  ${UI_ICONS.chevron}
+                </span>
+              </button>
+            `).join("")}
+          </div>
         </div>
       </div>
 
       <div class="m-home-dock">
         <button type="button" class="m-dock-btn" data-m-push-tab="all">
-          ${ICONS.grid}
+          ${UI_ICONS.grid}
           <span>${zh() ? "总目录" : "Catalog"}</span>
         </button>
         <button type="button" class="m-dock-btn" data-m-act="open-resume">
-          ${ICONS.doc}
+          ${UI_ICONS.doc}
           <span>${zh() ? "一页简历" : "Résumé"}</span>
         </button>
         <button type="button" class="m-dock-btn" data-m-act="toggle-theme">
-          ${ICONS.moon}
+          ${UI_ICONS.moon}
           <span>${isDark ? (zh() ? "日间" : "Light") : (zh() ? "夜间" : "Dark")}</span>
         </button>
         <button type="button" class="m-dock-btn" data-m-act="open-contact">
-          ${ICONS.contact}
+          ${UI_ICONS.contact}
           <span>${zh() ? "联系我" : "Contact"}</span>
         </button>
       </div>
@@ -539,7 +567,7 @@
   }
 
   // ========================================================================
-  // Render Level 2: Category List / Profile Inset Grouped Page
+  // Render Level 2: Category List / Profile / Native Resume
   // ========================================================================
   function renderListScreen() {
     const el = root.querySelector("#m-list-screen");
@@ -562,6 +590,7 @@
           ${filtered.map((it) => `
             <button type="button" class="m-item-card" data-m-open-item="${it.id}">
               <div class="m-item-main">
+                ${it.topBadge ? `<div class="m-item-badge-row"><span class="${it.topBadgeClass}">${esc(it.topBadge)}</span></div>` : ""}
                 <p class="m-item-title">${esc(it.title)}</p>
                 <p class="m-item-sub">${esc(it.sub)}</p>
                 <div class="m-item-meta">
@@ -572,7 +601,7 @@
               </div>
               <div class="m-item-aside">
                 ${it.thumb
-                  ? `<img src="${it.thumb}" alt="" loading="lazy" />${it.hasVideo ? `<span class="m-play-badge">${ICONS.play}</span>` : ""}`
+                  ? `<img src="${it.thumb}" alt="" loading="lazy" />${it.hasVideo ? `<span class="m-play-badge">${UI_ICONS.play}</span>` : ""}`
                   : `<div class="m-type-tile ${it.tileType || "is-oss"}">${esc(it.tileText || "DOC")}</div>`
                 }
               </div>
@@ -583,13 +612,13 @@
     }
 
     const navRightHtml = activeTab === "resume"
-      ? `<a class="m-nav-action" href="assets/lizhaojin-resume-v20.pdf" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">${zh() ? "原版PDF ↗" : "PDF ↗"}</a>`
+      ? `<a class="m-nav-action" href="assets/lizhaojin-resume-v20.pdf" data-m-ext-url="assets/lizhaojin-resume-v20.pdf" style="text-decoration:none;display:inline-flex;align-items:center">${zh() ? "原版PDF ↗" : "PDF ↗"}</a>`
       : `<button type="button" class="m-nav-action" data-m-act="open-resume">${zh() ? "简历" : "CV"}</button>`;
 
     el.innerHTML = `
       <div class="m-navbar">
         <button type="button" class="m-nav-back" data-m-act="back">
-          ${ICONS.back}
+          ${UI_ICONS.back}
           <span>${zh() ? "首页" : "Home"}</span>
         </button>
         <span class="m-nav-title">${esc(zh() ? currentTabObj.zh : currentTabObj.en)}</span>
@@ -609,7 +638,6 @@
       </div>
     `;
 
-    // Horizontal-only centering on .m-tabs-bar (NEVER call scrollIntoView on offscreen transformed screens!)
     const bar = el.querySelector(".m-tabs-bar");
     const activeTabBtn = el.querySelector(".m-tab-btn.is-active");
     if (bar && activeTabBtn) {
@@ -618,24 +646,23 @@
     }
   }
 
-  // QQ Screenshot 3 Inset-Grouped Settings layout for Bio, Education, Timeline & Tech Stack
   function renderProfileGroupedHtml() {
     return `
       <p class="m-group-label">${zh() ? "教育背景与录取（点击查验原件）" : "Education & Admission (Tap to Verify)"}</p>
       <div class="m-group-card">
         <button type="button" class="m-group-row" data-m-open-item="h-gpa">
           <div class="m-row-left">
-            <div class="m-row-title">${zh() ? "香港中文大学（深圳）· 2028届硕士" : "CUHK-Shenzhen · M.S. '28"}</div>
-            <div class="m-row-desc">${zh() ? "通信工程硕士 · 申请制提前录取（2027.09 – 2028.06）" : "M.S. in Communication Engineering (Admitted)"}</div>
+            <div class="m-row-title">${zh() ? "香港中文大学（深圳）· 2028届硕士" : "The Chinese University of Hong Kong, Shenzhen · M.S. '28"}</div>
+            <div class="m-row-desc">${zh() ? "理工学院 · 通信工程硕士 · 申请制提前录取（2027.09 – 2028.06）" : "M.S. in Communication Engineering (Admitted)"}</div>
           </div>
-          <div class="m-row-right"><span>${zh() ? "录取书" : "Offer"}</span>${ICONS.chevron}</div>
+          <div class="m-row-right"><span>${zh() ? "录取书" : "Offer"}</span>${UI_ICONS.chevron}</div>
         </button>
         <button type="button" class="m-group-row" data-m-open-item="h-studystar">
           <div class="m-row-left">
             <div class="m-row-title">${zh() ? "广东工业大学 · 物联网工程本科" : "GDUT · B.Eng. in IoT Engineering"}</div>
             <div class="m-row-desc">${zh() ? "GPA 93.2/100（4.32/5.00）· 专业前 1% · 全校学业之星" : "GPA 93.2/100 · Top 1% · University Academic Star"}</div>
           </div>
-          <div class="m-row-right"><span>${zh() ? "成绩单" : "Proof"}</span>${ICONS.chevron}</div>
+          <div class="m-row-right"><span>${zh() ? "成绩单" : "Proof"}</span>${UI_ICONS.chevron}</div>
         </button>
       </div>
 
@@ -665,34 +692,40 @@
         `).join("")}
       </div>
 
-      <p class="m-group-label">${zh() ? "联系方式（点击一键复制）" : "Direct Contact (Tap to Copy)"}</p>
+      <p class="m-group-label">${zh() ? "联系方式与 GitHub（点击直接跳转或复制）" : "Direct Contact & GitHub"}</p>
       <div class="m-group-card">
         <button type="button" class="m-group-row" data-m-copy="13650898812" data-m-label="${zh() ? "手机号" : "phone"}">
           <div class="m-row-left"><div class="m-row-title">${zh() ? "手机 / 微信同号" : "Phone / WeChat"}</div></div>
-          <div class="m-row-right"><span>13650898812</span>${ICONS.chevron}</div>
+          <div class="m-row-right"><span>13650898812</span>${UI_ICONS.chevron}</div>
         </button>
         <button type="button" class="m-group-row" data-m-copy="1651577224@qq.com" data-m-label="${zh() ? "邮箱" : "email"}">
           <div class="m-row-left"><div class="m-row-title">${zh() ? "常用邮箱" : "Email"}</div></div>
-          <div class="m-row-right"><span>1651577224@qq.com</span>${ICONS.chevron}</div>
+          <div class="m-row-right"><span>1651577224@qq.com</span>${UI_ICONS.chevron}</div>
         </button>
-        <a class="m-group-row" href="https://github.com/maokong-nb" target="_blank" rel="noopener" style="text-decoration:none">
-          <div class="m-row-left"><div class="m-row-title">GitHub</div></div>
-          <div class="m-row-right"><span>@maokong-nb</span>${ICONS.chevron}</div>
+        <a class="m-group-row" href="https://github.com/maokong-nb" data-m-ext-url="https://github.com/maokong-nb">
+          <div class="m-row-left">
+            <div class="m-row-title">GitHub (@maokong-nb)</div>
+            <div class="m-row-desc">https://github.com/maokong-nb</div>
+          </div>
+          <div class="m-row-right">
+            <button type="button" class="m-mini-copy-btn" data-m-copy="https://github.com/maokong-nb" data-m-label="GitHub 链接">${zh() ? "复制" : "Copy"}</button>
+            <span class="m-meta-highlight">${zh() ? "打开" : "Open"}</span>
+            ${UI_ICONS.chevron}
+          </div>
         </a>
       </div>
     `;
   }
 
-  // Native Mobile One-Page Resume View (100% synced with v20 PDF + 1-tap PDF download)
   function renderNativeResumeHtml() {
     return `
       <div class="m-group-card" style="margin-bottom:10px">
-        <a class="m-group-row" href="assets/lizhaojin-resume-v20.pdf" target="_blank" rel="noopener" style="text-decoration:none">
+        <a class="m-group-row" href="assets/lizhaojin-resume-v20.pdf" data-m-ext-url="assets/lizhaojin-resume-v20.pdf">
           <div class="m-row-left">
             <div class="m-row-title" style="color:var(--m-blue)">${zh() ? "打开 / 保存 A4 原版 PDF 简历" : "Open / Save Official A4 PDF Résumé"}</div>
             <div class="m-row-desc">${zh() ? "支持微信内直接预览、保存或转发给用人部门" : "Print-ready 1-page A4 PDF (516 KB)"}</div>
           </div>
-          <div class="m-row-right"><span class="m-meta-highlight">PDF</span>${ICONS.chevron}</div>
+          <div class="m-row-right"><span class="m-meta-highlight">PDF</span>${UI_ICONS.chevron}</div>
         </a>
       </div>
 
@@ -703,14 +736,14 @@
             <div class="m-row-title">${zh() ? "香港中文大学（深圳）· 通信工程硕士" : "CUHK-Shenzhen · M.S. in Comm. Eng."}</div>
             <div class="m-row-desc">${zh() ? "2027.09 – 2028.06 · 理工学院 · 申请制提前录取" : "2027.09 – 2028.06 · Early Admission Offer"}</div>
           </div>
-          <div class="m-row-right">${ICONS.chevron}</div>
+          <div class="m-row-right">${UI_ICONS.chevron}</div>
         </button>
         <button type="button" class="m-group-row" data-m-open-item="h-studystar">
           <div class="m-row-left">
             <div class="m-row-title">${zh() ? "广东工业大学 · 物联网工程本科" : "GDUT · B.Eng. in IoT Engineering"}</div>
             <div class="m-row-desc">${zh() ? "2023.09 – 2027.06 · GPA 93.2/100（专业前 1% · 全校学业之星）" : "2023.09 – 2027.06 · GPA 93.2/100 (Top 1% · Academic Star)"}</div>
           </div>
-          <div class="m-row-right">${ICONS.chevron}</div>
+          <div class="m-row-right">${UI_ICONS.chevron}</div>
         </button>
       </div>
 
@@ -721,14 +754,14 @@
             <div class="m-row-title">${zh() ? "中信证券华南 · 量化研究与 AI Agent 实习生" : "CITIC Securities South China · AI Agent Intern"}</div>
             <div class="m-row-desc">${zh() ? "2026.06 – 2026.07 · 69账户117有向边图风控（14/14命中 · 6.06×区分度）+ 5节点 LangGraph HITL 合规工作台" : "2026.06 – 2026.07 · Directed Graph AML (6.06x separation) + 5-node LangGraph HITL"}</div>
           </div>
-          <div class="m-row-right">${ICONS.chevron}</div>
+          <div class="m-row-right">${UI_ICONS.chevron}</div>
         </button>
         <button type="button" class="m-group-row" data-m-open-item="work-edge">
           <div class="m-row-left">
             <div class="m-row-title">${zh() ? "上海极点狐 · AI 开发工程师实习生" : "Shanghai Jidianhu · AI Dev Intern"}</div>
             <div class="m-row-desc">${zh() ? "2026.01 – 2026.03 · RK3588/Jetson 双端量化剪枝（夜间 mAP 0.41→0.81）+ LangGraph 端云治理台（省 94.5% 带宽，助签 8 家）" : "2026.01 – 2026.03 · RK3588/Jetson Quantization + LangGraph Console (8 contracts)"}</div>
           </div>
-          <div class="m-row-right">${ICONS.chevron}</div>
+          <div class="m-row-right">${UI_ICONS.chevron}</div>
         </button>
       </div>
 
@@ -736,31 +769,31 @@
       <div class="m-group-card">
         <button type="button" class="m-group-row" data-m-open-item="work-tnse">
           <div class="m-row-left">
-            <div class="m-row-title">${zh() ? "IEEE TNSE (SCI 一区 · IF 7.9) 第一作者" : "IEEE TNSE (SCI Q1 · IF 7.9) First Author"}</div>
+            <div class="m-row-title">${zh() ? "【SCI 一区 · IF = 7.9】IEEE TNSE 第一作者" : "[SCI Q1 · IF = 7.9] IEEE TNSE First Author"}</div>
             <div class="m-row-desc">${zh() ? "增强型 SageAttention2 量化图注意力 · 显存直降 84.8% (6936→1056 MiB) · 时延降 36% · 检测率 >95%" : "Quantized Graph Attention · -84.8% VRAM · -36% Latency · >95% Attack Detection"}</div>
           </div>
-          <div class="m-row-right">${ICONS.chevron}</div>
+          <div class="m-row-right">${UI_ICONS.chevron}</div>
         </button>
         <button type="button" class="m-group-row" data-m-open-item="work-loopx">
           <div class="m-row-left">
             <div class="m-row-title">${zh() ? "LoopX (6.9k★ · PR #12013 已合入主干)" : "loopx-project/loopx (6.9k★ · PR #12013 Merged)"}</div>
             <div class="m-row-desc">${zh() ? "4 项架构 PR：语义记忆扩展 Merged + Supermemory v5 迁移 + M0-M3 评测套件 + TS 等待归属权" : "4 Control-Plane PRs: Recall Memory (Merged) + v5 Migration + M0-M3 Eval + TS Wait Ownership"}</div>
           </div>
-          <div class="m-row-right">${ICONS.chevron}</div>
+          <div class="m-row-right">${UI_ICONS.chevron}</div>
         </button>
         <button type="button" class="m-group-row" data-m-open-item="work-openviking">
           <div class="m-row-left">
             <div class="m-row-title">${zh() ? "字节跳动 OpenViking (44.0k★) 开源贡献" : "volcengine/OpenViking (44.0k★) Contributor"}</div>
             <div class="m-row-desc">${zh() ? "3 项核心 PR：11路队列退避空载轮询降10倍 · DeepSeek 思考工具链修复 · OTLP 零正文脱敏 Trace" : "3 Core PRs: 10x Idle Polling Drop + DeepSeek Tool-Call Fix + OTLP Content-Free Trace"}</div>
           </div>
-          <div class="m-row-right">${ICONS.chevron}</div>
+          <div class="m-row-right">${UI_ICONS.chevron}</div>
         </button>
       </div>
     `;
   }
 
   // ========================================================================
-  // Render Level 3: Item Detail View (Progressive Segmented Layout)
+  // Render Level 3: Item Detail View
   // ========================================================================
   function buildMediaEntries(item) {
     const list = [];
@@ -810,7 +843,6 @@
     if (activeMediaIdx >= mediaList.length) activeMediaIdx = 0;
     const curMedia = mediaList[activeMediaIdx];
 
-    // KPIs
     let kpis = [];
     if (r.kpis && r.kpis.length) {
       kpis = r.kpis.map((k) => ({ val: k.val, lbl: zh() ? k.labelZh : k.labelEn }));
@@ -818,7 +850,6 @@
       kpis = r.metrics.slice(0, 2).map((m) => ({ val: m.v, lbl: m.k }));
     }
 
-    // Honor / Publication simplified clean layout vs Work / Atlas 3-segment layout
     const isSimpleCert = item.rawType === "honor" || item.rawType === "pub";
 
     let mediaCardHtml = "";
@@ -857,12 +888,12 @@
         </div>
         ${r.doiUrl ? `
           <div class="m-group-card">
-            <a class="m-group-row" href="${r.doiUrl}" target="_blank" rel="noopener" style="text-decoration:none">
+            <a class="m-group-row" href="${r.doiUrl}" data-m-ext-url="${r.doiUrl}">
               <div class="m-row-left">
                 <div class="m-row-title">${zh() ? "打开 IEEE Xplore / DOI 官方链接" : "Open Official DOI Link"}</div>
                 <div class="m-row-desc">${esc(r.doi)}</div>
               </div>
-              <div class="m-row-right">${ICONS.chevron}</div>
+              <div class="m-row-right">${UI_ICONS.chevron}</div>
             </a>
           </div>
         ` : ""}
@@ -949,22 +980,35 @@
 
     const backTabObj = TABS.find((t) => t.key === activeTab) || TABS[0];
 
+    // Special top Hero Impact Factor Banner when viewing SCI Q1 (work-tnse)
+    const sciHeroKpiHtml = item.isSciQ1
+      ? `
+        <div class="m-kpi-box is-sci-hero">
+          <div class="m-kpi-val">${zh() ? "SCI 一区 · IF = 7.9" : "SCI Q1 · IF = 7.9"}</div>
+          <div class="m-kpi-lbl">${zh() ? "IEEE TNSE 第一作者见刊" : "IEEE TNSE 1st Author"}</div>
+        </div>
+      `
+      : "";
+
     el.innerHTML = `
       <div class="m-navbar">
         <button type="button" class="m-nav-back" data-m-act="back">
-          ${ICONS.back}
+          ${UI_ICONS.back}
           <span>${esc(zh() ? backTabObj.zh : backTabObj.en)}</span>
         </button>
-        <span class="m-nav-title">${esc(zh() ? "项目详情" : "Details")}</span>
+        <span class="m-nav-title">${esc(item.isSciQ1 ? (zh() ? "SCI 一区顶刊 (IF 7.9)" : "SCI Q1 (IF 7.9)") : (zh() ? "项目详情" : "Details"))}</span>
         <button type="button" class="m-nav-action" data-m-act="open-contact">${zh() ? "联系" : "Contact"}</button>
       </div>
 
       <div class="m-scroll-body" id="m-detail-body">
         <div class="m-detail-header-card">
-          <div class="m-detail-kicker">${esc(item.kicker)}</div>
+          <div class="m-detail-kicker-row">
+            <span class="m-detail-kicker ${item.isSciQ1 ? "is-sci" : ""}">${esc(item.kicker)}</span>
+          </div>
           <h1 class="m-detail-h1">${esc(item.title)}</h1>
-          ${kpis.length ? `
+          ${(sciHeroKpiHtml || kpis.length) ? `
             <div class="m-kpi-strip">
+              ${sciHeroKpiHtml}
               ${kpis.map((k) => `
                 <div class="m-kpi-box">
                   <div class="m-kpi-val">${esc(k.val)}</div>
@@ -987,37 +1031,47 @@
     if (item.prLinks && item.prLinks.length) {
       item.prLinks.forEach((p) => {
         rows.push(`
-          <a class="m-group-row" href="${p.url}" target="_blank" rel="noopener" style="text-decoration:none">
+          <a class="m-group-row" href="${p.url}" data-m-ext-url="${p.url}">
             <div class="m-row-left"><div class="m-row-title">${esc(p.label)}</div></div>
-            <div class="m-row-right"><span class="${p.status.indexOf("Merged") >= 0 ? "m-meta-merged" : "m-meta-highlight"}">${esc(p.status)}</span>${ICONS.chevron}</div>
+            <div class="m-row-right">
+              <button type="button" class="m-mini-copy-btn" data-m-copy="${esc(p.url)}" data-m-label="链接">${zh() ? "复制" : "Copy"}</button>
+              <span class="${p.status.indexOf("Merged") >= 0 ? "m-meta-merged" : (p.status.indexOf("IF") >= 0 ? "m-meta-sci" : "m-meta-highlight")}">${esc(p.status)}</span>
+              ${UI_ICONS.chevron}
+            </div>
           </a>
         `);
       });
     }
     if (r.repoUrl) {
       rows.push(`
-        <a class="m-group-row" href="${r.repoUrl}" target="_blank" rel="noopener" style="text-decoration:none">
-          <div class="m-row-left"><div class="m-row-title">${zh() ? "访问 GitHub 代码仓库" : "Open GitHub Repository"}</div></div>
-          <div class="m-row-right"><span>GitHub</span>${ICONS.chevron}</div>
+        <a class="m-group-row" href="${r.repoUrl}" data-m-ext-url="${r.repoUrl}">
+          <div class="m-row-left">
+            <div class="m-row-title">${zh() ? "打开 GitHub 代码仓库" : "Open GitHub Repository"}</div>
+            <div class="m-row-desc">${esc(r.repoUrl.replace("https://", ""))}</div>
+          </div>
+          <div class="m-row-right">
+            <button type="button" class="m-mini-copy-btn" data-m-copy="${esc(r.repoUrl)}" data-m-label="仓库链接">${zh() ? "复制" : "Copy"}</button>
+            <span class="m-meta-highlight">GitHub</span>
+            ${UI_ICONS.chevron}
+          </div>
         </a>
       `);
     }
     if (r.demoUrl) {
       rows.push(`
-        <a class="m-group-row" href="${r.demoUrl}" target="_blank" rel="noopener" style="text-decoration:none">
+        <a class="m-group-row" href="${r.demoUrl}" data-m-ext-url="${r.demoUrl}">
           <div class="m-row-left"><div class="m-row-title">${zh() ? "打开在线交互工作台 Demo" : "Launch Interactive Live Demo"}</div></div>
-          <div class="m-row-right"><span class="m-meta-highlight">Live</span>${ICONS.chevron}</div>
+          <div class="m-row-right"><span class="m-meta-highlight">Live</span>${UI_ICONS.chevron}</div>
         </a>
       `);
     }
     if (!rows.length) return "";
     return `
-      <p class="m-group-label">${zh() ? "源码与线上验真入口" : "Source & Live Verification"}</p>
+      <p class="m-group-label">${zh() ? "源码与线上验真入口（点击即刻跳转）" : "Source & Live Verification"}</p>
       <div class="m-group-card">${rows.join("")}</div>
     `;
   }
 
-  // Contact Action Sheet
   function renderContactSheet() {
     const sheet = root.querySelector("#m-contact-mask");
     if (!sheet) return;
@@ -1036,13 +1090,20 @@
             <div class="m-row-left"><div class="m-row-title">${zh() ? "复制邮箱：1651577224@qq.com" : "Copy Email: 1651577224@qq.com"}</div></div>
             <div class="m-row-right"><span class="m-meta-highlight">${zh() ? "复制" : "Copy"}</span></div>
           </button>
-          <a class="m-group-row" href="tel:13650898812" style="text-decoration:none">
+          <a class="m-group-row" href="tel:13650898812">
             <div class="m-row-left"><div class="m-row-title">${zh() ? "直接拨打电话" : "Call Directly"}</div></div>
-            <div class="m-row-right">${ICONS.chevron}</div>
+            <div class="m-row-right">${UI_ICONS.chevron}</div>
           </a>
-          <a class="m-group-row" href="https://github.com/maokong-nb" target="_blank" rel="noopener" style="text-decoration:none">
-            <div class="m-row-left"><div class="m-row-title">${zh() ? "查看 GitHub 主页 (@maokong-nb)" : "Open GitHub (@maokong-nb)"}</div></div>
-            <div class="m-row-right">${ICONS.chevron}</div>
+          <a class="m-group-row" href="https://github.com/maokong-nb" data-m-ext-url="https://github.com/maokong-nb">
+            <div class="m-row-left">
+              <div class="m-row-title">${zh() ? "查看 GitHub 主页 (@maokong-nb)" : "Open GitHub (@maokong-nb)"}</div>
+              <div class="m-row-desc">https://github.com/maokong-nb</div>
+            </div>
+            <div class="m-row-right">
+              <button type="button" class="m-mini-copy-btn" data-m-copy="https://github.com/maokong-nb" data-m-label="GitHub 链接">${zh() ? "复制" : "Copy"}</button>
+              <span class="m-meta-highlight">${zh() ? "跳转" : "Open"}</span>
+              ${UI_ICONS.chevron}
+            </div>
           </a>
         </div>
         <div class="m-group-card" style="margin-bottom:0">
@@ -1069,8 +1130,24 @@
     renderContactSheet();
   }
 
-  // Unified Event Delegation inside #mobile-app
   root.addEventListener("click", (e) => {
+    // 1) Copy button takes priority (stops parent link row from navigating when user taps "复制")
+    const copyBtn = e.target.closest("[data-m-copy]");
+    if (copyBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      copyText(copyBtn.getAttribute("data-m-copy"), copyBtn.getAttribute("data-m-label") || "");
+      return;
+    }
+
+    // 2) Instant external navigation (bypasses iOS WeChat target="_blank" popup blocker!)
+    const extLink = e.target.closest("[data-m-ext-url]");
+    if (extLink) {
+      e.preventDefault();
+      openExternalImmediate(extLink.getAttribute("data-m-ext-url"));
+      return;
+    }
+
     const pushTabBtn = e.target.closest("[data-m-push-tab]");
     if (pushTabBtn) {
       pushToList(pushTabBtn.getAttribute("data-m-push-tab"));
@@ -1091,7 +1168,8 @@
 
     const openItemBtn = e.target.closest("[data-m-open-item]");
     if (openItemBtn) {
-      pushToDetail(openItemBtn.getAttribute("data-m-open-item"));
+      const fromTab = openItemBtn.getAttribute("data-m-from-tab");
+      pushToDetail(openItemBtn.getAttribute("data-m-open-item"), fromTab || null);
       return;
     }
 
@@ -1127,14 +1205,6 @@
         const startIdx = Math.max(0, imgs.findIndex((m) => m.src === clickedSrc));
         openZoomGallery(imgs.map((m) => m.src), imgs.map((m) => m.caption), startIdx);
       }
-      return;
-    }
-
-    const copyBtn = e.target.closest("[data-m-copy]");
-    if (copyBtn) {
-      copyText(copyBtn.getAttribute("data-m-copy"), copyBtn.getAttribute("data-m-label") || "");
-      const mask = root.querySelector("#m-contact-mask");
-      if (mask) mask.classList.remove("is-open");
       return;
     }
 

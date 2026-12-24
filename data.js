@@ -289,7 +289,7 @@ window.PORTFOLIO_DATA = {
     },
     {
       date: "2027.09 – 2028.06",
-      titleZh: "入读港中深 · 硕士",
+      titleZh: "入读香港中文大学（深圳）· 硕士",
       titleEn: "CUHK-Shenzhen M.S.",
       subZh: "通信工程 · 深耕 AI 工程落地",
       subEn: "Communication Eng. · AI Systems",
@@ -1029,7 +1029,7 @@ window.PORTFOLIO_DATA = {
       badgeZh: "专业前 1% · 含成绩单与录取",
       badgeEn: "Top 1% · Transcript & Offer",
       date: "2023 – 2027",
-      titleZh: "广工 GPA 93.2/100 (4.32/5.00) · 港中深/中大硕士录取",
+      titleZh: "广工 GPA 93.2/100 (4.32/5.00) · 香港中文大学（深圳）硕士录取",
       titleEn: "GDUT GPA 93.2/100 (Top 1%) · CUHK-SZ & SYSU M.S. Offers",
       detailZh: "GPA 93.2/100，专业前 1%，获香港中文大学（深圳）通信工程硕士申请制提前录取（2027.09 入学）。",
       detailEn: "GPA 93.2/100 (Top 1% in IoT Engineering); admitted early to CUHK-Shenzhen M.S. in Communication Engineering (Sept 2027).",
