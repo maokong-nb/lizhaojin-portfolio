@@ -271,8 +271,8 @@ window.PORTFOLIO_DATA = {
       date: "2026.10 – 至今",
       titleZh: "字节开源双项目贡献",
       titleEn: "OpenViking & LoopX PRs",
-      subZh: "44k★ & 6.9k★ · 6 项核心 PR",
-      subEn: "44k★ & 6.9k★ · 6 Core PRs",
+      subZh: "44k★ & 6.9k★ · 含已 Merged 主干 PR",
+      subEn: "44k★ & 6.9k★ · Merged into main",
       pos: 89,
       side: "bottom",
       inst: "gdut",
@@ -280,8 +280,8 @@ window.PORTFOLIO_DATA = {
       target: "work-openviking",
       popTitleZh: "字节跳动 OpenViking & LoopX 开源贡献",
       popTitleEn: "ByteDance OpenViking & LoopX Open-Source PRs",
-      popDescZh: "在 OpenViking（44k★）提交异步并发退避、DeepSeek 协议修复与 OTLP/Langfuse 脱敏 Trace；在 LoopX（6.9k★）提交 M0-M3 评测基准、语义记忆扩展与 DSH 等待所有权契约。",
-      popDescEn: "Contributed 6 core PRs across OpenViking (44k★) and LoopX (6.9k★): concurrency, DeepSeek protocol, OTLP redaction, M0-M3 eval, memory adapter, and TS wait ownership."
+      popDescZh: "LoopX（6.9k★）PR #12013 已正式 Merged 合入主干（0e28d0d）并跟进 v5 迁移 PR #12275，另有 M0-M3 评测基准与 DSH 等待契约；OpenViking（44k★）提交异步并发退避、DeepSeek 协议修复与脱敏 Trace。",
+      popDescEn: "LoopX (6.9k★) PR #12013 officially Merged into main (0e28d0d) + v5 follow-up PR #12275, M0-M3 eval & TS wait ownership; OpenViking (44k★) concurrency, DeepSeek protocol & OTLP redaction."
     },
     {
       date: "2027.09 – 2028.06",
@@ -443,17 +443,17 @@ window.PORTFOLIO_DATA = {
       badges: [
         { kind: "org", textZh: "字节跳动员工维护", textEn: "ByteDance Engineer Maintained" },
         { kind: "star", textZh: "★ 6.9k Stars · 658 Forks", textEn: "★ 6.9k Stars · 658 Forks" },
-        { kind: "pr", textZh: "3 项架构 PR", textEn: "3 Architecture PRs" }
+        { kind: "pr", textZh: "PR #12013 已 Merged 合入主干 · 4 项 PR", textEn: "PR #12013 Merged · 4 PRs" }
       ],
       titleZh: "loopx-project/loopx（字节跳动员工维护 · 6.9k★）：Agent Harness 控制面核心贡献",
       titleEn: "loopx-project/loopx (6.9k★): 24/7 Agent Harness Control Plane PRs",
-      summaryZh: "按仓库 RFC 与协议规范独立提交 3 项架构级 PR（Open 状态，均完成多轮 @loopx-agent P1/P2 代码审查闭环）：覆盖 M0–M3 离线评测基准与 RSI 证据链（13/13 pytest）、turn_memory_provider_v1 仅召回语义记忆扩展（9/9 pytest）及 TypeScript 版 DSH 后台任务等待所有权契约（10/10 vitest）。",
-      summaryEn: "Authored 3 architecture-level Open PRs with multi-round @loopx-agent review fixes: offline M0–M3 exploration eval harness (13/13 pytest), Phase 1 recall-only semantic memory adapter (9/9 pytest), and TypeScript DSH background-job wait ownership wired into LoopXContinuationDriver (10/10 vitest).",
-      choiceZh: "所有边界严守 fail-closed 与单测锁死：A4 评测真实编译执行干净分支回放代码、多语言 token 使用 UTF-8 字节上界、暂停期间完成仍记录终态。",
-      choiceEn: "Fail-closed boundaries backed by regression tests: A4 executes replayed candidate code, CJK token budgeting uses UTF-8 byte upper bounds, and pause-time completion settles cleanly.",
+      summaryZh: "按仓库 RFC 与协议规范独立贡献 4 项架构级 PR：其中 turn_memory_provider_v1 仅召回语义记忆扩展 PR #12013 已由核心维护者正式 Merged 合入 main 主干（0e28d0d，+1,014 行），并与 Supermemory 官方团队协作跟进提交 v5 命名空间路由迁移 PR #12275（10/10 pytest）；另含 M0–M3 离线评测基准 PR #12011（13/13 pytest）及 TypeScript 版 DSH 后台任务等待所有权契约 PR #12014（10/10 vitest）。",
+      summaryEn: "Contributed 4 architecture-level PRs: Phase 1 recall-only semantic memory adapter PR #12013 officially Merged into main (0e28d0d, +1,014 lines), plus Supermemory v5 namespace migration follow-up PR #12275 coordinated with @huangruiteng & Supermemory's team (10/10 pytest), offline M0–M3 eval harness PR #12011 (13/13 pytest), and TypeScript DSH wait ownership PR #12014 (10/10 vitest).",
+      choiceZh: "所有边界严守 fail-closed 与单测锁死：A4 评测真实编译执行干净分支回放代码、多语言 token 使用 UTF-8 字节上界、v5 命名空间路由严格抑制 isLatest=False 遗忘记忆。",
+      choiceEn: "Fail-closed boundaries backed by regression tests: A4 executes replayed candidate code, CJK token budgeting uses UTF-8 byte upper bounds, and v5 namespace search suppresses isLatest=False memories.",
       kpis: [
-        { val: "★ 6.9k", labelZh: "字节跳动员工维护 · 145 贡献者", labelEn: "24/7 Control Plane · 145 Contributors" },
-        { val: "13/13 · 10/10", labelZh: "PR #12011 pytest · #12013 9/9 · #12014 Vitest", labelEn: "PR #12011/#12013 Pytest & #12014 Vitest" }
+        { val: "Merged ✓", labelZh: "PR #12013 已合入主干 (0e28d0d) · ★ 6.9k", labelEn: "PR #12013 Merged to main · ★ 6.9k" },
+        { val: "33/33 全通", labelZh: "#12275 10/10 · #12011 13/13 · #12014 10/10", labelEn: "Pytest & Vitest Suites All Green" }
       ],
       diagramType: "agent",
       videoUrl: "assets/loopx-dsh-demo.mp4",
@@ -487,20 +487,20 @@ window.PORTFOLIO_DATA = {
         "Official Governed State-Transition Control Plane Board"
       ],
       caseStudy: {
-        oneLinerZh: "为 24/7 常驻 Agent 控制面 LoopX（6.9k Stars）贡献 M0–M3 评测基准、语义记忆扩展与 DSH 等待所有权契约 3 项架构 PR，并完成多轮代码审查修复闭环。",
-        oneLinerEn: "3 architecture Open PRs for LoopX (6.9k Stars): M0–M3 eval harness, recall-only semantic memory adapter, and DSH wait ownership contract.",
-        backgroundZh: "LoopX 是与具体运行时解耦的开源 Agent 控制面（Python / TypeScript，Apache-2.0），支持 Codex、Claude Code 与 DeepSeek Harness。围绕评测可信度、跨目标记忆隔离与长耗时后台任务空转烧配额三大问题提交 PR 并跟进多轮 Review。",
-        backgroundEn: "LoopX is a harness-agnostic 24/7 Agent control plane. Contributed 3 PRs targeting eval integrity, scope-isolated memory recall, and background-job wait ownership.",
-        challengeZh: "1）A4 交接需真实执行回放代码且缺失账单不可压低均值；2）受限宿主子进程无全局 API Key 环境变量且中文 token 不能用字符除以三低估；3）跨会话取消/失败通知不得误释放原会话等待。",
-        challengeEn: "1) A4 must execute replayed code and keep missing bills unknown; 2) Restricted subprocesses lack API key env vars and len/3 undercounts CJK tokens; 3) Cross-session failure events must not clear the owning session's wait.",
+        oneLinerZh: "为 24/7 常驻 Agent 控制面 LoopX（6.9k Stars）贡献 4 项架构 PR，其中语义记忆扩展 PR #12013 已正式 Merged 合入 main 主干（0e28d0d），并与上游 Supermemory 团队协作提交 v5 迁移 PR #12275。",
+        oneLinerEn: "4 architecture PRs for LoopX (6.9k Stars), including PR #12013 officially Merged into main (0e28d0d) and Supermemory v5 follow-up PR #12275.",
+        backgroundZh: "LoopX 是与具体运行时解耦的开源 Agent 控制面（Python / TypeScript，Apache-2.0），支持 Codex、Claude Code 与 DeepSeek Harness。围绕跨目标记忆隔离、评测可信度与长耗时后台任务空转烧配额三大问题提交 PR 并跟进多轮 Review 与上游生态协同。",
+        backgroundEn: "LoopX is a harness-agnostic 24/7 Agent control plane. Contributed 4 PRs targeting scope-isolated memory recall (Merged), v5 API migration, eval integrity, and background-job wait ownership.",
+        challengeZh: "1）受限宿主子进程无全局 API Key 环境变量、中文 token 不能用字符除以三低估，且需跟进上游 Supermemory v5 单命名空间路由升级；2）A4 交接需真实执行回放代码且缺失账单不可压低均值；3）跨会话取消/失败通知不得误释放原会话等待。",
+        challengeEn: "1) Restricted subprocesses lack API key env vars, len/3 undercounts CJK tokens, and Supermemory v3 sunsets in favor of v5 namespaces; 2) A4 must execute replayed code; 3) Cross-session failure events must not clear the owning session's wait.",
         storylineZh: [
+          "PR #12013（已 Merged 合入主干 0e28d0d，+1,014 行）& 跟进 PR #12275：严格对齐 5 字段 turn_memory_provider_v1（≤5 条 / ≤4096 字节），UTF-8 字节上界防多语言超预算，私有目录凭据与安全降级；随后与核心维护者 @huangruiteng 及 Supermemory 官方团队 @heymuskann 协作升级至 v5 POST /ns/{namespace}/search 路由与 isLatest=False 遗忘抑制，10/10 pytest 通过。",
           "PR #12011（最新 3c5cd52）：零依赖 M0–M3 评测套件，A4 真实编译执行回放代码并校验原样/空补丁对照，拒绝重复键与预算不一致，缺失账单保留未知，按 (finding_id, commit_id) 严格对齐 RSI 采纳计数，13/13 pytest 通过。",
-          "PR #12013（最新 6c46f26）：严格对齐 5 字段 turn_memory_provider_v1（≤5 条 / ≤4096 字节），UTF-8 字节上界防多语言超预算，私有目录凭据配置与安全降级，无标签与错误 JSON 失败闭环，9/9 pytest 通过。",
           "PR #12014（最新 7b29b06）：TypeScript 实现四元组等待注册表并接入 LoopXContinuationDriver 真实生命周期，settleJob 强制校验 expectedSessionId 防跨会话误释放，暂停期间完成仍记录终态，迁至 Vitest 10/10 通过。"
         ],
         storylineEn: [
+          "PR #12013 (Merged into main at 0e28d0d, +1,014 lines) & PR #12275: 5-field turn_memory_provider_v1 adapter with UTF-8 byte bound & private auth, upgraded with Supermemory's team to v5 POST /ns/{namespace}/search & isLatest=False suppression (10/10 pytest).",
           "PR #12011 (3c5cd52): Zero-dep M0–M3 harness with real A4 replay, strict duplicate/budget/RSI matching (13/13 pytest).",
-          "PR #12013 (6c46f26): 5-field turn_memory_provider_v1 adapter with UTF-8 byte bound, private auth & fail-closed response checks (9/9 pytest).",
           "PR #12014 (7b29b06): TypeScript 4-tuple wait registry wired into LoopXContinuationDriver with session-scoped settleJob and pause-time settlement (10/10 vitest)."
         ]
       }
@@ -1218,8 +1218,8 @@ window.PORTFOLIO_DATA = {
       period: "2026.10 – 至今",
       orgZh: "OpenViking (44k★) & LoopX (6.9k★)",
       orgEn: "OpenViking (44k★) & LoopX (6.9k★)",
-      roleZh: "开源贡献者 · 异步队列并发调度、思考模型协议、安全 Trace、M0-M3 评测基准、语义记忆扩展与 DSH 等待所有权契约",
-      roleEn: "Open-Source Contributor · Async Concurrency, DeepSeek Protocol, OTLP Redaction, M0-M3 Eval, Memory Adapter & DSH Wait Ownership"
+      roleZh: "开源贡献者（LoopX PR #12013 已 Merged 合入主干）· 语义记忆 v5 扩展、M0-M3 评测基准、DSH 等待契约、异步队列并发调度、思考模型协议与脱敏 Trace",
+      roleEn: "Open-Source Contributor (LoopX PR #12013 Merged into main) · Supermemory v5 Adapter, M0-M3 Eval, DSH Wait Ownership, Async Concurrency, DeepSeek Protocol & OTLP Redaction"
     },
     {
       period: "2026.06 – 2026.07",

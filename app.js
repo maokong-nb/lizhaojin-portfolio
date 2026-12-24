@@ -32,12 +32,12 @@
     const items = lang === "zh"
       ? [
           { target: "work-tnse", accent: "sci", tag: "01 · SCI 一区", title: "看 SCI 一区一作", sub: "IEEE TNSE · 显存 -84.8% / 时延 -36%" },
-          { target: "work-openviking", accent: "oss", tag: "02 · 字节开源", title: "看字节开源 PR 与演示视频", sub: "OpenViking 44k★ & LoopX 6.9k★ · 6 项 PR" },
+          { target: "work-openviking", accent: "oss", tag: "02 · 字节开源", title: "看字节开源 PR 与演示视频", sub: "44k★ & 6.9k★ · 含已 Merged 主干 PR" },
           { target: "work-edge", accent: "edge", tag: "03 · 端侧落地", title: "看端侧夜间精度恢复实录", sub: "RK3588 / Jetson · mAP 0.41 → 0.81" }
         ]
       : [
           { target: "work-tnse", accent: "sci", tag: "01 · SCI Q1", title: "IEEE TNSE First-Author Paper", sub: "VRAM −84.8% / Latency −36%" },
-          { target: "work-openviking", accent: "oss", tag: "02 · BYTEDANCE OSS", title: "ByteDance OSS PRs & Video Demos", sub: "OpenViking 44k★ & LoopX 6.9k★ · 6 PRs" },
+          { target: "work-openviking", accent: "oss", tag: "02 · BYTEDANCE OSS", title: "ByteDance OSS PRs & Video Demos", sub: "44k★ & 6.9k★ · Merged into main" },
           { target: "work-edge", accent: "edge", tag: "03 · EDGE FDE", title: "Edge Nighttime mAP Recovery", sub: "RK3588 / Jetson · mAP 0.41 → 0.81" }
         ];
     const headLabel = lang === "zh" ? "招聘方 3 秒直达 · QUICK PATHS" : "RECRUITER QUICK PATHS";
