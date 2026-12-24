@@ -884,39 +884,37 @@
 
       <div class="res-sec">
         <h4>教育背景</h4>
-        <div class="res-row"><span>香港中文大学（深圳）· 通信工程（硕士，已获录取）</span><span>2027.09 – 2028.06</span></div>
-        <div class="res-row"><span>广东工业大学 · 物联网工程（本科）</span><span>2023.09 – 2027.06</span></div>
-        <p>GPA：93.2/100（4.32/5.00，专业排名前 1%，转专业补修 9 门课仍保持前 1%）· 雅思 6.5 · 曾获国家一级短跑运动员</p>
+        <div class="res-row"><span>香港中文大学（深圳）· 理工学院 · 通信工程硕士（申请制提前录取）</span><span>2027.09 – 2028.06</span></div>
+        <div class="res-row"><span>广东工业大学 · 物联网工程本科 · 全校学业之星</span><span>2023.09 – 2027.06</span></div>
+        <p>GPA：93.2/100（4.32/5.00，专业前 1%）· 一作发表 3 篇论文（含 SCI 一区 IEEE TNSE 见刊）· 获 9 项省级以上竞赛奖 · 广工科创团队本科生负责人 · 雅思 6.5</p>
       </div>
 
       <div class="res-sec">
         <h4>实习经历</h4>
-        <div class="res-row"><span>上海极点狐网络科技有限公司 · AIoT 算法与 FDE 实习生</span><span>2026.01 – 2026.03</span></div>
+        <div class="res-row"><span>中信证券华南股份有限公司 · 量化研究与 AI Agent 实习生</span><span>2026.06 – 2026.07</span></div>
         <ul>
-          <li>负责工地安全检测模型轻量化与双平台部署：完成 .pt → ONNX → RKNN / TensorRT 转换、500 张场景校准集与 30% L1 剪枝（mAP 0.855，时延 −22%）；定位红外夜视伪 RGB 偏移至 backbone 前三层，通过 30% 红外校准 + 前三层 FP16 将夜间 mAP 从 0.41 恢复至 0.81。</li>
-          <li>设计 RTSP 多线程硬解码调度（RK3588 28ms 4 路；Jetson 8.5ms 10 路），并升级沉淀为 <strong>EdgeVision FDE Copilot</strong>：LangGraph 5 节点 <code>SqliteSaver</code> + HITL OTA 审批门、端云协同路由（节省 94.5% 本地带宽）、部署手册 RAG 与集群只读 NL2SQL（<code>5/5</code> FDE 评测 &amp; Docker/K8s/CI 全绿）。</li>
+          <li>基于 NetworkX 将 69 账户与 125 笔模拟流水聚合为 117 条有向边，实现五类洗钱结构检测与 60 天半衰期信任传播，14/14 核心账户命中、可疑/正常风险区分度达 6.06 倍。</li>
+          <li>搭建 FastAPI + SVG 穿透界面及 5 节点 LangGraph HITL 人工审批工作台，集成只读 NL2SQL 查数、Graph-RAG 法规溯源与越界拒答护栏（4/4 单测 &amp; 5/5 合规评测通过）。</li>
         </ul>
 
-        <div class="res-row"><span>中信证券华南股份有限公司（广州番禺福华路营业部）· 量化研究员</span><span>2026.06 – 2026.07</span></div>
+        <div class="res-row"><span>上海极点狐网络科技有限公司 · AI 开发工程师实习生</span><span>2026.01 – 2026.03</span></div>
         <ul>
-          <li>严守模拟数据合规边界（69 模拟账户、117 有向边），独立搭建五类洗钱结构检测与 60 天半衰期时间衰减信任传播原型，14/14 核心账户命中、可疑/正常风险区分度达 6.06×。</li>
-          <li>进一步工程化升级为 <strong>AML Graph Copilot</strong>：FastAPI + 交互式 2-Hop 图谱穿透 + LangGraph 5 节点 HITL 合规复核 + Graph-RAG 结构化问答与越界拒答护栏（<code>/api/query</code>），实现误报样本（N003）人工排除与 SAR 初稿导出（4/4 单测 &amp; 5/5 合规评测通过）。</li>
+          <li>完成工地安全检测模型从 PyTorch 经 ONNX 转 RKNN / TensorRT 双平台部署与 30% L1 剪枝（RK3588 28ms 4 路；Jetson Orin Nano 22ms 降至 8.5ms 10 路并发）；定位红外伪 RGB 偏移并通过 30% 红外校准集 + 前三层 FP16 将夜间 mAP 从 0.41 恢复至 0.81。</li>
+          <li>基于 5 节点 LangGraph 状态机与检查点持久化搭建端云协同治理台，实现 OTA 灰度审批门控、部署手册 RAG、集群只读 NL2SQL 及节省 94.5% 本地带宽的端云路由，助力签约 8 家企业客户。</li>
         </ul>
       </div>
 
       <div class="res-sec">
-        <h4>核心科研与 Agent 工程交付矩阵</h4>
-        <div class="res-row"><span>智能体互联网的可信区块传播优化 · IEEE TNSE (SCI 一区) 第一作者</span><span>2026</span></div>
+        <h4>顶刊科研与字节开源生态贡献</h4>
+        <div class="res-row"><span>面向多智能体网络的增强型 SageAttention2 量化图注意力算法 · IEEE TNSE (SCI 一区 · IF 7.9) 第一作者</span><span>2025.06 – 2026.07</span></div>
         <ul>
-          <li>提出 DAoB 动态时延指标、FESLM 四元主观逻辑信任模型（Welford O(1) 滑窗突变检测）及适配 visited-node mask 与 FP32 logits 的 GAT-ES2 量化图注意力强化学习框架。</li>
-          <li>200 节点 128 维下显存从 6936 降至 1056 MiB（−84.8%），100 kHz 低带宽下较 Gossip 时延平均降低 36%，三类攻击检测率 &gt; 95%，论文被 IEEE TNSE Vol.13 录用发表（另有 IEEE-AIEA 2026 EI 一作与 IBCEE 2025 机器人控制独作论文录用发表）。</li>
+          <li>提出 DAoB 动态时延指标、FESLM 四元主观逻辑信任模型（Welford 在线突变检测）及支持动态已访问掩码与 INT8 Q/K + FP32 累加的 GAT-ES2 强化学习框架；200 节点显存直降 84.8%（6936→1056 MiB），低带宽时延较 Gossip 降 36.0%，三类攻击检出率 &gt;95%（DOI: 10.1109/TNSE.2026.3731984）。</li>
         </ul>
 
-        <div class="res-row"><span>Agent 运行时与全栈 AI 解决方案矩阵（Harness / LangGraph / MCP / RAG）</span><span>2026</span></div>
+        <div class="res-row"><span>字节跳动 OpenViking (44.0k★) &amp; LoopX (6.9k★) 开源贡献者（含已 Merged 合入主干 PR）</span><span>2026.10 – 至今</span></div>
         <ul>
-          <li><strong>MiniClaw Harness（零框架 AIoT 运维 Agent）</strong>：手写 AgentLoop 状态机、Context Token 预算裁剪、能力声明式权限策略（ALLOW/ASK/DENY）、工作区副本沙箱 Diff 隔离与 SSE 密钥脱敏，实现端侧运维热修复闭环（7/7 WebUI 单测 &amp; 5/5 安全治理评测通过）。</li>
-          <li><strong>Campaign Studio（LangGraph 5 节点 RSI 治理）</strong>：将策略自进化重构为显式 StateGraph（SqliteSaver 断点恢复 + HITL <code>interrupt()</code> 人工审批 + <code>Command(resume=...)</code>），隐藏集通过率提升至 12/12，32 项单测全过。</li>
-          <li><strong>BayTransit Copilot &amp; Milvus RAG 私有知识库</strong>：FastAPI + MCP 3-Tool + OpenStreetMap + Pareto 散点与蒙特卡洛抗扰动仿真（31 项单测通过）；Milvus Lite + bge-small-zh-v1.5 私有知识库 30 题评测 100% 检索与答案命中、2/2 越界拒答（平均延迟 2.79s）。</li>
+          <li><strong>loopx-project/loopx (6.9k★)</strong>：语义记忆扩展 <code>PR #12013</code> 已正式 <strong>Merged 合入主干</strong>（+1,014 行），并协同上游团队跟进 Supermemory v5 命名空间路由迁移 <code>PR #12275</code>（10/10 pytest）；另提交 M0–M3 离线评测套件 <code>PR #12011</code>（14/14 pytest）与 TypeScript 版 DSH 后台任务等待所有权契约 <code>PR #12014</code>（12/12 vitest）。</li>
+          <li><strong>volcengine/OpenViking (44.0k★)</strong>：提交 11 路异步队列跨线程唤醒与指数退避 <code>PR #9676</code>（空载轮询降 10 倍，5/5 单测）、DeepSeek 思考模式多轮工具调用协议修复 <code>PR #9660</code>（15/15 单测）及 OTLP/Langfuse 零正文脱敏 Trace <code>PR #9690</code>（3/3 单测 + ruff 零告警）。</li>
         </ul>
       </div>
 

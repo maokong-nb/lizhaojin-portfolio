@@ -457,7 +457,7 @@ window.PORTFOLIO_DATA = {
       choiceEn: "Fail-closed boundaries backed by regression tests: A4 executes replayed candidate code, CJK token budgeting uses UTF-8 byte upper bounds, and v5 namespace search suppresses isLatest=False memories.",
       kpis: [
         { val: "Merged ✓", labelZh: "PR #12013 已合入主干 (0e28d0d) · ★ 6.9k", labelEn: "PR #12013 Merged to main · ★ 6.9k" },
-        { val: "33/33 全通", labelZh: "#12275 10/10 · #12011 13/13 · #12014 10/10", labelEn: "Pytest & Vitest Suites All Green" }
+        { val: "36/36 全通", labelZh: "#12275 10/10 · #12011 14/14 · #12014 12/12", labelEn: "Pytest & Vitest Suites All Green" }
       ],
       diagramType: "agent",
       videoUrl: "assets/loopx-dsh-demo.mp4",
@@ -499,8 +499,8 @@ window.PORTFOLIO_DATA = {
         challengeEn: "1) Restricted subprocesses lack API key env vars, len/3 undercounts CJK tokens, and Supermemory v3 sunsets in favor of v5 namespaces; 2) A4 must execute replayed code; 3) Cross-session failure events must not clear the owning session's wait.",
         storylineZh: [
           "PR #12013（已 Merged 合入主干 0e28d0d，+1,014 行）& 跟进 PR #12275：严格对齐 5 字段 turn_memory_provider_v1（≤5 条 / ≤4096 字节），UTF-8 字节上界防多语言超预算，私有目录凭据与安全降级；随后与核心维护者 @huangruiteng 及 Supermemory 官方团队 @heymuskann 协作升级至 v5 POST /ns/{namespace}/search 路由与 isLatest=False 遗忘抑制，10/10 pytest 通过。",
-          "PR #12011（最新 3c5cd52）：零依赖 M0–M3 评测套件，A4 真实编译执行回放代码并校验原样/空补丁对照，拒绝重复键与预算不一致，缺失账单保留未知，按 (finding_id, commit_id) 严格对齐 RSI 采纳计数，13/13 pytest 通过。",
-          "PR #12014（最新 7b29b06）：TypeScript 实现四元组等待注册表并接入 LoopXContinuationDriver 真实生命周期，settleJob 强制校验 expectedSessionId 防跨会话误释放，暂停期间完成仍记录终态，迁至 Vitest 10/10 通过。"
+          "PR #12011（最新 0581f6a）：零依赖 M0–M3 评测套件，A4 真实编译执行回放代码并校验原样/空补丁对照，拒绝脏工作区 ID 复用防补丁泄漏，按 (finding_id, commit_id) 对齐 RSI 采纳计数，14/14 pytest 通过。",
+          "PR #12014（最新 dcdff26）：TypeScript 实现四元组等待注册表并带单调 generation 代际校验接入 LoopXContinuationDriver，防同会话复用 jobId 时旧通知误唤醒，Linux/Windows 双端打包与 Vitest 12/12 通过。"
         ],
         storylineEn: [
           "PR #12013 (Merged into main at 0e28d0d, +1,014 lines) & PR #12275: 5-field turn_memory_provider_v1 adapter with UTF-8 byte bound & private auth, upgraded with Supermemory's team to v5 POST /ns/{namespace}/search & isLatest=False suppression (10/10 pytest).",
@@ -660,7 +660,7 @@ window.PORTFOLIO_DATA = {
     }
   ],
 
-  researchAtlas: [,
+  researchAtlas: [
     {
       id: "atlas-intermodal",
       num: "01",
@@ -872,7 +872,7 @@ window.PORTFOLIO_DATA = {
     }
   ],
 
-  investigativeSteps: [,
+  investigativeSteps: [
     {
       id: "step1",
       labelZh: "假设 01 · 增加夜间样本占比",
@@ -1032,7 +1032,7 @@ window.PORTFOLIO_DATA = {
       titleZh: "广工 GPA 93.2/100 (4.32/5.00) · 港中深/中大硕士录取",
       titleEn: "GDUT GPA 93.2/100 (Top 1%) · CUHK-SZ & SYSU M.S. Offers",
       detailZh: "GPA 93.2/100，专业前 1%，获香港中文大学（深圳）通信工程硕士申请制提前录取（2027.09 入学）。",
-      detailEn: "Maintained Top 1% rank despite 9 make-up courses after major transfer; admitted to CUHK-Shenzhen & Sun Yat-sen Univ. (chose CUHK-SZ).",
+      detailEn: "GPA 93.2/100 (Top 1% in IoT Engineering); admitted early to CUHK-Shenzhen M.S. in Communication Engineering (Sept 2027).",
       hasGallery: true,
       galleryImages: [
         "assets/cuhksz-admission.jpg",
@@ -1052,7 +1052,7 @@ window.PORTFOLIO_DATA = {
       titleZh: "广东工业大学第十二届「星耀工大·筑梦成长」学业之星",
       titleEn: "GDUT 12th 'Academic Star' (Top Undergraduate Honor)",
       detailZh: "全校级学业标兵评选荣誉，凭借专业前 1%（GPA 4.32/5.00）及 SCI 一区一作（IF=7.9）等成果入选。",
-      detailEn: "Awarded GDUT Academic Star for maintaining Top 1% rank (GPA 4.32/5.00) after 9 make-up courses and 1st-author SCI Q1 paper (IF=7.9).",
+      detailEn: "Awarded GDUT Academic Star for Top 1% rank (GPA 4.32/5.00) and 1st-author SCI Q1 paper in IEEE TNSE (IF=7.9).",
       hasGallery: true,
       galleryImages: [
         "assets/gdut-study-star-1.jpg",
