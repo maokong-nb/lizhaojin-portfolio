@@ -781,8 +781,8 @@
         : "ENTJ · GDUT B.Eng. '27 → CUHK-Shenzhen M.S. '28";
     document.getElementById("about-bio-text").textContent =
       lang === "zh"
-        ? "本科就读于广东工业大学物联网工程专业（GPA 93.2/100，专业前 1%，转专业补修 9 门课程仍稳居前 1%），已获香港中文大学（深圳）通信工程硕士录取（2027.09 入学）。兼具曾获国家一级短跑运动员时期锻造的目标拆解与执行力、MeteXlab 团队负责人（16 人）统筹经验，以及一线 AIoT 边缘部署与券商图风控原型实战；近期聚焦 AI 应用开发、Agent 系统工程与 FDE（前线部署工程师）方向。"
-        : "Undergraduate in IoT Engineering at GDUT (GPA 93.2/100, Top 1% even after completing 9 make-up courses upon major transfer) and incoming M.S. student at CUHK-Shenzhen (Sept 2027). Combining execution discipline honed as a former National 1st-Class Sprinter, MeteXlab 16-member team leadership, edge AIoT deployment, and financial graph prototyping toward AI Application & Forward Deployed Engineering roles.";
+        ? "本科就读于广东工业大学物联网工程专业（GPA 93.2/100，绩点专业前 1%，获全校学业之星），已获香港中文大学（深圳）通信工程硕士录取（2027.09 入学）。兼具曾获国家一级短跑运动员时期锻造的目标拆解与执行力、广东工业大学科创团队本科生负责人（16 人）统筹经验，以及一线 AIoT 边缘部署与券商图风控 AI Agent 实习实战；聚焦 AI 应用开发、Agent 系统工程与 FDE（前线部署工程师）方向。"
+        : "Undergraduate in IoT Engineering at GDUT (GPA 93.2/100, GPA Top 1%, University Academic Star) and incoming M.S. student at CUHK-Shenzhen (Sept 2027). Combining execution discipline honed as a former National 1st-Class Sprinter, GDUT 16-member innovation team leadership, edge AIoT deployment, and financial graph AI Agent prototyping toward AI Application & Forward Deployed Engineering roles.";
 
     document.getElementById("skills-matrix").innerHTML = D.skills
       .map(
@@ -877,7 +877,7 @@
           <p>目标岗位：AI 解决方案工程师 / 前线部署工程师 (FDE) / AI Agent 开发工程师</p>
         </div>
         <div style="text-align:right;font-family:var(--mono);font-size:11.5px;">
-          <div>GPA: 93.2/100 (前 1%)</div>
+          <div>GPA: 93.2/100 (绩点前 1%)</div>
           <div>IEEE TNSE 一作 (SCI Q1)</div>
         </div>
       </div>
@@ -886,7 +886,7 @@
         <h4>教育背景</h4>
         <div class="res-row"><span>香港中文大学（深圳）· 理工学院 · 通信工程硕士（申请制提前录取）</span><span>2027.09 – 2028.06</span></div>
         <div class="res-row"><span>广东工业大学 · 物联网工程本科 · 全校学业之星</span><span>2023.09 – 2027.06</span></div>
-        <p>GPA：93.2/100（4.32/5.00，专业前 1%）· 一作发表 3 篇论文（含 SCI 一区 IEEE TNSE 见刊）· 获 9 项省级以上竞赛奖 · 广工科创团队本科生负责人 · 雅思 6.5</p>
+        <p>GPA：93.2/100（4.32/5.00，绩点专业前 1%）· 一作发表 3 篇论文（含 SCI 一区 IEEE TNSE 见刊）· 获 9 项省级以上竞赛奖 · 广工科创团队本科生负责人 · 雅思 6.5</p>
       </div>
 
       <div class="res-sec">

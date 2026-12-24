@@ -448,8 +448,8 @@
         tab: "profile",
         iconSrc: "assets/m-icon-cuhksz.webp",
         title: zh() ? "双校教育与技术栈" : "Education & Tech Stack",
-        subline: zh() ? "香港中文大学（深圳）· 广东工业大学" : "CUHK-Shenzhen · GDUT Top 1%",
-        pill: zh() ? "前 1%" : "Top 1%",
+        subline: zh() ? "香港中文大学（深圳）· 广东工业大学" : "CUHK-Shenzhen · GDUT GPA Top 1%",
+        pill: zh() ? "绩点前 1%" : "GPA Top 1%",
         pillClass: ""
       }
     ];
@@ -481,7 +481,7 @@
                 <img src="assets/cuhksz-emblem-clean.webp" alt="香港中文大学（深圳）" class="m-crest-icon" />
               </div>
               <p class="m-school-primary">${zh() ? "香港中文大学（深圳）2028届通信工程硕士" : "M.S. '28 @ CUHK-Shenzhen (Comm. Eng.)"}</p>
-              <p class="m-school-secondary">${zh() ? "广东工业大学物联网本科 · 前 1%（学业之星）" : "B.Eng. @ GDUT · GPA 93.2 (Top 1% Star)"}</p>
+              <p class="m-school-secondary">${zh() ? "广东工业大学物联网 · 绩点前 1%（学业之星）" : "B.Eng. @ GDUT · GPA 93.2 (Top 1% Star)"}</p>
               <div class="m-cred-row">
                 <span class="m-cred-chip is-sci">${zh() ? "SCI 一区一作 · IF 7.9" : "SCI Q1 1st · IF 7.9"}</span>
                 <span class="m-cred-chip is-blue">${zh() ? "字节开源已合入主干" : "ByteDance Merged"}</span>
@@ -660,7 +660,7 @@
         <button type="button" class="m-group-row" data-m-open-item="h-studystar">
           <div class="m-row-left">
             <div class="m-row-title">${zh() ? "广东工业大学 · 物联网工程本科" : "GDUT · B.Eng. in IoT Engineering"}</div>
-            <div class="m-row-desc">${zh() ? "GPA 93.2/100（4.32/5.00）· 专业前 1% · 全校学业之星" : "GPA 93.2/100 · Top 1% · University Academic Star"}</div>
+            <div class="m-row-desc">${zh() ? "GPA 93.2/100（4.32/5.00）· 绩点专业前 1% · 全校学业之星" : "GPA 93.2/100 (GPA Top 1%) · University Academic Star"}</div>
           </div>
           <div class="m-row-right"><span>${zh() ? "成绩单" : "Proof"}</span>${UI_ICONS.chevron}</div>
         </button>
@@ -741,7 +741,7 @@
         <button type="button" class="m-group-row" data-m-open-item="h-studystar">
           <div class="m-row-left">
             <div class="m-row-title">${zh() ? "广东工业大学 · 物联网工程本科" : "GDUT · B.Eng. in IoT Engineering"}</div>
-            <div class="m-row-desc">${zh() ? "2023.09 – 2027.06 · GPA 93.2/100（专业前 1% · 全校学业之星）" : "2023.09 – 2027.06 · GPA 93.2/100 (Top 1% · Academic Star)"}</div>
+            <div class="m-row-desc">${zh() ? "2023.09 – 2027.06 · GPA 93.2/100（绩点专业前 1% · 全校学业之星）" : "2023.09 – 2027.06 · GPA 93.2/100 (GPA Top 1% · Academic Star)"}</div>
           </div>
           <div class="m-row-right">${UI_ICONS.chevron}</div>
         </button>
