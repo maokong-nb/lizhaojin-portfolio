@@ -314,15 +314,15 @@ button { font-family: inherit; cursor: pointer; }
 }
 .hero-meta-bar a:hover { color: var(--cuhk); text-decoration: underline; }
 
-/* Clean Editorial Portrait */
+/* Clean Unified Identity & Portrait Card */
 .hero-portrait-wrap {
   justify-self: end;
   width: 100%;
-  max-width: 192px;
+  max-width: 214px;
   background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 10px;
+  border: 1px solid rgba(116, 36, 115, 0.22);
+  border-radius: 13px;
+  padding: 11px;
   box-shadow: var(--shadow);
 }
 .hero-portrait-img {
@@ -330,31 +330,46 @@ button { font-family: inherit; cursor: pointer; }
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: top center;
-  border-radius: 8px;
+  border-radius: 9px;
   border: 1px solid var(--line);
 }
 .hero-portrait-meta {
-  padding: 8px 2px 2px;
+  padding: 9px 2px 2px;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
 }
-.hero-portrait-meta strong { font-size: 13px; color: var(--fg); }
-.hero-portrait-meta span { font-size: 10.5px; font-family: var(--mono); color: var(--mut); line-height: 1.38; }
+.hero-portrait-meta strong { font-size: 13.5px; color: var(--fg); letter-spacing: -0.01em; }
+.hero-portrait-meta .portrait-line-primary {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--cuhk);
+  line-height: 1.4;
+}
+.hero-portrait-meta .portrait-line-secondary {
+  font-size: 11px;
+  color: var(--mut);
+  line-height: 1.38;
+}
 @media (max-width: 900px) {
+  .hero-grid {
+    gap: 16px;
+  }
   .hero-portrait-wrap {
+    order: -1;
     justify-self: stretch;
     max-width: 100%;
     display: flex;
     flex-direction: row;
     align-items: center;
     gap: 12px;
-    padding: 10px 12px;
-    border-radius: 11px;
+    padding: 10px 13px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(116, 36, 115, 0.045), var(--card) 60%);
   }
   .hero-portrait-img {
-    width: 54px;
-    height: 54px;
+    width: 56px;
+    height: 56px;
     aspect-ratio: 1 / 1;
     border-radius: 50%;
     flex-shrink: 0;
@@ -363,7 +378,11 @@ button { font-family: inherit; cursor: pointer; }
     padding: 0;
     flex: 1;
     min-width: 0;
+    gap: 2px;
   }
+  .hero-portrait-meta strong { font-size: 14px; }
+  .hero-portrait-meta .portrait-line-primary { font-size: 12px; }
+  .hero-portrait-meta .portrait-line-secondary { font-size: 11.5px; }
 }
 .washi-tape {
   position: absolute;
