@@ -545,7 +545,7 @@
         iconSrc: A("assets/m-icon-intern-citic.webp"),
         title: zh() ? "两段 AI Agent 实习" : "AI Agent Internships",
         subline: zh() ? "中信证券Agent研发与上海极点狐AI开发" : "CITIC Securities Agent · Jidianhu AI Dev",
-        pill: zh() ? "2 段实战" : "2 Roles",
+        pill: zh() ? "2 段实习" : "2 Interns",
         pillClass: ""
       },
       {
@@ -659,7 +659,7 @@
         <!-- Inset-Grouped Directory Card with Explicit Click Guidance & Authentic Icons -->
         <div class="m-dir-card-wrap">
           <div class="m-sec-bar" style="margin-left:2px;margin-right:2px;">
-            <span class="m-sec-title"><i class="m-sec-dot"></i>${zh() ? "分板块深度细看" : "Deep-Dive Modules"}</span>
+            <span class="m-sec-title"><i class="m-sec-dot"></i>${zh() ? "项目与经历" : "Projects & Experience"}</span>
             <span class="m-sec-hint">${zh() ? "点击任一栏进入详情 ›" : "Tap any row for details ›"}</span>
           </div>
           <div class="m-dir-list" role="navigation" aria-label="Portfolio directory">
@@ -689,13 +689,13 @@
           ${UI_ICONS.doc}
           <span>${zh() ? "一页简历" : "Résumé"}</span>
         </button>
-        <button type="button" class="m-dock-btn" data-m-act="toggle-theme">
-          ${UI_ICONS.moon}
-          <span>${isDark ? (zh() ? "日间" : "Light") : (zh() ? "夜间" : "Dark")}</span>
-        </button>
         <button type="button" class="m-dock-btn" data-m-act="open-contact">
           ${UI_ICONS.contact}
           <span>${zh() ? "联系我" : "Contact"}</span>
+        </button>
+        <button type="button" class="m-dock-btn" data-m-act="toggle-theme">
+          ${UI_ICONS.moon}
+          <span>${isDark ? (zh() ? "日间" : "Light") : (zh() ? "夜间" : "Dark")}</span>
         </button>
       </div>
     `;

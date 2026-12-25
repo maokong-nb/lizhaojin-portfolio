@@ -11,7 +11,7 @@
      any single CDN media request ever fails.
    ========================================================================== */
 (function () {
-  var BUILD_VER = "20261225d";
+  var BUILD_VER = "20261225e";
   window.__BUILD_VER = BUILD_VER;
 
   var CDN_ORIGIN = "https://lizhaojin.site";
