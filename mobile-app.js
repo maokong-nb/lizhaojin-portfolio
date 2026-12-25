@@ -25,6 +25,9 @@
   let detailSeg = "highlights";
   let activeMediaIdx = 0;
   let activeDiagStep = 3;
+  let carouselIdx = 0;
+  let carouselTimer = null;
+  let carouselPausedUntil = 0;
 
   const UI_ICONS = {
     chevron: '<svg class="m-chevron" viewBox="0 0 20 20" fill="none"><path d="M7.5 4.5L13 10L7.5 15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -144,8 +147,8 @@
         id: "work-aml",
         cat: "intern",
         featured: true,
-        kicker: zh() ? "中信证券华南 · 量化研究与 AI Agent 实习" : "CITIC Securities South China · AI Agent Intern",
-        title: zh() ? "中信证券华南：可疑交易图风控与 LangGraph 合规审批台" : "CITIC Sec: AML Directed Graph & LangGraph HITL Workbench",
+        kicker: zh() ? "中信证券 · 量化研究与 AI Agent 实习" : "CITIC Securities · AI Agent Intern",
+        title: zh() ? "中信证券：可疑交易图风控与 LangGraph 合规审批台" : "CITIC Securities: AML Directed Graph & LangGraph HITL Workbench",
         sub: zh() ? "69账户117有向边五类结构命中 14/14 · 6.06× 风险区分度 · Graph-RAG + 只读 NL2SQL" : "14/14 core targets hit, 6.06x risk separation, 5-node LangGraph HITL + Graph-RAG",
         metaLeft: "2026.06 – 2026.07",
         metaClass: "m-meta-highlight",
@@ -403,7 +406,123 @@
   // ========================================================================
   // Render Level 1: Full-Screen Lush Home Drawer
   // ========================================================================
+  function setupHomeCarousel() {
+    if (carouselTimer) {
+      clearInterval(carouselTimer);
+      carouselTimer = null;
+    }
+    const track = root.querySelector("#m-carousel-track");
+    if (!track) return;
+    const cards = Array.from(track.querySelectorAll(".m-carousel-card"));
+    const dots = Array.from(root.querySelectorAll(".m-carousel-dot"));
+    if (!cards.length) return;
+
+    function syncDots(idx) {
+      carouselIdx = idx;
+      dots.forEach((d, i) => d.classList.toggle("is-active", i === idx));
+    }
+
+    function scrollToSlide(idx) {
+      const target = cards[idx];
+      if (!target) return;
+      const left = Math.max(0, target.offsetLeft - 13);
+      track.scrollTo({ left, behavior: "smooth" });
+      syncDots(idx);
+    }
+
+    let scrollTick = false;
+    track.addEventListener("scroll", () => {
+      if (scrollTick) return;
+      scrollTick = true;
+      requestAnimationFrame(() => {
+        scrollTick = false;
+        const sl = track.scrollLeft + 30;
+        let best = 0;
+        let bestDist = Infinity;
+        cards.forEach((c, i) => {
+          const dist = Math.abs((c.offsetLeft - 13) - (sl - 30));
+          if (dist < bestDist) {
+            bestDist = dist;
+            best = i;
+          }
+        });
+        syncDots(best);
+      });
+    }, { passive: true });
+
+    const pauseAuto = () => {
+      carouselPausedUntil = Date.now() + 6500;
+    };
+    track.addEventListener("touchstart", pauseAuto, { passive: true });
+    track.addEventListener("pointerdown", pauseAuto, { passive: true });
+
+    carouselTimer = setInterval(() => {
+      if (depth !== 0) return;
+      if (Date.now() < carouselPausedUntil) return;
+      const next = (carouselIdx + 1) % cards.length;
+      scrollToSlide(next);
+    }, 3300);
+  }
+
   function renderHomeScreen() {
+    const slides = [
+      {
+        itemId: "work-tnse",
+        fromTab: "research",
+        cover: A("assets/tnse-fig-arch.jpg"),
+        badge: zh() ? "SCI 一区 · IF 7.9" : "SCI Q1 · IF 7.9",
+        badgeCls: "is-sci",
+        title: zh() ? "IEEE TNSE 第一作者见刊" : "IEEE TNSE 1st Author",
+        sub: zh() ? "200节点显存 -84.8% · 时延 -36%" : "VRAM -84.8% · Latency -36%",
+        cta: zh() ? "点击看论文 ›" : "Read Paper ›",
+        ctaCls: "is-sci"
+      },
+      {
+        itemId: "work-loopx",
+        fromTab: "oss",
+        cover: A("assets/loopx-workbench.webp"),
+        badge: zh() ? "▶ 视频 · Merged" : "▶ Video · Merged",
+        badgeCls: "is-oss",
+        title: zh() ? "字节开源 LoopX 主干合入" : "ByteDance LoopX Merged",
+        sub: zh() ? "6.9k★ · 4 项架构 PR · 36/36 全通" : "6.9k★ · 4 Control-Plane PRs",
+        cta: zh() ? "▶ 看实机视频 ›" : "▶ Watch Demo ›",
+        ctaCls: ""
+      },
+      {
+        itemId: "work-openviking",
+        fromTab: "oss",
+        cover: A("assets/openviking-studio.png"),
+        badge: zh() ? "▶ 视频 · 44k★" : "▶ Video · 44k★",
+        badgeCls: "is-oss",
+        title: zh() ? "字节跳动 OpenViking 贡献" : "ByteDance OpenViking 44k★",
+        sub: zh() ? "11路队列轮询降10倍 · 思考工具链" : "10x Idle Polling Drop · 3 PRs",
+        cta: zh() ? "▶ 看演示视频 ›" : "▶ Watch Demo ›",
+        ctaCls: ""
+      },
+      {
+        itemId: "work-aml",
+        fromTab: "intern",
+        cover: A("assets/aml-copilot-main.png"),
+        badge: zh() ? "中信证券 · Agent" : "CITIC Securities",
+        badgeCls: "is-dark",
+        title: zh() ? "中信证券 AI Agent 实习" : "CITIC Securities AI Agent",
+        sub: zh() ? "有向图 14/14 命中 · LangGraph 审批台" : "Graph AML 14/14 · LangGraph HITL",
+        cta: zh() ? "点击看架构 ›" : "View Details ›",
+        ctaCls: ""
+      },
+      {
+        itemId: "work-edge",
+        fromTab: "intern",
+        cover: A("assets/edge-fde-main.png"),
+        badge: zh() ? "助签 8 家客户" : "8 Client Contracts",
+        badgeCls: "is-dark",
+        title: zh() ? "RK3588/Jetson 端云治理" : "RK3588/Jetson Edge Agent",
+        sub: zh() ? "夜间 INT8 mAP 0.41→0.81 · 4步排障" : "Night INT8 mAP 0.41→0.81",
+        cta: zh() ? "点击看排障 ›" : "View Trace ›",
+        ctaCls: ""
+      }
+    ];
+
     const dirRows = [
       {
         tab: "oss",
@@ -415,7 +534,7 @@
       },
       {
         tab: "research",
-        iconSrc: A("assets/m-icon-sci.webp"),
+        iconSrc: A("assets/m-icon-sci-ieee.webp"),
         title: zh() ? "SCI 一区顶刊与大创" : "SCI Q1 Paper & Grant",
         subline: zh() ? "IEEE TNSE 一作见刊 · 国家级大创" : "IEEE TNSE 1st Author · Nat'l Grant",
         pill: "IF = 7.9",
@@ -423,15 +542,15 @@
       },
       {
         tab: "intern",
-        iconSrc: A("assets/m-icon-intern.webp"),
+        iconSrc: A("assets/m-icon-intern-citic.webp"),
         title: zh() ? "两段 AI Agent 实习" : "AI Agent Internships",
-        subline: zh() ? "中信证券华南 · 上海极点狐" : "CITIC Securities · Jidianhu Tech",
+        subline: zh() ? "中信证券 · 量化图风控与 Agent 研发" : "CITIC Securities · Graph AML & Agent",
         pill: zh() ? "2 段实战" : "2 Roles",
         pillClass: ""
       },
       {
         tab: "system",
-        iconSrc: A("assets/m-icon-agent.webp"),
+        iconSrc: A("assets/m-icon-agent-core.webp"),
         title: zh() ? "自研 Agent 系统矩阵" : "Agent Harness & RAG",
         subline: zh() ? "MiniClaw · LangGraph · 知识库" : "MiniClaw · LangGraph · Milvus",
         pill: zh() ? "4 套系统" : "4 Systems",
@@ -439,7 +558,7 @@
       },
       {
         tab: "honors",
-        iconSrc: A("assets/m-icon-honor.webp"),
+        iconSrc: A("assets/m-icon-honor-cert.webp"),
         title: zh() ? "荣誉与证书原件" : "Awards & Certificates",
         subline: zh() ? "硕士录取书 · 成绩单 · 9项省国奖" : "Admission Offer · 9+ Awards",
         pill: zh() ? "原件可查" : "Verified",
@@ -458,6 +577,7 @@
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
     const el = root.querySelector("#m-home-screen");
     if (!el) return;
+    carouselIdx = 0;
 
     el.innerHTML = `
       <div class="m-home-scroll">
@@ -484,8 +604,8 @@
               <p class="m-school-primary">${zh() ? "香港中文大学（深圳）2028届通信工程硕士" : "M.S. '28 @ CUHK-Shenzhen (Comm. Eng.)"}</p>
               <p class="m-school-secondary">${zh() ? "广东工业大学物联网 · 绩点前 1%（学业之星）" : "B.Eng. @ GDUT · GPA 93.2 (Top 1% Star)"}</p>
               <div class="m-cred-row">
-                <span class="m-cred-chip is-sci">${zh() ? "SCI 一区一作 · IF 7.9" : "SCI Q1 1st · IF 7.9"}</span>
-                <span class="m-cred-chip is-blue">${zh() ? "字节开源已合入主干" : "ByteDance Merged"}</span>
+                <button type="button" class="m-cred-chip is-sci" data-m-open-item="work-tnse" data-m-from-tab="research">${zh() ? "SCI 一区一作 · IF 7.9 ›" : "SCI Q1 1st · IF 7.9 ›"}</button>
+                <button type="button" class="m-cred-chip is-blue" data-m-open-item="work-loopx" data-m-from-tab="oss">${zh() ? "字节开源已合入主干 ›" : "ByteDance Merged ›"}</button>
               </div>
             </div>
           </div>
@@ -505,29 +625,43 @@
           </div>
         </div>
 
-        <!-- 2 Representative Visual Bento Cards (Direct Jump to SCI Q1 & ByteDance OSS Video) -->
-        <div class="m-bento-row">
-          <button type="button" class="m-bento-card" data-m-open-item="work-tnse" data-m-from-tab="research">
-            <div class="m-bento-cover">
-              <img src="${A("assets/tnse-fig-arch.jpg")}" alt="IEEE TNSE SCI Q1" />
-              <span class="m-bento-badge is-sci">${zh() ? "SCI 一区 · IF 7.9" : "SCI Q1 · IF 7.9"}</span>
+        <!-- Horizontal Swipeable & Auto-Rotating Core Achievements Carousel -->
+        <div class="m-carousel-wrap">
+          <div class="m-sec-bar">
+            <span class="m-sec-title"><i class="m-sec-dot"></i>${zh() ? "代表成果轮播" : "Featured Highlights"}</span>
+            <div class="m-sec-right">
+              <span class="m-sec-hint">${zh() ? "⇄ 左右滑动 · 点击细看" : "⇄ Swipe · Tap to View"}</span>
+              <div class="m-carousel-dots" role="tablist">
+                ${slides.map((_, i) => `<button type="button" class="m-carousel-dot ${i === 0 ? "is-active" : ""}" data-m-slide-idx="${i}" aria-label="Slide ${i + 1}"></button>`).join("")}
+              </div>
             </div>
-            <div class="m-bento-title">${zh() ? "IEEE TNSE 一作见刊" : "IEEE TNSE 1st Author"}</div>
-            <div class="m-bento-sub">${zh() ? "显存 -84.8% · 时延 -36%" : "VRAM -84.8% · Lat -36%"}</div>
-          </button>
+          </div>
 
-          <button type="button" class="m-bento-card" data-m-open-item="work-loopx" data-m-from-tab="oss">
-            <div class="m-bento-cover">
-              <img src="${A("assets/loopx-workbench.webp")}" alt="ByteDance Open Source" />
-              <span class="m-bento-badge is-oss">${zh() ? "▶ 视频 · Merged" : "▶ Video · Merged"}</span>
-            </div>
-            <div class="m-bento-title">${zh() ? "字节开源 50.9k★" : "ByteDance 50.9k★"}</div>
-            <div class="m-bento-sub">${zh() ? "OpenViking & LoopX 主干" : "OpenViking & LoopX PRs"}</div>
-          </button>
+          <div class="m-carousel-track" id="m-carousel-track">
+            ${slides.map((s) => `
+              <button type="button" class="m-carousel-card" data-m-open-item="${s.itemId}" data-m-from-tab="${s.fromTab}">
+                <div class="m-bento-cover">
+                  <img src="${s.cover}" alt="${esc(s.title)}" />
+                  <span class="m-bento-badge ${s.badgeCls}">${esc(s.badge)}</span>
+                </div>
+                <div class="m-carousel-foot">
+                  <div class="m-carousel-texts">
+                    <div class="m-bento-title">${esc(s.title)}</div>
+                    <div class="m-bento-sub">${esc(s.sub)}</div>
+                  </div>
+                  <span class="m-card-cta ${s.ctaCls}">${esc(s.cta)}</span>
+                </div>
+              </button>
+            `).join("")}
+          </div>
         </div>
 
-        <!-- Inset-Grouped Directory Card with Authentic Brand & Tactile App Icons -->
+        <!-- Inset-Grouped Directory Card with Explicit Click Guidance & Authentic Icons -->
         <div class="m-dir-card-wrap">
+          <div class="m-sec-bar" style="margin-left:2px;margin-right:2px;">
+            <span class="m-sec-title"><i class="m-sec-dot"></i>${zh() ? "分板块深度细看" : "Deep-Dive Modules"}</span>
+            <span class="m-sec-hint">${zh() ? "点击任一栏进入详情 ›" : "Tap any row for details ›"}</span>
+          </div>
           <div class="m-dir-list" role="navigation" aria-label="Portfolio directory">
             ${dirRows.map((r) => `
               <button type="button" class="m-dir-cell" data-m-push-tab="${r.tab}">
@@ -538,7 +672,7 @@
                 </span>
                 <span class="m-dir-right">
                   <span class="m-dir-pill ${r.pillClass}">${esc(r.pill)}</span>
-                  ${UI_ICONS.chevron}
+                  <span class="m-dir-enter">${zh() ? "细看" : "Open"}${UI_ICONS.chevron}</span>
                 </span>
               </button>
             `).join("")}
@@ -565,6 +699,7 @@
         </button>
       </div>
     `;
+    setupHomeCarousel();
   }
 
   // ========================================================================
@@ -598,6 +733,7 @@
                   <span class="${it.metaClass || ""}">${esc(it.metaLeft)}</span>
                   <span>·</span>
                   <span>${esc(it.metaRight)}</span>
+                  <span style="margin-left:auto;color:var(--m-blue);font-weight:600;">${zh() ? "点击细看 ›" : "Details ›"}</span>
                 </div>
               </div>
               <div class="m-item-aside">
@@ -802,10 +938,11 @@
     if (!r) return list;
 
     if (r.videoUrl) {
-      const isMp4 = /\.mp4$/i.test(r.videoUrl);
+      const isMp4 = /\.mp4(?:\?.*)?$/i.test(r.videoUrl);
       list.push({
         kind: isMp4 ? "video" : "image",
         src: r.videoUrl,
+        poster: r.videoPoster || item.thumb || "",
         chip: zh() ? (r.secondaryVideoUrl ? "▶ 演示 1" : "▶ 实机演示") : (r.secondaryVideoUrl ? "▶ Demo 1" : "▶ Demo"),
         caption: zh() ? (r.videoLabelZh || "官方工作区实机演示") : (r.videoLabelEn || "Official Demo")
       });
@@ -814,6 +951,7 @@
       list.push({
         kind: "video",
         src: r.secondaryVideoUrl,
+        poster: r.secondaryVideoPoster || item.thumb || "",
         chip: zh() ? "▶ 演示 2" : "▶ Demo 2",
         caption: zh() ? (r.secondaryVideoLabelZh || "控制台状态迁移演示") : (r.secondaryVideoLabelEn || "Dashboard Walkthrough")
       });
@@ -869,7 +1007,13 @@
           ` : ""}
           <div class="m-media-stage">
             ${curMedia.kind === "video"
-              ? `<video src="${curMedia.src}" controls playsinline preload="metadata"></video>`
+              ? `
+                <video id="m-active-video" src="${curMedia.src}" ${curMedia.poster ? `poster="${curMedia.poster}"` : ""} controls playsinline webkit-playsinline x5-playsinline preload="metadata"></video>
+                <button type="button" class="m-video-play-overlay" data-m-play-video="1">
+                  <span class="m-play-circle">${UI_ICONS.play}</span>
+                  <span class="m-play-label">${zh() ? "点击播放实机演示视频" : "Tap to Play Demo Video"}</span>
+                </button>
+              `
               : `<img src="${curMedia.src}" alt="${esc(curMedia.caption)}" data-m-zoom="1" />`
             }
           </div>
@@ -1024,6 +1168,16 @@
         ${detailContentHtml}
       </div>
     `;
+
+    const activeVid = el.querySelector("#m-active-video");
+    const playOverlay = el.querySelector(".m-video-play-overlay");
+    if (activeVid && playOverlay) {
+      const hideOverlay = () => playOverlay.classList.add("is-hidden");
+      const showOverlay = () => playOverlay.classList.remove("is-hidden");
+      activeVid.addEventListener("play", hideOverlay);
+      activeVid.addEventListener("playing", hideOverlay);
+      activeVid.addEventListener("ended", showOverlay);
+    }
   }
 
   function renderVerificationLinksCard(item) {
@@ -1178,6 +1332,36 @@
     if (segBtn) {
       detailSeg = segBtn.getAttribute("data-m-seg");
       renderDetailScreen();
+      return;
+    }
+
+    const slideDotBtn = e.target.closest("[data-m-slide-idx]");
+    if (slideDotBtn) {
+      const idx = Number(slideDotBtn.getAttribute("data-m-slide-idx")) || 0;
+      const track = root.querySelector("#m-carousel-track");
+      const cards = track ? track.querySelectorAll(".m-carousel-card") : [];
+      if (track && cards[idx]) {
+        carouselPausedUntil = Date.now() + 6500;
+        track.scrollTo({ left: Math.max(0, cards[idx].offsetLeft - 13), behavior: "smooth" });
+      }
+      return;
+    }
+
+    const playVidBtn = e.target.closest("[data-m-play-video]");
+    if (playVidBtn) {
+      const vid = root.querySelector("#m-active-video");
+      if (vid) {
+        playVidBtn.classList.add("is-hidden");
+        const p = vid.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => {
+            vid.muted = true;
+            vid.play().catch(() => {
+              playVidBtn.classList.remove("is-hidden");
+            });
+          });
+        }
+      }
       return;
     }
 

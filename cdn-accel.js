@@ -1,5 +1,6 @@
 /* ==========================================================================
-   Hybrid EdgeOne CDN Media Accelerator + Automatic Local Failover
+   Hybrid EdgeOne CDN Media Accelerator + WeChat Stale-HTML Cache Buster
+   - Build version: 20261225c
    - On github.io (WeChat zero-ICP-popup entry), rewrites embedded media
      subresources (images, tactile icons, posters, MP4 videos) to Tencent Cloud
      EdgeOne (`https://lizhaojin.site/assets/...`) for ~0.3–0.4s domestic load
@@ -10,12 +11,17 @@
      any single CDN media request ever fails.
    ========================================================================== */
 (function () {
+  var BUILD_VER = "20261225c";
+  window.__BUILD_VER = BUILD_VER;
+
   var CDN_ORIGIN = "https://lizhaojin.site";
   var host = (window.location && window.location.hostname) || "";
   var search = (window.location && window.location.search) || "";
+  var params = null;
   var forceMode = "";
   try {
-    forceMode = new URLSearchParams(search).get("cdn") || "";
+    params = new URLSearchParams(search);
+    forceMode = params.get("cdn") || "";
   } catch (_) {}
 
   var USE_EDGEONE_CDN =
@@ -58,12 +64,10 @@
   }
 
   if (USE_EDGEONE_CDN) {
-    // 1. Rewrite all media paths in window.PORTFOLIO_DATA before app.js / mobile-app.js render
     if (window.PORTFOLIO_DATA) {
       rewriteDataNode(window.PORTFOLIO_DATA);
     }
 
-    // 2. Accelerate mobile hero banner CSS background with automatic local probe fallback
     var bannerStyle = document.createElement("style");
     bannerStyle.id = "edgeone-banner-cdn";
     bannerStyle.textContent =
@@ -78,7 +82,6 @@
     };
     probe.src = CDN_ORIGIN + "/assets/m-hero-banner.webp";
 
-    // 3. Rewrite static <img src="assets/..."> tags already present in index.html
     var imgs = document.querySelectorAll('img[src^="assets/"]');
     for (var j = 0; j < imgs.length; j++) {
       var rawSrc = imgs[j].getAttribute("src");
@@ -89,7 +92,6 @@
       }
     }
 
-    // 4. Global capture-phase media failover -> local ./assets/...
     window.addEventListener(
       "error",
       function (ev) {
@@ -115,8 +117,22 @@
     );
   }
 
-  // 5. Defer Google Fonts strictly to desktop (>820px) after load so WeChat mobile
-  //    never hangs its progress bar on fonts.googleapis.com in Mainland China.
+  // Silent stale-cache buster for iOS WeChat WKWebView
+  if (typeof fetch === "function" && /\.github\.io$|^lizhaojin\.site$/i.test(host)) {
+    var verUrl = (USE_EDGEONE_CDN ? CDN_ORIGIN + "/" : "") + "version.json?t=" + Math.floor(Date.now() / 60000);
+    fetch(verUrl, { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (d && d.v && d.v !== BUILD_VER && params && params.get("v") !== d.v) {
+          params.set("v", d.v);
+          var nextUrl = window.location.pathname + "?" + params.toString() + (window.location.hash || "");
+          window.location.replace(nextUrl);
+        }
+      })
+      .catch(function () {});
+  }
+
+  // Defer Google Fonts strictly to desktop (>820px) after load
   if (typeof window !== "undefined" && window.innerWidth > 820) {
     window.addEventListener("load", function () {
       setTimeout(function () {
