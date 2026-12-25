@@ -544,7 +544,7 @@
         tab: "intern",
         iconSrc: A("assets/m-icon-intern-citic.webp"),
         title: zh() ? "两段 AI Agent 实习" : "AI Agent Internships",
-        subline: zh() ? "中信证券 · 量化图风控与 Agent 研发" : "CITIC Securities · Graph AML & Agent",
+        subline: zh() ? "中信证券Agent研发与上海极点狐AI开发" : "CITIC Securities Agent · Jidianhu AI Dev",
         pill: zh() ? "2 段实战" : "2 Roles",
         pillClass: ""
       },
