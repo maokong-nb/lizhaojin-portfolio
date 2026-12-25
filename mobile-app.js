@@ -8,6 +8,7 @@
 (function () {
   const D = window.PORTFOLIO_DATA;
   if (!D) return;
+  const A = window.__assetUrl || function (p) { return p; };
 
   const params = new URLSearchParams(window.location.search);
   if (params.get("view") === "mobile") {
@@ -74,7 +75,7 @@
         metaLeft: zh() ? "SCI 一区 · IF = 7.9" : "SCI Q1 · IF = 7.9",
         metaClass: "m-meta-sci",
         metaRight: zh() ? "IEEE TNSE 正式见刊" : "Published · Vol.13",
-        thumb: "assets/tnse-fig-arch.jpg",
+        thumb: A("assets/tnse-fig-arch.jpg"),
         rawType: "work",
         raw: w,
         prLinks: [
@@ -98,7 +99,7 @@
         metaLeft: zh() ? "Merged 合入主干 ✓" : "Merged into main ✓",
         metaClass: "m-meta-merged",
         metaRight: zh() ? "双 MP4 实机视频" : "2 MP4 Video Demos",
-        thumb: "assets/loopx-workbench.webp",
+        thumb: A("assets/loopx-workbench.webp"),
         hasVideo: true,
         rawType: "work",
         raw: w,
@@ -124,7 +125,7 @@
         metaLeft: "★ 44.0k Stars",
         metaClass: "m-meta-highlight",
         metaRight: zh() ? "含工作区动态演示" : "Studio Demo Included",
-        thumb: "assets/openviking-studio.png",
+        thumb: A("assets/openviking-studio.png"),
         hasVideo: true,
         rawType: "work",
         raw: w,
@@ -149,7 +150,7 @@
         metaLeft: "2026.06 – 2026.07",
         metaClass: "m-meta-highlight",
         metaRight: zh() ? "5/5 合规评测通过" : "5/5 Compliance Evals",
-        thumb: "assets/aml-copilot-main.png",
+        thumb: A("assets/aml-copilot-main.png"),
         rawType: "work",
         raw: w
       });
@@ -168,7 +169,7 @@
         metaLeft: "2026.01 – 2026.03",
         metaClass: "m-meta-highlight",
         metaRight: zh() ? "内置 4 步交互排障" : "4-Step Interactive Trace",
-        thumb: "assets/edge-fde-main.png",
+        thumb: A("assets/edge-fde-main.png"),
         hasDiagnostic: true,
         rawType: "work",
         raw: w
@@ -187,7 +188,7 @@
         metaLeft: zh() ? "国家级大创主持" : "National Grant Lead",
         metaClass: "m-meta-highlight",
         metaRight: "FastAPI + MCP",
-        thumb: "assets/bay-demo.png",
+        thumb: A("assets/bay-demo.png"),
         rawType: "atlas",
         raw: a
       });
@@ -406,7 +407,7 @@
     const dirRows = [
       {
         tab: "oss",
-        iconSrc: "assets/m-icon-bytedance.svg",
+        iconSrc: A("assets/m-icon-bytedance.svg"),
         title: zh() ? "字节跳动开源贡献" : "ByteDance Open Source",
         subline: zh() ? "OpenViking 44k★ · LoopX 6.9k★" : "OpenViking 44k★ · LoopX 6.9k★",
         pill: zh() ? "已合入主干" : "Merged ✓",
@@ -414,7 +415,7 @@
       },
       {
         tab: "research",
-        iconSrc: "assets/m-icon-sci.webp",
+        iconSrc: A("assets/m-icon-sci.webp"),
         title: zh() ? "SCI 一区顶刊与大创" : "SCI Q1 Paper & Grant",
         subline: zh() ? "IEEE TNSE 一作见刊 · 国家级大创" : "IEEE TNSE 1st Author · Nat'l Grant",
         pill: "IF = 7.9",
@@ -422,7 +423,7 @@
       },
       {
         tab: "intern",
-        iconSrc: "assets/m-icon-intern.webp",
+        iconSrc: A("assets/m-icon-intern.webp"),
         title: zh() ? "两段 AI Agent 实习" : "AI Agent Internships",
         subline: zh() ? "中信证券华南 · 上海极点狐" : "CITIC Securities · Jidianhu Tech",
         pill: zh() ? "2 段实战" : "2 Roles",
@@ -430,7 +431,7 @@
       },
       {
         tab: "system",
-        iconSrc: "assets/m-icon-agent.webp",
+        iconSrc: A("assets/m-icon-agent.webp"),
         title: zh() ? "自研 Agent 系统矩阵" : "Agent Harness & RAG",
         subline: zh() ? "MiniClaw · LangGraph · 知识库" : "MiniClaw · LangGraph · Milvus",
         pill: zh() ? "4 套系统" : "4 Systems",
@@ -438,7 +439,7 @@
       },
       {
         tab: "honors",
-        iconSrc: "assets/m-icon-honor.webp",
+        iconSrc: A("assets/m-icon-honor.webp"),
         title: zh() ? "荣誉与证书原件" : "Awards & Certificates",
         subline: zh() ? "硕士录取书 · 成绩单 · 9项省国奖" : "Admission Offer · 9+ Awards",
         pill: zh() ? "原件可查" : "Verified",
@@ -446,7 +447,7 @@
       },
       {
         tab: "profile",
-        iconSrc: "assets/m-icon-cuhksz.webp",
+        iconSrc: A("assets/m-icon-cuhksz.webp"),
         title: zh() ? "双校教育与技术栈" : "Education & Tech Stack",
         subline: zh() ? "香港中文大学（深圳）· 广东工业大学" : "CUHK-Shenzhen · GDUT GPA Top 1%",
         pill: zh() ? "绩点前 1%" : "GPA Top 1%",
@@ -473,12 +474,12 @@
 
         <div class="m-profile-card">
           <div class="m-profile-top">
-            <img src="assets/portrait.jpg" alt="李兆晋" class="m-avatar" />
+            <img src="${A("assets/portrait.jpg")}" alt="李兆晋" class="m-avatar" />
             <div class="m-profile-info">
               <div class="m-name-row">
                 <span class="m-name">${zh() ? "李兆晋" : "Zhaojin Li"}</span>
                 <span class="m-role-capsule">${zh() ? "AI 应用 & Agent 研发" : "AI Agent & Systems"}</span>
-                <img src="assets/cuhksz-emblem-clean.webp" alt="香港中文大学（深圳）" class="m-crest-icon" />
+                <img src="${A("assets/cuhksz-emblem-clean.webp")}" alt="香港中文大学（深圳）" class="m-crest-icon" />
               </div>
               <p class="m-school-primary">${zh() ? "香港中文大学（深圳）2028届通信工程硕士" : "M.S. '28 @ CUHK-Shenzhen (Comm. Eng.)"}</p>
               <p class="m-school-secondary">${zh() ? "广东工业大学物联网 · 绩点前 1%（学业之星）" : "B.Eng. @ GDUT · GPA 93.2 (Top 1% Star)"}</p>
@@ -508,7 +509,7 @@
         <div class="m-bento-row">
           <button type="button" class="m-bento-card" data-m-open-item="work-tnse" data-m-from-tab="research">
             <div class="m-bento-cover">
-              <img src="assets/tnse-fig-arch.jpg" alt="IEEE TNSE SCI Q1" />
+              <img src="${A("assets/tnse-fig-arch.jpg")}" alt="IEEE TNSE SCI Q1" />
               <span class="m-bento-badge is-sci">${zh() ? "SCI 一区 · IF 7.9" : "SCI Q1 · IF 7.9"}</span>
             </div>
             <div class="m-bento-title">${zh() ? "IEEE TNSE 一作见刊" : "IEEE TNSE 1st Author"}</div>
@@ -517,7 +518,7 @@
 
           <button type="button" class="m-bento-card" data-m-open-item="work-loopx" data-m-from-tab="oss">
             <div class="m-bento-cover">
-              <img src="assets/loopx-workbench.webp" alt="ByteDance Open Source" />
+              <img src="${A("assets/loopx-workbench.webp")}" alt="ByteDance Open Source" />
               <span class="m-bento-badge is-oss">${zh() ? "▶ 视频 · Merged" : "▶ Video · Merged"}</span>
             </div>
             <div class="m-bento-title">${zh() ? "字节开源 50.9k★" : "ByteDance 50.9k★"}</div>
